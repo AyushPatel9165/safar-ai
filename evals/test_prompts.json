@@ -1,0 +1,168 @@
+[
+  {
+    "prompt": "Jaipur me kya khana chahiye?",
+    "expected_tool": "search_guides",
+    "expected_args": {"city": "Jaipur"}
+  },
+  {
+    "prompt": "Bhopal me ghoomne ki achhi jagah kaunsi hain?",
+    "expected_tool": "search_guides",
+    "expected_args": {"city": "Bhopal"}
+  },
+  {
+    "prompt": "Indore ghoomne ka best season kaunsa hai?",
+    "expected_tool": "search_guides",
+    "expected_args": {"city": "Indore"}
+  },
+  {
+    "prompt": "Mumbai me local transport kaise use karun?",
+    "expected_tool": "search_guides",
+    "expected_args": {"city": "Mumbai"}
+  },
+  {
+    "prompt": "Nagpur ke local khane ke baare me batao",
+    "expected_tool": "search_guides",
+    "expected_args": {"city": "Nagpur"}
+  },
+  {
+    "prompt": "Kal Bhopal se Delhi ki flight dhoondo",
+    "expected_tool": "search_flights",
+    "expected_args": {"origin": "BHO", "destination": "DEL"}
+  },
+  {
+    "prompt": "Find flights from Mumbai to Bangalore for tomorrow",
+    "expected_tool": "search_flights",
+    "expected_args": {"origin": "BOM", "destination": "BLR"}
+  },
+  {
+    "prompt": "Search flights from Delhi to Hyderabad on 2026-12-15",
+    "expected_tool": "search_flights",
+    "expected_args": {"origin": "DEL", "destination": "HYD"}
+  },
+  {
+    "prompt": "Parson Pune se Jaipur ki flight dikhao",
+    "expected_tool": "search_flights",
+    "expected_args": {"origin": "PNQ", "destination": "JAI"}
+  },
+  {
+    "prompt": "Parson Indore se Mumbai train options dikhao",
+    "expected_tool": "search_trains",
+    "expected_args": {"origin": "Indore", "destination": "Mumbai"}
+  },
+  {
+    "prompt": "Find trains from Delhi to Lucknow tomorrow",
+    "expected_tool": "search_trains",
+    "expected_args": {"origin": "Delhi", "destination": "Lucknow"}
+  },
+  {
+    "prompt": "Kal Bhopal se Pune ki train chahiye",
+    "expected_tool": "search_trains",
+    "expected_args": {"origin": "Bhopal", "destination": "Pune"}
+  },
+  {
+    "prompt": "Search trains from Hyderabad to Bangalore on 2026-12-12",
+    "expected_tool": "search_trains",
+    "expected_args": {"origin": "Hyderabad", "destination": "Bangalore"}
+  },
+  {
+    "prompt": "Kal Bhopal se Indore ki bus dikhao",
+    "expected_tool": "search_buses",
+    "expected_args": {"origin": "Bhopal", "destination": "Indore"}
+  },
+  {
+    "prompt": "Find AC sleeper buses from Pune to Mumbai for tomorrow",
+    "expected_tool": "search_buses",
+    "expected_args": {"origin": "Pune", "destination": "Mumbai"}
+  },
+  {
+    "prompt": "Parson Jaipur se Delhi ki bus chahiye",
+    "expected_tool": "search_buses",
+    "expected_args": {"origin": "Jaipur", "destination": "Delhi"}
+  },
+  {
+    "prompt": "hi",
+    "expected_tool": "none",
+    "expected_args": {}
+  },
+  {
+    "prompt": "tum kaun ho?",
+    "expected_tool": "none",
+    "expected_args": {}
+  },
+  {
+    "prompt": "Bhopal se Delhi ki flight chahiye",
+    "expected_tool": "none",
+    "expected_args": {}
+  },
+  {
+    "prompt": "I want a train from Mumbai to Pune",
+    "expected_tool": "none",
+    "expected_args": {}
+  },
+  {
+    "prompt": "Narson Bhopal se Indore bus",
+    "expected_tool": "search_buses",
+    "expected_args": {"origin": "Bhopal", "destination": "Indore"}
+  },
+  {
+    "prompt": "Is Friday Delhi se Mumbai flight",
+    "expected_tool": "search_flights",
+    "expected_args": {"origin": "DEL", "destination": "BOM"}
+  },
+  {
+    "prompt": "Day after tomorrow Pune se Jaipur train",
+    "expected_tool": "search_trains",
+    "expected_args": {"origin": "Pune", "destination": "Jaipur"}
+  },
+  {
+    "prompt": "Next Monday Indore se Delhi flight",
+    "expected_tool": "search_flights",
+    "expected_args": {"origin": "IDR", "destination": "DEL"}
+  },
+  {
+    "prompt": "Kal Bhopal se Delhi subah 8 baje ke aas-paas flight dikhao",
+    "expected_tool": "search_flights",
+    "expected_args": {"origin": "BHO", "destination": "DEL", "preferred_time": "08:00"}
+  },
+  {
+    "prompt": "Kal Indore se Mumbai shaam 6 baje ke kareeb train chahiye",
+    "expected_tool": "search_trains",
+    "expected_args": {"origin": "Indore", "destination": "Mumbai", "preferred_time": "18:00"}
+  },
+  {
+    "prompt": "Delhi me Connaught Place ke paas 3 star hotel 3000 se kam kal se 2 raat",
+    "expected_tool": "search_hotels",
+    "expected_tools": ["search_hotels"],
+    "expected_args": {"city": "Delhi", "min_stars": 3}
+  },
+  {
+    "prompt": "Find 4 star hotels in Mumbai near Bandra from 2026-12-15 to 2026-12-17",
+    "expected_tool": "search_hotels",
+    "expected_tools": ["search_hotels"],
+    "expected_args": {"city": "Mumbai", "min_stars": 4}
+  },
+  {
+    "prompt": "Jaipur me kal se 2 nights ke liye sasta hotel batao",
+    "expected_tool": "search_hotels",
+    "expected_tools": ["search_hotels"],
+    "expected_args": {"city": "Jaipur"}
+  },
+  {
+    "prompt": "Bhopal se Delhi kal flight aur wahan ek sasta hotel 2 raat ke liye",
+    "expected_tool": "search_flights",
+    "expected_tools": ["search_flights", "search_hotels"],
+    "expected_args": {"origin": "BHO", "destination": "DEL"}
+  },
+  {
+    "prompt": "Book flight from Indore to Bangalore tomorrow and a hotel for 3 nights",
+    "expected_tool": "search_flights",
+    "expected_tools": ["search_flights", "search_hotels"],
+    "expected_args": {"origin": "IDR", "destination": "BLR"}
+  },
+  {
+    "prompt": "Pune se Hyderabad parson ki flight aur 1 night ke liye hotel dikhao",
+    "expected_tool": "search_flights",
+    "expected_tools": ["search_flights", "search_hotels"],
+    "expected_args": {"origin": "PNQ", "destination": "HYD"}
+  }
+]

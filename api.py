@@ -1,0 +1,207 @@
+import json
+from typing import Any
+
+from fastapi import FastAPI, Query
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel
+
+from core.agent import run_agent
+from core.tools import search_buses, search_flights, search_hotels, search_trains
+
+CITIES = [
+    {"name": "Bhopal", "code": "BHO"},
+    {"name": "Indore", "code": "IDR"},
+    {"name": "Delhi", "code": "DEL"},
+    {"name": "Mumbai", "code": "BOM"},
+    {"name": "Bangalore", "code": "BLR"},
+    {"name": "Hyderabad", "code": "HYD"},
+    {"name": "Pune", "code": "PNQ"},
+    {"name": "Jaipur", "code": "JAI"},
+    {"name": "Lucknow", "code": "LKO"},
+    {"name": "Nagpur", "code": "NAG"},
+]
+
+app = FastAPI(title="Safar AI")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+sessions: dict[str, list[dict[str, Any]]] = {}
+
+
+class ChatRequest(BaseModel):
+    session_id: str
+    message: str
+
+
+class ChatResponse(BaseModel):
+    answer: str
+    tools_used: list[str]
+    results: list[dict[str, Any]]
+
+
+def _tool_response(result: dict[str, Any]) -> JSONResponse:
+    if "error" in result:
+        error_msg = str(result["error"])
+        empty_phrases = ("koi flight nahi mili", "option nahi mila", "koi hotel nahi mila")
+        if any(phrase in error_msg for phrase in empty_phrases):
+            return JSONResponse(status_code=200, content={"results": [], "message": error_msg})
+        return JSONResponse(status_code=400, content={"error": error_msg, "results": []})
+    return JSONResponse(status_code=200, content={"results": result.get("results", [])})
+
+
+def _extract_chat_results(messages: list[dict[str, Any]], start_index: int) -> list[dict[str, Any]]:
+    call_to_tool: dict[str, str] = {}
+    extracted: list[dict[str, Any]] = []
+    for msg in messages[start_index:]:
+        for call in msg.get("tool_calls") or []:
+            call_id = call.get("id")
+            fn_name = (call.get("function") or {}).get("name")
+            if call_id and fn_name:
+                call_to_tool[call_id] = fn_name
+        if msg.get("role") == "tool":
+            tool_name = call_to_tool.get(msg.get("tool_call_id", ""), "")
+            if tool_name not in {"search_flights", "search_trains", "search_buses", "search_hotels"}:
+                continue
+            try:
+                payload = json.loads(msg.get("content") or "{}")
+            except json.JSONDecodeError:
+                continue
+            mode = tool_name.replace("search_", "")
+            for item in (payload.get("results") or [])[:3]:
+                if isinstance(item, dict):
+                    extracted.append({"mode": mode, **item})
+    return extracted
+
+
+@app.get("/")
+def root() -> dict[str, str]:
+    return {
+        "name": "Safar AI API",
+        "status": "ok",
+        "docs": "/docs",
+        "frontend": "http://localhost:3000",
+    }
+
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+@app.get("/cities")
+def get_cities() -> dict[str, list[dict[str, str]]]:
+    return {"cities": CITIES}
+
+
+@app.get("/search/flights")
+def api_search_flights(
+    origin: str = Query(..., min_length=3, max_length=3),
+    destination: str = Query(..., min_length=3, max_length=3),
+    date: str = Query(...),
+    return_date: str | None = Query(default=None),
+    adults: int = Query(default=1, ge=1, le=9),
+    cabin_class: str = Query(default="economy"),
+    max_price: float | None = Query(default=None, ge=0),
+    departure_after: str | None = Query(default=None),
+    departure_before: str | None = Query(default=None),
+    max_stops: int | None = Query(default=None, ge=0),
+    sort_by: str = Query(default="price"),
+) -> JSONResponse:
+    result = search_flights(
+        origin=origin,
+        destination=destination,
+        date=date,
+        return_date=return_date,
+        adults=adults,
+        cabin_class=cabin_class,
+        max_price=max_price,
+        departure_after=departure_after,
+        departure_before=departure_before,
+        max_stops=max_stops,
+        sort_by=sort_by,
+    )
+    return _tool_response(result)
+
+
+@app.get("/search/trains")
+def api_search_trains(
+    origin: str = Query(..., min_length=2),
+    destination: str = Query(..., min_length=2),
+    date: str = Query(...),
+    max_price: float | None = Query(default=None, ge=0),
+    departure_after: str | None = Query(default=None),
+    travel_class: str | None = Query(default=None),
+) -> JSONResponse:
+    result = search_trains(
+        origin=origin,
+        destination=destination,
+        date=date,
+        max_price=max_price,
+        departure_after=departure_after,
+        travel_class=travel_class,
+    )
+    return _tool_response(result)
+
+
+@app.get("/search/buses")
+def api_search_buses(
+    origin: str = Query(..., min_length=2),
+    destination: str = Query(..., min_length=2),
+    date: str = Query(...),
+    max_price: float | None = Query(default=None, ge=0),
+    departure_after: str | None = Query(default=None),
+    bus_type: str | None = Query(default=None),
+) -> JSONResponse:
+    result = search_buses(
+        origin=origin,
+        destination=destination,
+        date=date,
+        max_price=max_price,
+        departure_after=departure_after,
+        bus_type=bus_type,
+    )
+    return _tool_response(result)
+
+
+@app.get("/search/hotels")
+def api_search_hotels(
+    city: str = Query(..., min_length=2),
+    check_in: str = Query(...),
+    check_out: str = Query(...),
+    guests: int = Query(default=1, ge=1, le=10),
+    area: str | None = Query(default=None),
+    min_stars: int | None = Query(default=None, ge=1, le=5),
+    max_price: float | None = Query(default=None, ge=0),
+    amenities: str | None = Query(default=None),
+    sort_by: str = Query(default="price"),
+) -> JSONResponse:
+    result = search_hotels(
+        city=city,
+        check_in=check_in,
+        check_out=check_out,
+        guests=guests,
+        area=area,
+        min_stars=min_stars,
+        max_price=max_price,
+        amenities=amenities,
+        sort_by=sort_by,
+    )
+    return _tool_response(result)
+
+
+@app.post("/chat", response_model=ChatResponse)
+def chat(request: ChatRequest) -> ChatResponse:
+    history = sessions.setdefault(request.session_id, [])
+    start_index = len(history)
+    history.append({"role": "user", "content": request.message})
+    answer, full_messages, tools_used = run_agent(history)
+    results = _extract_chat_results(full_messages, start_index)
+    history.append({"role": "assistant", "content": answer})
+    return ChatResponse(answer=answer, tools_used=tools_used, results=results)

@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local vector index
+chroma_db/
+
+# Logs
+logs/
+
+# Frontend
+frontend/node_modules
+frontend/.next
+frontend/.env.local
