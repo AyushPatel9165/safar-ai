@@ -1,7 +1,7 @@
 import json
 import os
 import re
-from datetime import date as date_type
+from datetime import date as date_type, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -575,3 +575,183 @@ def search_hotels(
     if not results:
         return {"error": "Is city aur criteria ke liye koi hotel nahi mila."}
     return {"results": results[:10]}
+
+
+def _load_bookings() -> list[dict[str, Any]]:
+    path = DATA_DIR / "bookings.json"
+    if not path.exists():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except (OSError, json.JSONDecodeError):
+        return []
+
+
+def _save_booking(record: dict[str, Any]) -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    bookings = _load_bookings()
+    bookings.insert(0, record)
+    (DATA_DIR / "bookings.json").write_text(
+        json.dumps(bookings, indent=2), encoding="utf-8"
+    )
+
+
+def list_bookings() -> list[dict[str, Any]]:
+    return _load_bookings()
+
+
+def book_flight(
+    offer_id: str,
+    passenger: dict[str, Any],
+    confirmed: bool = False,
+) -> dict[str, Any]:
+    if not confirmed:
+        return {"error": "Booking ke liye user ki saaf confirmation zaroori hai."}
+    if not isinstance(offer_id, str) or not offer_id.strip():
+        return {"error": "Valid offer_id zaroori hai."}
+    required_fields = ("given_name", "family_name", "email", "phone_number", "born_on")
+    for field in required_fields:
+        if not str(passenger.get(field) or "").strip():
+            return {"error": f"Passenger {field} zaroori hai."}
+
+    api_key = os.getenv("DUFFEL_API_KEY", "").strip()
+    if not api_key:
+        return {"error": "DUFFEL_API_KEY .env mein set nahi hai."}
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Duffel-Version": "v2",
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+    }
+    try:
+        offer_resp = requests.get(
+            f"https://api.duffel.com/air/offers/{offer_id.strip()}",
+            headers=headers,
+            timeout=20,
+        )
+        if offer_resp.status_code >= 400:
+            return {"error": f"Duffel offer fetch error ({offer_resp.status_code})."}
+        offer_data = offer_resp.json().get("data") or {}
+        total_amount = offer_data.get("total_amount")
+        total_currency = offer_data.get("total_currency", "USD")
+        offer_passengers = offer_data.get("passengers") or []
+        if not total_amount or not offer_passengers:
+            return {"error": "Offer details incomplete hain."}
+        passenger_id = offer_passengers[0].get("id")
+        if not passenger_id:
+            return {"error": "Offer passenger ID nahi mila."}
+
+        order_payload = {
+            "data": {
+                "type": "instant",
+                "selected_offers": [offer_id.strip()],
+                "payments": [
+                    {
+                        "type": "balance",
+                        "amount": str(total_amount),
+                        "currency": total_currency,
+                    }
+                ],
+                "passengers": [
+                    {
+                        "id": passenger_id,
+                        "title": str(passenger.get("title") or "mr"),
+                        "gender": str(passenger.get("gender") or "m"),
+                        "given_name": str(passenger["given_name"]).strip(),
+                        "family_name": str(passenger["family_name"]).strip(),
+                        "born_on": str(passenger["born_on"]).strip(),
+                        "email": str(passenger["email"]).strip(),
+                        "phone_number": str(passenger["phone_number"]).strip(),
+                    }
+                ],
+            }
+        }
+        order_resp = requests.post(
+            "https://api.duffel.com/air/orders",
+            headers=headers,
+            json=order_payload,
+            timeout=30,
+        )
+        if order_resp.status_code >= 400:
+            try:
+                details = order_resp.json().get("errors", order_resp.text)
+            except ValueError:
+                details = order_resp.text
+            return {"error": f"Duffel order error ({order_resp.status_code}): {details}"}
+        order_data = order_resp.json().get("data") or {}
+    except requests.Timeout:
+        return {"error": "Duffel order request timeout ho gaya."}
+    except requests.RequestException as exc:
+        return {"error": f"Duffel order request fail hua: {exc}"}
+    except (ValueError, AttributeError):
+        return {"error": "Duffel se invalid order response mila."}
+
+    record = {
+        "booking_id": order_data.get("booking_reference") or order_data.get("id") or "TEST-FLT",
+        "order_id": order_data.get("id"),
+        "type": "flight",
+        "offer_id": offer_id.strip(),
+        "total_amount": total_amount,
+        "currency": total_currency,
+        "status": "TEST BOOKING",
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+    _save_booking(record)
+    return record
+
+
+def book_hotel(
+    hotel_id: str,
+    check_in: str,
+    check_out: str,
+    guests: int = 1,
+    confirmed: bool = False,
+) -> dict[str, Any]:
+    if not confirmed:
+        return {"error": "Booking ke liye user ki saaf confirmation zaroori hai."}
+    if not isinstance(hotel_id, str) or not hotel_id.strip():
+        return {"error": "Valid hotel_id zaroori hai."}
+    for label, val in (("check_in", check_in), ("check_out", check_out)):
+        if not isinstance(val, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", val):
+            return {"error": f"{label} YYYY-MM-DD format mein hona chahiye."}
+    try:
+        nights = (date_type.fromisoformat(check_out) - date_type.fromisoformat(check_in)).days
+    except ValueError:
+        return {"error": "check_in aur check_out valid dates hone chahiye."}
+    if nights < 1:
+        return {"error": "check_out date check_in ke baad ki honi chahiye."}
+    if not isinstance(guests, int) or guests < 1:
+        return {"error": "Kam se kam 1 guest zaroori hai."}
+
+    try:
+        hotels = json.loads((DATA_DIR / "hotels.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {"error": "data/hotels.json read nahi ho paya."}
+
+    hotel = next((h for h in hotels if isinstance(h, dict) and h.get("id") == hotel_id.strip()), None)
+    if not hotel:
+        return {"error": f"Hotel nahi mila: {hotel_id}"}
+
+    per_night = float(hotel["price_per_night_inr"])
+    total = round(per_night * nights, 2)
+    existing = _load_bookings()
+    booking_id = f"BK{len(existing) + 1:04d}"
+    record = {
+        "booking_id": booking_id,
+        "type": "hotel",
+        "hotel_id": hotel["id"],
+        "hotel_name": hotel["name"],
+        "city": hotel["city"],
+        "check_in": check_in,
+        "check_out": check_out,
+        "nights": nights,
+        "guests": guests,
+        "total_price_inr": total,
+        "currency": "INR",
+        "status": "DEMO",
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+    _save_booking(record)
+    return record

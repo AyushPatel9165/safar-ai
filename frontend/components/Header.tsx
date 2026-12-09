@@ -51,6 +51,13 @@ export function Header() {
             <Building2 className="h-4 w-4 text-blue-700" aria-hidden="true" />
             <span>Hotels</span>
           </Link>
+          <Link
+            href="/bookings"
+            className="flex items-center gap-1.5 rounded-lg px-2 py-1 transition hover:bg-blue-50 hover:text-blue-800"
+          >
+            <span>My Bookings</span>
+          </Link>
+
           <span
             aria-disabled="true"
             className="hidden cursor-not-allowed items-center gap-1.5 rounded-lg px-2 py-1 text-slate-400 md:flex"

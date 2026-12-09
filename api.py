@@ -1,4 +1,5 @@
 import json
+import time
 from typing import Any
 
 from fastapi import FastAPI, Query
@@ -7,7 +8,16 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from core.agent import run_agent
-from core.tools import search_buses, search_flights, search_hotels, search_trains
+from core.logger import log_tool_call
+from core.tools import (
+    book_flight,
+    book_hotel,
+    list_bookings,
+    search_buses,
+    search_flights,
+    search_hotels,
+    search_trains,
+)
 
 CITIES = [
     {"name": "Bhopal", "code": "BHO"},
@@ -44,6 +54,28 @@ class ChatResponse(BaseModel):
     answer: str
     tools_used: list[str]
     results: list[dict[str, Any]]
+
+
+class FlightBookRequest(BaseModel):
+    offer_id: str
+    given_name: str
+    family_name: str
+    email: str
+    phone_number: str
+    born_on: str
+    title: str = "mr"
+    gender: str = "m"
+    confirmed: bool = False
+    pay_demo: bool = False
+
+
+class HotelBookRequest(BaseModel):
+    hotel_id: str
+    check_in: str
+    check_out: str
+    guests: int = 1
+    confirmed: bool = False
+    pay_demo: bool = False
 
 
 def _tool_response(result: dict[str, Any]) -> JSONResponse:
@@ -205,3 +237,75 @@ def chat(request: ChatRequest) -> ChatResponse:
     results = _extract_chat_results(full_messages, start_index)
     history.append({"role": "assistant", "content": answer})
     return ChatResponse(answer=answer, tools_used=tools_used, results=results)
+
+
+@app.post("/book/flight")
+def api_book_flight(request: FlightBookRequest) -> JSONResponse:
+    if not request.confirmed or not request.pay_demo:
+        return JSONResponse(
+            status_code=400,
+            content={"error": "Confirmation aur Pay (demo) dono zaroori hain."},
+        )
+    start = time.perf_counter()
+    result = book_flight(
+        offer_id=request.offer_id,
+        passenger={
+            "given_name": request.given_name,
+            "family_name": request.family_name,
+            "email": request.email,
+            "phone_number": request.phone_number,
+            "born_on": request.born_on,
+            "title": request.title,
+            "gender": request.gender,
+        },
+        confirmed=request.confirmed,
+    )
+    latency_ms = (time.perf_counter() - start) * 1000
+    log_tool_call(
+        "book_flight",
+        {"offer_id": request.offer_id, "confirmed": request.confirmed},
+        0 if "error" in result else 1,
+        latency_ms,
+        result.get("error"),
+    )
+    if "error" in result:
+        return JSONResponse(status_code=400, content=result)
+    return JSONResponse(status_code=200, content=result)
+
+
+@app.post("/book/hotel")
+def api_book_hotel(request: HotelBookRequest) -> JSONResponse:
+    if not request.confirmed or not request.pay_demo:
+        return JSONResponse(
+            status_code=400,
+            content={"error": "Confirmation aur Pay (demo) dono zaroori hain."},
+        )
+    start = time.perf_counter()
+    result = book_hotel(
+        hotel_id=request.hotel_id,
+        check_in=request.check_in,
+        check_out=request.check_out,
+        guests=request.guests,
+        confirmed=request.confirmed,
+    )
+    latency_ms = (time.perf_counter() - start) * 1000
+    log_tool_call(
+        "book_hotel",
+        {
+            "hotel_id": request.hotel_id,
+            "check_in": request.check_in,
+            "check_out": request.check_out,
+            "guests": request.guests,
+        },
+        0 if "error" in result else 1,
+        latency_ms,
+        result.get("error"),
+    )
+    if "error" in result:
+        return JSONResponse(status_code=400, content=result)
+    return JSONResponse(status_code=200, content=result)
+
+
+@app.get("/bookings")
+def api_list_bookings() -> dict[str, list[dict[str, Any]]]:
+    return {"bookings": list_bookings()}

@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { BookingModal } from "@/components/BookingModal";
 import { SearchCard } from "@/components/SearchCard";
 import {
   DEFAULT_CITIES,
@@ -87,6 +88,8 @@ function ResultsContent() {
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
   const [freeCancelOnly, setFreeCancelOnly] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<SortBy>("cheapest");
+  const [bookingFlight, setBookingFlight] = useState<FlightResult | null>(null);
+  const [bookingHotel, setBookingHotel] = useState<HotelResult | null>(null);
 
   useEffect(() => {
     fetchCities().then(setCities);
@@ -661,9 +664,8 @@ function ResultsContent() {
                     </p>
                     <button
                       type="button"
-                      disabled
-                      title="Demo mode: booking disabled"
-                      className="cursor-not-allowed rounded-xl bg-slate-200 px-5 py-2 text-xs font-bold text-slate-500"
+                      onClick={() => setBookingFlight(flight)}
+                      className="rounded-xl bg-orange-500 px-5 py-2 text-xs font-bold text-white transition hover:bg-orange-600"
                     >
                       Book (demo)
                     </button>
@@ -798,11 +800,10 @@ function ResultsContent() {
                     </div>
                     <button
                       type="button"
-                      disabled
-                      title="Demo mode: booking disabled"
-                      className="cursor-not-allowed rounded-xl bg-slate-200 px-5 py-2 text-xs font-bold text-slate-500"
+                      onClick={() => setBookingHotel(hotel)}
+                      className="rounded-xl bg-orange-500 px-5 py-2 text-xs font-bold text-white transition hover:bg-orange-600"
                     >
-                      View (demo)
+                      Book (demo)
                     </button>
                   </div>
                 </article>
@@ -810,6 +811,18 @@ function ResultsContent() {
           </section>
         </div>
       </div>
+
+      <BookingModal
+        flight={bookingFlight}
+        hotel={bookingHotel}
+        checkIn={effectiveCheckIn}
+        checkOut={effectiveCheckOut}
+        guests={Number(guestsParam) || 1}
+        onClose={() => {
+          setBookingFlight(null);
+          setBookingHotel(null);
+        }}
+      />
     </div>
   );
 }

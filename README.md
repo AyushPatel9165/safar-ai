@@ -32,8 +32,9 @@ streamlit run app.py
 - [x] Evals (`evals/run_evals.py`)
 - [x] FastAPI backend & Docker
 - [x] Hotels search (local sample data)
+- [x] Booking flow (TEST/DEMO mode only — Duffel test orders & local demo hotels)
 - [ ] Real train/bus APIs
-- [ ] Booking
+- [ ] Live payment gateway (Razorpay/Stripe)
 
 Evals:
 
