@@ -297,173 +297,169 @@ export function SearchCard({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-12 md:items-end">
-        <div className="md:col-span-3">
-          <label
-            htmlFor="from-city"
-            className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
-          >
-            From
-          </label>
-          <input
-            id="from-city"
-            list="safar-cities"
-            value={fromCity}
-            onChange={(e) => setFromCity(e.target.value)}
-            placeholder="Select or type city"
-            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
-          />
-        </div>
-
-        <div className="flex justify-center md:col-span-1">
-          <button
-            type="button"
-            onClick={handleSwap}
-            aria-label="Swap origin and destination"
-            className="rounded-full border border-slate-200 bg-slate-50 p-2.5 text-blue-800 transition hover:bg-blue-50"
-          >
-            <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
-
-        <div className="md:col-span-3">
-          <label
-            htmlFor="to-city"
-            className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
-          >
-            To
-          </label>
-          <input
-            id="to-city"
-            list="safar-cities"
-            value={toCity}
-            onChange={(e) => setToCity(e.target.value)}
-            placeholder="Select or type city"
-            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
-          />
-        </div>
-
-        <div className="md:col-span-2">
-          <label
-            htmlFor="travel-date"
-            className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
-          >
-            Departure
-          </label>
-          <input
-            id="travel-date"
-            type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
-          />
-        </div>
-
-        {mode === "flights" && tripType === "round-trip" && (
-          <div className="md:col-span-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-12 md:items-start">
+          <div className="md:col-span-3">
             <label
-              htmlFor="return-date"
+              htmlFor="from-city"
               className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
             >
-              Return
+              From
             </label>
             <input
-              id="return-date"
-              type="date"
-              value={returnDate}
-              min={date}
-              onChange={(e) => setReturnDate(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
+              id="from-city"
+              list="safar-cities"
+              value={fromCity}
+              onChange={(e) => setFromCity(e.target.value)}
+              placeholder="Select or type city"
+              className="h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
             />
           </div>
-        )}
 
-        {mode === "flights" && (
-          <div
-            className={
-              tripType === "round-trip" ? "md:col-span-3" : "md:col-span-3"
-            }
-          >
+          <div className="flex justify-center md:col-span-1 md:pt-5">
+            <button
+              type="button"
+              onClick={handleSwap}
+              aria-label="Swap origin and destination"
+              className="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-blue-800 transition hover:bg-blue-50"
+            >
+              <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="md:col-span-3">
             <label
-              htmlFor="travellers-class"
+              htmlFor="to-city"
               className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
             >
-              Travellers &amp; Class
+              To
             </label>
-            <div className="flex gap-2">
-              <select
-                id="travellers-class"
-                aria-label="Travellers"
-                value={adults}
-                onChange={(e) => setAdults(Number(e.target.value))}
-                className="w-1/2 rounded-xl border border-slate-300 bg-white px-2.5 py-2.5 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
+            <input
+              id="to-city"
+              list="safar-cities"
+              value={toCity}
+              onChange={(e) => setToCity(e.target.value)}
+              placeholder="Select or type city"
+              className="h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
+            />
+          </div>
+
+          <div className="md:col-span-2">
+            <label
+              htmlFor="travel-date"
+              className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
+            >
+              Departure
+            </label>
+            <input
+              id="travel-date"
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className="h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
+            />
+          </div>
+
+          {mode === "flights" && tripType === "round-trip" && (
+            <div className="md:col-span-2">
+              <label
+                htmlFor="return-date"
+                className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
               >
-                {[1, 2, 3, 4, 5, 6].map((count) => (
-                  <option key={count} value={count}>
-                    {count} {count === 1 ? "Adult" : "Adults"}
-                  </option>
-                ))}
-              </select>
-              <select
-                aria-label="Cabin class"
-                value={cabinClass}
-                onChange={(e) => setCabinClass(e.target.value)}
-                className="w-1/2 rounded-xl border border-slate-300 bg-white px-2.5 py-2.5 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
+                Return
+              </label>
+              <input
+                id="return-date"
+                type="date"
+                value={returnDate}
+                min={date}
+                onChange={(e) => setReturnDate(e.target.value)}
+                className="h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
+              />
+            </div>
+          )}
+
+          {mode === "flights" && (
+            <div className="md:col-span-3">
+              <label
+                htmlFor="travellers-class"
+                className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
               >
-                <option value="economy">Economy</option>
-                <option value="premium_economy">Prem. Eco</option>
-                <option value="business">Business</option>
-                <option value="first">First</option>
+                Travellers &amp; Class
+              </label>
+              <div className="flex gap-2">
+                <select
+                  id="travellers-class"
+                  aria-label="Travellers"
+                  value={adults}
+                  onChange={(e) => setAdults(Number(e.target.value))}
+                  className="h-[42px] w-1/2 min-w-0 rounded-xl border border-slate-300 bg-white px-2.5 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
+                >
+                  {[1, 2, 3, 4, 5, 6].map((count) => (
+                    <option key={count} value={count}>
+                      {count} {count === 1 ? "Adult" : "Adults"}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  aria-label="Cabin class"
+                  value={cabinClass}
+                  onChange={(e) => setCabinClass(e.target.value)}
+                  className="h-[42px] w-1/2 min-w-0 rounded-xl border border-slate-300 bg-white px-2.5 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
+                >
+                  <option value="economy">Economy</option>
+                  <option value="premium_economy">Prem. Eco</option>
+                  <option value="business">Business</option>
+                  <option value="first">First</option>
+                </select>
+              </div>
+            </div>
+          )}
+
+          {mode === "trains" && (
+            <div className="md:col-span-3">
+              <label
+                htmlFor="train-class"
+                className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
+              >
+                Class
+              </label>
+              <select
+                id="train-class"
+                value={travelClass}
+                onChange={(e) => setTravelClass(e.target.value)}
+                className="h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
+              >
+                <option value="">All Classes</option>
+                <option value="SL">Sleeper (SL)</option>
+                <option value="3A">AC 3 Tier (3A)</option>
+                <option value="2A">AC 2 Tier (2A)</option>
+                <option value="1A">First AC (1A)</option>
               </select>
             </div>
-          </div>
-        )}
+          )}
 
-        {mode === "trains" && (
-          <div className="md:col-span-3">
-            <label
-              htmlFor="train-class"
-              className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
-            >
-              Class
-            </label>
-            <select
-              id="train-class"
-              value={travelClass}
-              onChange={(e) => setTravelClass(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
-            >
-              <option value="">All Classes</option>
-              <option value="SL">Sleeper (SL)</option>
-              <option value="3A">AC 3 Tier (3A)</option>
-              <option value="2A">AC 2 Tier (2A)</option>
-              <option value="1A">First AC (1A)</option>
-            </select>
-          </div>
-        )}
-
-        {mode === "buses" && (
-          <div className="md:col-span-3">
-            <label
-              htmlFor="bus-type"
-              className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
-            >
-              Bus Type
-            </label>
-            <select
-              id="bus-type"
-              value={busType}
-              onChange={(e) => setBusType(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
-            >
-              <option value="">All Bus Types</option>
-              <option value="AC sleeper">AC Sleeper</option>
-              <option value="AC seater">AC Seater</option>
-              <option value="non-AC seater">Non-AC Seater</option>
-            </select>
-          </div>
-        )}
-      </div>
+          {mode === "buses" && (
+            <div className="md:col-span-3">
+              <label
+                htmlFor="bus-type"
+                className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
+              >
+                Bus Type
+              </label>
+              <select
+                id="bus-type"
+                value={busType}
+                onChange={(e) => setBusType(e.target.value)}
+                className="h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
+              >
+                <option value="">All Bus Types</option>
+                <option value="AC sleeper">AC Sleeper</option>
+                <option value="AC seater">AC Seater</option>
+                <option value="non-AC seater">Non-AC Seater</option>
+              </select>
+            </div>
+          )}
+        </div>
       )}
 
       {error && (

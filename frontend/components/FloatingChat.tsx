@@ -165,21 +165,21 @@ export function SpeakYourTrip() {
     "Voice input is not supported in this browser. Please use Chrome or Edge.";
 
   return (
-    <div className="mb-4 rounded-2xl border border-blue-200/40 bg-white/10 p-4 text-white backdrop-blur-sm">
+    <div className="rounded-2xl border border-blue-400/30 bg-blue-900/60 p-4 text-white shadow-sm">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div>
+        <div className="min-w-0">
           <h2 className="text-sm font-black uppercase tracking-wide text-orange-300">
             Speak your trip
           </h2>
-          <p className="mt-0.5 text-xs text-blue-100">
+          <p className="mt-0.5 text-xs text-white">
             Try: Flights from Bhopal to Delhi tomorrow morning
           </p>
-          <p className="mt-1 text-[11px] text-blue-200/90">
+          <p className="mt-1 text-[11px] text-blue-100/90">
             Voice is processed by your browser&apos;s speech service.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <select
             aria-label="Voice input language"
             value={lang}

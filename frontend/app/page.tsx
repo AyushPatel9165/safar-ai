@@ -36,20 +36,21 @@ export default function HomePage() {
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 pb-24 pt-12 text-white">
+      <section className="bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 pb-24 pt-10 text-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
             Plan your next trip with Safar AI
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-blue-100 sm:text-base">
-            Compare flights, trains, buses, and hotels in one place — or talk to
-            the AI Assistant in the bottom right.
+          <p className="mt-2 max-w-3xl text-balance text-sm text-blue-100 sm:text-base">
+            Compare flights, trains, buses and hotels in one place, or ask the AI Assistant.
           </p>
+          <div className="mt-6">
+            <SpeakYourTrip />
+          </div>
         </div>
       </section>
 
       <section className="mx-auto -mt-16 max-w-6xl px-4 sm:px-6">
-        <SpeakYourTrip />
         <SearchCard />
       </section>
 
