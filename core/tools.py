@@ -91,6 +91,17 @@ def _time_minutes(value: str) -> int | None:
     return hours * 60 + minutes
 
 
+def _to_inr(amount: float, currency: str) -> float:
+    cur = (currency or "INR").upper()
+    if cur == "INR":
+        return round(amount, 2)
+    rates = {
+        "USD": float(os.getenv("FX_USD_INR", "85").strip() or "85"),
+        "EUR": 92.0,
+        "GBP": 108.0,
+    }
+    rate = rates.get(cur, rates["USD"])
+    return round(amount * rate)
 def _duration_minutes(value: str) -> int | None:
     match = re.fullmatch(r"PT(?:(\d+)H)?(?:(\d+)M)?", value or "")
     if not match:
@@ -264,7 +275,9 @@ def search_flights(
             duration = journeys[0].get("duration") or ""
             if not duration and segments:
                 duration = segments[0].get("duration") or ""
-            price = float(offer["total_amount"])
+            raw_price = float(offer["total_amount"])
+            raw_currency = offer.get("total_currency", "USD")
+            price = _to_inr(raw_price, raw_currency)
             if max_price is not None and price > max_price:
                 continue
             if max_stops is not None and stops > max_stops:
@@ -279,16 +292,6 @@ def search_flights(
                 continue
 
             owner = offer.get("owner") or {}
-            currency = offer.get("total_currency", "USD")
-            fx_raw = os.getenv("FX_USD_INR", "").strip()
-            approx_inr: int | None = None
-            if currency == "USD" and fx_raw:
-                try:
-                    fx_rate = float(fx_raw)
-                    if fx_rate > 0:
-                        approx_inr = round(price * fx_rate)
-                except ValueError:
-                    approx_inr = None
             seats_available = None
             if segments and isinstance(segments[0], dict):
                 seats_available = segments[0].get("seats_remaining")
@@ -297,8 +300,7 @@ def search_flights(
                     "offer_id": offer.get("id"),
                     "airline": owner.get("name", "Unknown airline"),
                     "price": price,
-                    "currency": currency,
-                    "approx_inr": approx_inr,
+                    "currency": "INR",
                     "departs": departure,
                     "arrives": last_segment["arriving_at"],
                     "duration": duration,
@@ -760,14 +762,15 @@ def book_flight(
     except (ValueError, AttributeError):
         return {"error": "Invalid order response from Duffel."}
 
+    inr_amount = _to_inr(float(total_amount), total_currency)
     record = {
         "booking_id": order_data.get("booking_reference") or order_data.get("id") or "TEST-FLT",
         "order_id": order_data.get("id"),
         "client_id": client_id.strip() if isinstance(client_id, str) and client_id.strip() else None,
         "type": "flight",
         "offer_id": offer_id.strip(),
-        "total_amount": total_amount,
-        "currency": total_currency,
+        "total_amount": inr_amount,
+        "currency": "INR",
         "status": "TEST BOOKING",
         "created_at": datetime.now(timezone.utc).isoformat(),
     }

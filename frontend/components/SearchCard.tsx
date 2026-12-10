@@ -2,7 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeftRight, Building2, Bus, Plane, Search, TrainFront } from "lucide-react";
+import {
+  ArrowLeftRight,
+  Building2,
+  Bus,
+  Calendar,
+  Plane,
+  Search,
+  SlidersHorizontal,
+  TrainFront,
+  Users,
+} from "lucide-react";
 import { DEFAULT_CITIES, fetchCities } from "@/lib/api";
 import type { City, TravelMode } from "@/lib/types";
 
@@ -27,6 +37,17 @@ function defaultOffsetDate(days: number): string {
   const date = new Date();
   date.setDate(date.getDate() + days);
   return date.toISOString().slice(0, 10);
+}
+
+function formatDisplayDate(isoDate: string): string {
+  if (!isoDate) return "Select date";
+  const parsed = new Date(`${isoDate}T00:00:00`);
+  if (Number.isNaN(parsed.getTime())) return isoDate;
+  return parsed.toLocaleDateString("en-IN", {
+    weekday: "short",
+    day: "2-digit",
+    month: "short",
+  });
 }
 
 export function SearchCard({
@@ -153,11 +174,27 @@ export function SearchCard({
     { id: "hotels", label: "Hotels", Icon: Building2 },
   ];
 
+  const ActiveModeIcon = tabs.find((t) => t.id === mode)?.Icon ?? Plane;
+
+  const formatCityDisplay = (value: string): string | null => {
+    const cleaned = value.trim().toLowerCase();
+    const match = cities.find(
+      (c) =>
+        c.name.toLowerCase() === cleaned ||
+        (c.code && c.code.toLowerCase() === cleaned)
+    );
+    return match?.code ?? null;
+  };
+
+  const fromCode = formatCityDisplay(fromCity);
+  const toCode = formatCityDisplay(toCity);
+  const hotelCode = formatCityDisplay(hotelCity);
+
   return (
     <form
       onSubmit={handleSubmit}
       className={`rounded-2xl border border-slate-200 bg-white shadow-xl ${
-        compact ? "p-4" : "p-5 sm:p-7"
+        compact ? "p-4" : "p-5 sm:p-6"
       }`}
     >
       <datalist id="safar-cities">
@@ -168,8 +205,8 @@ export function SearchCard({
         ))}
       </datalist>
 
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-        <div role="tablist" aria-label="Travel mode" className="flex gap-2">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div role="tablist" aria-label="Travel mode" className="flex flex-wrap gap-2">
           {tabs.map(({ id, label, Icon }) => {
             const active = mode === id;
             return (
@@ -224,241 +261,326 @@ export function SearchCard({
       </div>
 
       {mode === "hotels" ? (
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-4">
-            <label
-              htmlFor="hotel-city"
-              className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
-            >
-              City
-            </label>
-            <input
-              id="hotel-city"
-              list="safar-cities"
-              value={hotelCity}
-              onChange={(e) => setHotelCity(e.target.value)}
-              placeholder="Select or type city"
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
-            />
+        <div className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm lg:flex-row lg:items-stretch">
+          <div className="flex min-w-0 flex-[1.4] items-center gap-3 border-b border-slate-200 px-4 py-3 transition focus-within:bg-blue-50/40 hover:bg-slate-50/60 lg:border-b-0 lg:border-r">
+            <Building2 className="h-5 w-5 shrink-0 text-blue-700" aria-hidden="true" />
+            <div className="min-w-0 flex-1">
+              <label
+                htmlFor="hotel-city"
+                className="block text-[11px] font-semibold text-slate-400"
+              >
+                City
+              </label>
+              <div className="flex items-center gap-1.5">
+                {hotelCode && (
+                  <span className="shrink-0 text-xs font-extrabold text-slate-500">
+                    {hotelCode} -
+                  </span>
+                )}
+                <input
+                  id="hotel-city"
+                  list="safar-cities"
+                  value={hotelCity}
+                  onChange={(e) => setHotelCity(e.target.value)}
+                  placeholder="Select or type city"
+                  className="w-full min-w-0 bg-transparent text-sm font-bold text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                />
+              </div>
+            </div>
           </div>
 
-          <div className="md:col-span-3">
-            <label
-              htmlFor="check-in"
-              className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
-            >
-              Check-in
-            </label>
+          <div className="relative flex min-w-0 flex-1 items-center gap-3 border-b border-slate-200 px-4 py-3 transition focus-within:bg-blue-50/40 hover:bg-slate-50/60 lg:border-b-0 lg:border-r">
+            <Calendar className="h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
+            <div className="min-w-0 flex-1">
+              <label
+                htmlFor="check-in"
+                className="block text-[11px] font-semibold text-slate-400"
+              >
+                Check-in
+              </label>
+              <p className="truncate text-sm font-bold text-slate-900">
+                {formatDisplayDate(checkIn)}
+              </p>
+            </div>
             <input
               id="check-in"
               type="date"
+              aria-label="Check-in date"
               value={checkIn}
               onChange={(e) => setCheckIn(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
+              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
             />
           </div>
 
-          <div className="md:col-span-3">
-            <label
-              htmlFor="check-out"
-              className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
-            >
-              Check-out
-            </label>
+          <div className="relative flex min-w-0 flex-1 items-center gap-3 border-b border-slate-200 px-4 py-3 transition focus-within:bg-blue-50/40 hover:bg-slate-50/60 lg:border-b-0 lg:border-r">
+            <Calendar className="h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
+            <div className="min-w-0 flex-1">
+              <label
+                htmlFor="check-out"
+                className="block text-[11px] font-semibold text-slate-400"
+              >
+                Check-out
+              </label>
+              <p className="truncate text-sm font-bold text-slate-900">
+                {formatDisplayDate(checkOut)}
+              </p>
+            </div>
             <input
               id="check-out"
               type="date"
+              aria-label="Check-out date"
               value={checkOut}
               min={checkIn}
               onChange={(e) => setCheckOut(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
+              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
             />
           </div>
 
-          <div className="md:col-span-2">
-            <label
-              htmlFor="hotel-guests"
-              className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
-            >
-              Guests
-            </label>
-            <select
-              id="hotel-guests"
-              value={guests}
-              onChange={(e) => setGuests(Number(e.target.value))}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
-            >
-              {[1, 2, 3, 4, 5, 6].map((count) => (
-                <option key={count} value={count}>
-                  {count} {count === 1 ? "Guest" : "Guests"}
-                </option>
-              ))}
-            </select>
+          <div className="flex min-w-0 flex-1 items-center gap-3 border-b border-slate-200 px-4 py-3 transition focus-within:bg-blue-50/40 hover:bg-slate-50/60 lg:border-b-0">
+            <Users className="h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
+            <div className="min-w-0 flex-1">
+              <label
+                htmlFor="hotel-guests"
+                className="block text-[11px] font-semibold text-slate-400"
+              >
+                Guests
+              </label>
+              <select
+                id="hotel-guests"
+                value={guests}
+                onChange={(e) => setGuests(Number(e.target.value))}
+                className="w-full cursor-pointer bg-transparent text-sm font-bold text-slate-900 focus:outline-none"
+              >
+                {[1, 2, 3, 4, 5, 6].map((count) => (
+                  <option key={count} value={count}>
+                    {count} {count === 1 ? "Guest" : "Guests"}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
+
+          <button
+            type="submit"
+            className="flex shrink-0 items-center justify-center gap-2 bg-orange-500 px-8 py-3.5 text-sm font-black uppercase tracking-wider text-white transition hover:bg-orange-600 lg:min-w-[140px] lg:py-0"
+          >
+            <Search className="h-4 w-4" aria-hidden="true" />
+            <span>SEARCH</span>
+          </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-12 md:items-start">
-          <div className="md:col-span-3">
-            <label
-              htmlFor="from-city"
-              className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
-            >
-              From
-            </label>
-            <input
-              id="from-city"
-              list="safar-cities"
-              value={fromCity}
-              onChange={(e) => setFromCity(e.target.value)}
-              placeholder="Select or type city"
-              className="h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
-            />
-          </div>
+        <div className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm lg:flex-row lg:items-stretch">
+          <div className="relative flex min-w-0 flex-[1.2] items-center gap-3 border-b border-slate-200 px-4 py-3 transition focus-within:bg-blue-50/40 hover:bg-slate-50/60 lg:border-b-0 lg:border-r lg:pr-7">
+            <ActiveModeIcon className="h-5 w-5 shrink-0 text-blue-700" aria-hidden="true" />
+            <div className="min-w-0 flex-1">
+              <label
+                htmlFor="from-city"
+                className="block text-[11px] font-semibold text-slate-400"
+              >
+                From
+              </label>
+              <div className="flex items-center gap-1.5">
+                {fromCode && (
+                  <span className="shrink-0 text-xs font-extrabold text-slate-500">
+                    {fromCode} -
+                  </span>
+                )}
+                <input
+                  id="from-city"
+                  list="safar-cities"
+                  value={fromCity}
+                  onChange={(e) => setFromCity(e.target.value)}
+                  placeholder="Origin city"
+                  className="w-full min-w-0 bg-transparent text-sm font-bold text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                />
+              </div>
+            </div>
 
-          <div className="flex justify-center md:col-span-1 md:pt-5">
             <button
               type="button"
               onClick={handleSwap}
               aria-label="Swap origin and destination"
-              className="flex h-[42px] w-[42px] items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-blue-800 transition hover:bg-blue-50"
+              className="absolute -bottom-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-blue-400 hover:text-blue-700 lg:-right-4 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2"
             >
-              <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="md:col-span-3">
-            <label
-              htmlFor="to-city"
-              className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
-            >
-              To
-            </label>
-            <input
-              id="to-city"
-              list="safar-cities"
-              value={toCity}
-              onChange={(e) => setToCity(e.target.value)}
-              placeholder="Select or type city"
-              className="h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
-            />
+          <div className="flex min-w-0 flex-[1.2] items-center gap-3 border-b border-slate-200 px-4 py-3 transition focus-within:bg-blue-50/40 hover:bg-slate-50/60 lg:border-b-0 lg:border-r lg:pl-7">
+            <ActiveModeIcon className="h-5 w-5 shrink-0 text-blue-700" aria-hidden="true" />
+            <div className="min-w-0 flex-1">
+              <label
+                htmlFor="to-city"
+                className="block text-[11px] font-semibold text-slate-400"
+              >
+                To
+              </label>
+              <div className="flex items-center gap-1.5">
+                {toCode && (
+                  <span className="shrink-0 text-xs font-extrabold text-slate-500">
+                    {toCode} -
+                  </span>
+                )}
+                <input
+                  id="to-city"
+                  list="safar-cities"
+                  value={toCity}
+                  onChange={(e) => setToCity(e.target.value)}
+                  placeholder="Destination city"
+                  className="w-full min-w-0 bg-transparent text-sm font-bold text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                />
+              </div>
+            </div>
           </div>
 
-          <div className="md:col-span-2">
-            <label
-              htmlFor="travel-date"
-              className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
-            >
-              Departure
-            </label>
+          <div className="relative flex min-w-0 flex-1 items-center gap-3 border-b border-slate-200 px-4 py-3 transition focus-within:bg-blue-50/40 hover:bg-slate-50/60 lg:border-b-0 lg:border-r">
+            <Calendar className="h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
+            <div className="min-w-0 flex-1">
+              <label
+                htmlFor="travel-date"
+                className="block text-[11px] font-semibold text-slate-400"
+              >
+                Departure Date
+              </label>
+              <p className="truncate text-sm font-bold text-slate-900">
+                {formatDisplayDate(date)}
+              </p>
+            </div>
             <input
               id="travel-date"
               type="date"
+              aria-label="Departure Date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
+              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
             />
           </div>
 
           {mode === "flights" && tripType === "round-trip" && (
-            <div className="md:col-span-2">
-              <label
-                htmlFor="return-date"
-                className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
-              >
-                Return
-              </label>
+            <div className="relative flex min-w-0 flex-1 items-center gap-3 border-b border-slate-200 px-4 py-3 transition focus-within:bg-blue-50/40 hover:bg-slate-50/60 lg:border-b-0 lg:border-r">
+              <Calendar className="h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
+              <div className="min-w-0 flex-1">
+                <label
+                  htmlFor="return-date"
+                  className="block text-[11px] font-semibold text-slate-400"
+                >
+                  Return Date
+                </label>
+                <p className="truncate text-sm font-bold text-slate-900">
+                  {formatDisplayDate(returnDate)}
+                </p>
+              </div>
               <input
                 id="return-date"
                 type="date"
+                aria-label="Return Date"
                 value={returnDate}
                 min={date}
                 onChange={(e) => setReturnDate(e.target.value)}
-                className="h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
               />
             </div>
           )}
 
           {mode === "flights" && (
-            <div className="md:col-span-3">
-              <label
-                htmlFor="travellers-class"
-                className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
-              >
-                Travellers &amp; Class
-              </label>
-              <div className="flex gap-2">
-                <select
-                  id="travellers-class"
-                  aria-label="Travellers"
-                  value={adults}
-                  onChange={(e) => setAdults(Number(e.target.value))}
-                  className="h-[42px] w-1/2 min-w-0 rounded-xl border border-slate-300 bg-white px-2.5 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
+            <div className="flex min-w-0 flex-[1.2] items-center gap-3 border-b border-slate-200 px-4 py-3 transition focus-within:bg-blue-50/40 hover:bg-slate-50/60 lg:border-b-0">
+              <Users className="h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
+              <div className="min-w-0 flex-1">
+                <label
+                  htmlFor="travellers-class"
+                  className="block text-[11px] font-semibold text-slate-400"
                 >
-                  {[1, 2, 3, 4, 5, 6].map((count) => (
-                    <option key={count} value={count}>
-                      {count} {count === 1 ? "Adult" : "Adults"}
-                    </option>
-                  ))}
-                </select>
-                <select
-                  aria-label="Cabin class"
-                  value={cabinClass}
-                  onChange={(e) => setCabinClass(e.target.value)}
-                  className="h-[42px] w-1/2 min-w-0 rounded-xl border border-slate-300 bg-white px-2.5 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
-                >
-                  <option value="economy">Economy</option>
-                  <option value="premium_economy">Prem. Eco</option>
-                  <option value="business">Business</option>
-                  <option value="first">First</option>
-                </select>
+                  Travellers &amp; Class
+                </label>
+                <div className="flex items-center gap-1.5">
+                  <select
+                    id="travellers-class"
+                    aria-label="Travellers"
+                    value={adults}
+                    onChange={(e) => setAdults(Number(e.target.value))}
+                    className="min-w-0 cursor-pointer bg-transparent text-sm font-bold text-slate-900 focus:outline-none"
+                  >
+                    {[1, 2, 3, 4, 5, 6].map((count) => (
+                      <option key={count} value={count}>
+                        {count} {count === 1 ? "Adult" : "Adults"}
+                      </option>
+                    ))}
+                  </select>
+                  <span className="text-slate-300">·</span>
+                  <select
+                    aria-label="Cabin class"
+                    value={cabinClass}
+                    onChange={(e) => setCabinClass(e.target.value)}
+                    className="min-w-0 cursor-pointer bg-transparent text-sm font-bold text-slate-900 focus:outline-none"
+                  >
+                    <option value="economy">Economy</option>
+                    <option value="premium_economy">Prem. Eco</option>
+                    <option value="business">Business</option>
+                    <option value="first">First</option>
+                  </select>
+                </div>
               </div>
             </div>
           )}
 
           {mode === "trains" && (
-            <div className="md:col-span-3">
-              <label
-                htmlFor="train-class"
-                className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
-              >
-                Class
-              </label>
-              <select
-                id="train-class"
-                value={travelClass}
-                onChange={(e) => setTravelClass(e.target.value)}
-                className="h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
-              >
-                <option value="">All Classes</option>
-                <option value="SL">Sleeper (SL)</option>
-                <option value="3A">AC 3 Tier (3A)</option>
-                <option value="2A">AC 2 Tier (2A)</option>
-                <option value="1A">First AC (1A)</option>
-              </select>
+            <div className="flex min-w-0 flex-1 items-center gap-3 border-b border-slate-200 px-4 py-3 transition focus-within:bg-blue-50/40 hover:bg-slate-50/60 lg:border-b-0">
+              <SlidersHorizontal className="h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
+              <div className="min-w-0 flex-1">
+                <label
+                  htmlFor="train-class"
+                  className="block text-[11px] font-semibold text-slate-400"
+                >
+                  Class
+                </label>
+                <select
+                  id="train-class"
+                  value={travelClass}
+                  onChange={(e) => setTravelClass(e.target.value)}
+                  className="w-full cursor-pointer bg-transparent text-sm font-bold text-slate-900 focus:outline-none"
+                >
+                  <option value="">All Classes</option>
+                  <option value="SL">Sleeper (SL)</option>
+                  <option value="3A">AC 3 Tier (3A)</option>
+                  <option value="2A">AC 2 Tier (2A)</option>
+                  <option value="1A">First AC (1A)</option>
+                </select>
+              </div>
             </div>
           )}
 
           {mode === "buses" && (
-            <div className="md:col-span-3">
-              <label
-                htmlFor="bus-type"
-                className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500"
-              >
-                Bus Type
-              </label>
-              <select
-                id="bus-type"
-                value={busType}
-                onChange={(e) => setBusType(e.target.value)}
-                className="h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900 focus:border-blue-700 focus:outline-none"
-              >
-                <option value="">All Bus Types</option>
-                <option value="AC sleeper">AC Sleeper</option>
-                <option value="AC seater">AC Seater</option>
-                <option value="non-AC seater">Non-AC Seater</option>
-              </select>
+            <div className="flex min-w-0 flex-1 items-center gap-3 border-b border-slate-200 px-4 py-3 transition focus-within:bg-blue-50/40 hover:bg-slate-50/60 lg:border-b-0">
+              <SlidersHorizontal className="h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
+              <div className="min-w-0 flex-1">
+                <label
+                  htmlFor="bus-type"
+                  className="block text-[11px] font-semibold text-slate-400"
+                >
+                  Bus Type
+                </label>
+                <select
+                  id="bus-type"
+                  value={busType}
+                  onChange={(e) => setBusType(e.target.value)}
+                  className="w-full cursor-pointer bg-transparent text-sm font-bold text-slate-900 focus:outline-none"
+                >
+                  <option value="">All Bus Types</option>
+                  <option value="AC sleeper">AC Sleeper</option>
+                  <option value="AC seater">AC Seater</option>
+                  <option value="non-AC seater">Non-AC Seater</option>
+                </select>
+              </div>
             </div>
           )}
+
+          <button
+            type="submit"
+            className="flex shrink-0 items-center justify-center gap-2 bg-orange-500 px-8 py-3.5 text-sm font-black uppercase tracking-wider text-white transition hover:bg-orange-600 lg:min-w-[140px] lg:py-0"
+          >
+            <Search className="h-4 w-4" aria-hidden="true" />
+            <span>SEARCH</span>
+          </button>
         </div>
       )}
 
@@ -467,16 +589,6 @@ export function SearchCard({
           {error}
         </p>
       )}
-
-      <div className="mt-5 flex justify-center">
-        <button
-          type="submit"
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-orange-500 px-10 py-3 text-sm font-black uppercase tracking-wider text-white shadow-lg transition hover:bg-orange-600 md:w-auto"
-        >
-          <Search className="h-4 w-4" aria-hidden="true" />
-          <span>SEARCH</span>
-        </button>
-      </div>
     </form>
   );
 }
