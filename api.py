@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-from core.agent import run_agent
+from core.agent import run_agent_with_results
 from core.logger import log_tool_call
 from core.tools import (
     book_flight,
@@ -32,6 +32,16 @@ CITIES = [
     {"name": "Jaipur", "code": "JAI"},
     {"name": "Lucknow", "code": "LKO"},
     {"name": "Nagpur", "code": "NAG"},
+    {"name": "Itarsi", "code": None},
+    {"name": "Ujjain", "code": None},
+    {"name": "Jabalpur", "code": "JLR"},
+    {"name": "Gwalior", "code": "GWL"},
+    {"name": "Kota", "code": None},
+    {"name": "Ahmedabad", "code": "AMD"},
+    {"name": "Surat", "code": "STV"},
+    {"name": "Kolkata", "code": "CCU"},
+    {"name": "Chennai", "code": "MAA"},
+    {"name": "Chandigarh", "code": "IXC"},
 ]
 
 _raw_origins = os.getenv(
@@ -115,8 +125,14 @@ class HotelBookRequest(BaseModel):
 def _tool_response(result: dict[str, Any]) -> JSONResponse:
     if "error" in result:
         error_msg = str(result["error"])
-        empty_phrases = ("no flights found", "no trains found", "no buses found", "no hotels found")
-        if any(phrase in error_msg for phrase in empty_phrases):
+        empty_phrases = (
+            "no flights found",
+            "no trains found",
+            "no buses found",
+            "no hotels found",
+            "no airport in this city",
+        )
+        if any(phrase in error_msg.casefold() for phrase in empty_phrases):
             return JSONResponse(status_code=200, content={"results": [], "message": error_msg})
         return JSONResponse(status_code=400, content={"error": error_msg, "results": []})
     return JSONResponse(status_code=200, content={"results": result.get("results", [])})
@@ -162,14 +178,14 @@ def health() -> dict[str, str]:
 
 
 @app.get("/cities")
-def get_cities() -> dict[str, list[dict[str, str]]]:
+def get_cities() -> dict[str, list[dict[str, str | None]]]:
     return {"cities": CITIES}
 
 
 @app.get("/search/flights")
 def api_search_flights(
-    origin: str = Query(..., min_length=3, max_length=3),
-    destination: str = Query(..., min_length=3, max_length=3),
+    origin: str = Query(..., min_length=2),
+    destination: str = Query(..., min_length=2),
     date: str = Query(...),
     return_date: str | None = Query(default=None),
     adults: int = Query(default=1, ge=1, le=9),
@@ -273,10 +289,12 @@ def chat(request: ChatRequest, http_request: Request) -> JSONResponse | ChatResp
             content={"error": "Too many requests. Please try again later."},
         )
     history = sessions.setdefault(request.session_id, [])
-    start_index = len(history)
+    pending_messages = [*history, {"role": "user", "content": request.message}]
+    answer, _, tools_used, results, reset_session = run_agent_with_results(pending_messages)
+    if reset_session:
+        sessions[request.session_id] = []
+        return ChatResponse(answer=answer, tools_used=tools_used, results=[])
     history.append({"role": "user", "content": request.message})
-    answer, full_messages, tools_used = run_agent(history)
-    results = _extract_chat_results(full_messages, start_index)
     history.append({"role": "assistant", "content": answer})
     return ChatResponse(answer=answer, tools_used=tools_used, results=results)
 

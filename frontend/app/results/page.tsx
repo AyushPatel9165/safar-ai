@@ -3,15 +3,13 @@
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { BookingModal } from "@/components/BookingModal";
+import { ResultCard } from "@/components/ResultCard";
 import { SearchCard } from "@/components/SearchCard";
 import {
   DEFAULT_CITIES,
   durationToMinutes,
   extractMinutes,
   fetchCities,
-  formatDuration,
-  formatLocalTime,
-  formatPrice,
   searchBuses,
   searchFlights,
   searchHotels,
@@ -88,6 +86,8 @@ function ResultsContent() {
   const [minStars, setMinStars] = useState<number>(0);
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
   const [freeCancelOnly, setFreeCancelOnly] = useState<boolean>(false);
+  const [availableOnly, setAvailableOnly] = useState<boolean>(true);
+  const [visibleCount, setVisibleCount] = useState<number>(10);
   const [sortBy, setSortBy] = useState<SortBy>("cheapest");
   const [bookingFlight, setBookingFlight] = useState<FlightResult | null>(null);
   const [bookingHotel, setBookingHotel] = useState<HotelResult | null>(null);
@@ -113,6 +113,8 @@ function ResultsContent() {
       setMinStars(0);
       setSelectedAmenities([]);
       setFreeCancelOnly(false);
+      setAvailableOnly(true);
+      setVisibleCount(10);
       setSortBy("cheapest");
       setMaxPrice(mode === "flights" ? 25000 : mode === "hotels" ? 8000 : 3500);
     }, 0);
@@ -132,12 +134,14 @@ function ResultsContent() {
       };
       try {
         if (mode === "flights") {
-          const codeFor = (name: string) =>
-            cities.find(
+          const codeFor = (name: string) => {
+            const found = cities.find(
               (c) =>
                 c.name.toLowerCase() === name.toLowerCase() ||
-                c.code.toLowerCase() === name.toLowerCase()
-            )?.code || name.slice(0, 3).toUpperCase();
+                (c.code && c.code.toLowerCase() === name.toLowerCase())
+            );
+            return found ? found.code || name : name.slice(0, 3).toUpperCase();
+          };
 
           const params: Record<string, string> = {
             origin: codeFor(fromCity),
@@ -261,6 +265,14 @@ function ResultsContent() {
 
   const filteredTrains = useMemo(() => {
     const list = trains.filter((item) => {
+      if (availableOnly) {
+        const classEntries = item.classes ? Object.values(item.classes) : [];
+        const hasAvail =
+          classEntries.length > 0
+            ? classEntries.some((c) => c.availability_status !== "SOLD OUT")
+            : item.availability_status !== "SOLD OUT";
+        if (!hasAvail) return false;
+      }
       if (item.price_inr !== null && item.price_inr > maxPrice) return false;
       if (!matchesTimeSlot(item.departs, timeSlots)) return false;
       if (
@@ -283,10 +295,11 @@ function ResultsContent() {
         (b.price_inr ?? Number.MAX_SAFE_INTEGER)
       );
     });
-  }, [trains, maxPrice, timeSlots, selectedCategories, sortBy]);
+  }, [trains, availableOnly, maxPrice, timeSlots, selectedCategories, sortBy]);
 
   const filteredBuses = useMemo(() => {
     const list = buses.filter((item) => {
+      if (availableOnly && item.seats_left === 0) return false;
       if (item.price_inr > maxPrice) return false;
       if (!matchesTimeSlot(item.departs, timeSlots)) return false;
       if (
@@ -306,10 +319,11 @@ function ResultsContent() {
       }
       return a.price_inr - b.price_inr;
     });
-  }, [buses, maxPrice, timeSlots, selectedCategories, sortBy]);
+  }, [buses, availableOnly, maxPrice, timeSlots, selectedCategories, sortBy]);
 
   const filteredHotels = useMemo(() => {
     const list = hotels.filter((item) => {
+      if (availableOnly && item.rooms_left === 0) return false;
       if (item.price_per_night_inr > maxPrice) return false;
       if (minStars > 0 && item.stars < minStars) return false;
       if (freeCancelOnly && !item.free_cancellation) return false;
@@ -328,7 +342,7 @@ function ResultsContent() {
       if (sortBy === "stars") return b.stars - a.stars;
       return a.price_per_night_inr - b.price_per_night_inr;
     });
-  }, [hotels, maxPrice, minStars, freeCancelOnly, selectedAmenities, sortBy]);
+  }, [hotels, availableOnly, maxPrice, minStars, freeCancelOnly, selectedAmenities, sortBy]);
 
   const toggleSlot = (slot: TimeSlot) => {
     setTimeSlots((prev) =>
@@ -360,6 +374,8 @@ function ResultsContent() {
     setMinStars(0);
     setSelectedAmenities([]);
     setFreeCancelOnly(false);
+    setAvailableOnly(true);
+    setVisibleCount(10);
   };
 
   const resultCount =
@@ -412,6 +428,18 @@ function ResultsContent() {
               >
                 Clear all
               </button>
+            </div>
+
+            <div className="border-b border-slate-100 pb-3">
+              <label className="flex cursor-pointer items-center gap-2 text-xs font-bold text-slate-800">
+                <input
+                  type="checkbox"
+                  checked={availableOnly}
+                  onChange={(e) => setAvailableOnly(e.target.checked)}
+                  className="accent-blue-800"
+                />
+                <span>Available only</span>
+              </label>
             </div>
 
             <div>
@@ -660,177 +688,60 @@ function ResultsContent() {
             {!loading &&
               !error &&
               mode === "flights" &&
-              filteredFlights.map((flight) => (
-                <article
+              filteredFlights.slice(0, visibleCount).map((flight) => (
+                <ResultCard
                   key={flight.offer_id}
-                  className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center"
-                >
-                  <div>
-                    <h3 className="text-base font-bold text-slate-900">
-                      {flight.airline}
-                    </h3>
-                    <p className="mt-1 text-sm font-semibold text-slate-700">
-                      {formatLocalTime(flight.departs)} →{" "}
-                      {formatLocalTime(flight.arrives)}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-500">
-                      Duration: {formatDuration(flight.duration)} •{" "}
-                      {flight.stops === 0
-                        ? "Non-stop"
-                        : `${flight.stops} stop(s)`}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
-                    <p className="text-xl font-black text-blue-900">
-                      {formatPrice(flight.price, flight.currency)}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setBookingFlight(flight)}
-                      className="rounded-xl bg-orange-500 px-5 py-2 text-xs font-bold text-white transition hover:bg-orange-600"
-                    >
-                      Book (demo)
-                    </button>
-                  </div>
-                </article>
+                  mode="flights"
+                  item={flight}
+                  onBookFlight={setBookingFlight}
+                />
               ))}
 
             {!loading &&
               !error &&
               mode === "trains" &&
-              filteredTrains.map((train, idx) => (
-                <article
+              filteredTrains.slice(0, visibleCount).map((train, idx) => (
+                <ResultCard
                   key={train.id || `${train.train_no}-${idx}`}
-                  className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center"
-                >
-                  <div>
-                    <h3 className="text-base font-bold text-slate-900">
-                      {train.train_name}{" "}
-                      <span className="text-sm font-medium text-slate-500">
-                        #{train.train_no}
-                      </span>
-                    </h3>
-                    <p className="mt-1 text-sm font-semibold text-slate-700">
-                      {formatLocalTime(train.departs)} →{" "}
-                      {formatLocalTime(train.arrives)} ({train.duration})
-                    </p>
-                    <span className="mt-2 inline-block rounded-md bg-blue-50 px-2.5 py-0.5 text-xs font-bold text-blue-800">
-                      Class: {train.travel_class}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
-                    <p className="text-xl font-black text-blue-900">
-                      {formatPrice(train.price_inr, "INR")}
-                    </p>
-                    <a
-                      href={train.book_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-xl bg-orange-500 px-5 py-2 text-xs font-bold text-white transition hover:bg-orange-600"
-                    >
-                      Book on IRCTC ↗
-                    </a>
-                  </div>
-                </article>
+                  mode="trains"
+                  item={train}
+                />
               ))}
 
             {!loading &&
               !error &&
               mode === "buses" &&
-              filteredBuses.map((bus, idx) => (
-                <article
+              filteredBuses.slice(0, visibleCount).map((bus, idx) => (
+                <ResultCard
                   key={bus.id || `${bus.operator}-${idx}`}
-                  className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center"
-                >
-                  <div>
-                    <h3 className="text-base font-bold text-slate-900">
-                      {bus.operator}
-                    </h3>
-                    <p className="mt-1 text-sm font-semibold text-slate-700">
-                      {formatLocalTime(bus.departs)} →{" "}
-                      {formatLocalTime(bus.arrives)} ({bus.duration})
-                    </p>
-                    <span className="mt-2 inline-block rounded-md bg-orange-50 px-2.5 py-0.5 text-xs font-bold text-orange-700">
-                      {bus.bus_type}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
-                    <p className="text-xl font-black text-blue-900">
-                      {formatPrice(bus.price_inr, "INR")}
-                    </p>
-                    <a
-                      href={bus.book_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-xl bg-orange-500 px-5 py-2 text-xs font-bold text-white transition hover:bg-orange-600"
-                    >
-                      Book on redBus ↗
-                    </a>
-                  </div>
-                </article>
+                  mode="buses"
+                  item={bus}
+                />
               ))}
 
             {!loading &&
               !error &&
               mode === "hotels" &&
-              filteredHotels.map((hotel, idx) => (
-                <article
+              filteredHotels.slice(0, visibleCount).map((hotel, idx) => (
+                <ResultCard
                   key={hotel.id || `${hotel.name}-${idx}`}
-                  className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-base font-bold text-slate-900">
-                        {hotel.name}
-                      </h3>
-                      <span className="rounded bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-800">
-                        {hotel.stars}★
-                      </span>
-                      <span className="rounded bg-blue-50 px-2 py-0.5 text-xs font-bold text-blue-800">
-                        Rating {hotel.rating}
-                      </span>
-                      {hotel.free_cancellation && (
-                        <span className="rounded bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700">
-                          Free cancellation
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-1 text-sm font-semibold text-slate-600">
-                      {hotel.area}, {hotel.city}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-500">
-                      Amenities: {hotel.amenities.join(", ")}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
-                    <div className="text-right">
-                      <p className="text-xl font-black text-blue-900">
-                        {formatPrice(hotel.price_per_night_inr, "INR")}
-                        <span className="text-xs font-semibold text-slate-500">
-                          /night
-                        </span>
-                      </p>
-                      {hotel.total_price_inr ? (
-                        <p className="text-xs font-semibold text-slate-600">
-                          Total ({hotel.nights} nights):{" "}
-                          {formatPrice(hotel.total_price_inr, "INR")}
-                        </p>
-                      ) : null}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setBookingHotel(hotel)}
-                      className="rounded-xl bg-orange-500 px-5 py-2 text-xs font-bold text-white transition hover:bg-orange-600"
-                    >
-                      Book (demo)
-                    </button>
-                  </div>
-                </article>
+                  mode="hotels"
+                  item={hotel}
+                  onBookHotel={setBookingHotel}
+                />
               ))}
+
+            {!loading && !error && resultCount > visibleCount && (
+              <div className="flex justify-center pt-2">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + 10)}
+                  className="rounded-xl border border-blue-200 bg-white px-6 py-2.5 text-xs font-bold text-blue-800 shadow-sm transition hover:bg-blue-50"
+                >
+                  Show more ({resultCount - visibleCount} remaining)
+                </button>
+              </div>
+            )}
           </section>
         </div>
       </div>

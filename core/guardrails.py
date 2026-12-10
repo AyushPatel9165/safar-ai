@@ -44,6 +44,29 @@ def check_input(text: str) -> tuple[bool, str]:
     return True, ""
 
 
+BAD_OUTPUT_PHRASES = (
+    "the developer says",
+    "we have a conversation",
+    "let's construct",
+    "the user wants",
+    "system prompt",
+)
+BAD_OUTPUT_REGEXES = (
+    re.compile(r"\?{5,}"),
+    re.compile(r"[\u0900-\u097F]"),
+    re.compile(r"https?://\S+", re.IGNORECASE),
+)
+
+
+def has_bad_output(text: str) -> bool:
+    if not isinstance(text, str) or not text.strip():
+        return True
+    lowered = text.casefold()
+    if any(phrase in lowered for phrase in BAD_OUTPUT_PHRASES):
+        return True
+    return any(pattern.search(text) for pattern in BAD_OUTPUT_REGEXES)
+
+
 def check_output(text: str) -> str:
     if not isinstance(text, str):
         return text

@@ -85,8 +85,8 @@ export function SearchCard({
     const match = cities.find(
       (c) =>
         c.name.toLowerCase() === cleaned.toLowerCase() ||
-        c.code.toLowerCase() === cleaned.toLowerCase() ||
-        `${c.name} (${c.code})`.toLowerCase() === cleaned.toLowerCase()
+        (c.code && c.code.toLowerCase() === cleaned.toLowerCase()) ||
+        (c.code && `${c.name} (${c.code})`.toLowerCase() === cleaned.toLowerCase())
     );
     return match ? match.name : cleaned;
   };
@@ -162,8 +162,8 @@ export function SearchCard({
     >
       <datalist id="safar-cities">
         {cities.map((city) => (
-          <option key={city.code} value={city.name}>
-            {city.name} ({city.code})
+          <option key={city.name} value={city.name}>
+            {city.code ? `${city.name} (${city.code})` : `${city.name} (No airport)`}
           </option>
         ))}
       </datalist>

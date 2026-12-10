@@ -1,57 +1,44 @@
 [
   {
     "id": "HT0001",
-    "name": "Lotus Residency Bhopal 1",
+    "name": "Lotus Inn Bhopal 1",
     "city": "Bhopal",
     "area": "MP Nagar",
     "stars": 5,
     "price_per_night_inr": 5500,
-    "rating": 4.2,
+    "rating": 4.6,
     "amenities": [
       "breakfast",
       "parking",
       "wifi"
     ],
     "free_cancellation": true,
+    "rooms_left": 1,
     "book_url": "https://example.com/hotel/HT0001"
   },
   {
     "id": "HT0002",
-    "name": "Amaltas Lodge Bhopal 2",
+    "name": "Saffron Stay Bhopal 2",
     "city": "Bhopal",
     "area": "Arera Colony",
-    "stars": 5,
-    "price_per_night_inr": 4700,
-    "rating": 4.5,
+    "stars": 2,
+    "price_per_night_inr": 3200,
+    "rating": 2.9,
     "amenities": [
+      "AC",
       "breakfast",
-      "pool",
-      "wifi"
+      "parking",
+      "pool"
     ],
-    "free_cancellation": false,
+    "free_cancellation": true,
+    "rooms_left": 6,
     "book_url": "https://example.com/hotel/HT0002"
   },
   {
     "id": "HT0003",
-    "name": "Riverview Suites Bhopal 3",
+    "name": "Palm Inn Bhopal 3",
     "city": "Bhopal",
     "area": "New Market",
-    "stars": 3,
-    "price_per_night_inr": 3400,
-    "rating": 2.8,
-    "amenities": [
-      "AC",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0003"
-  },
-  {
-    "id": "HT0004",
-    "name": "Narmada Residency Bhopal 4",
-    "city": "Bhopal",
-    "area": "Habibganj",
     "stars": 5,
     "price_per_night_inr": 4800,
     "rating": 4.5,
@@ -61,107 +48,133 @@
       "pool",
       "wifi"
     ],
+    "free_cancellation": true,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0003"
+  },
+  {
+    "id": "HT0004",
+    "name": "Amaltas Lodge Bhopal 4",
+    "city": "Bhopal",
+    "area": "Habibganj",
+    "stars": 2,
+    "price_per_night_inr": 2200,
+    "rating": 4.3,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
     "free_cancellation": false,
+    "rooms_left": 12,
     "book_url": "https://example.com/hotel/HT0004"
   },
   {
     "id": "HT0005",
-    "name": "Lotus Haven Bhopal 5",
+    "name": "Skyline Residency Bhopal 5",
     "city": "Bhopal",
     "area": "MP Nagar",
-    "stars": 4,
-    "price_per_night_inr": 4100,
-    "rating": 3.3,
+    "stars": 3,
+    "price_per_night_inr": 3600,
+    "rating": 4.0,
     "amenities": [
+      "AC",
       "breakfast",
       "parking",
       "pool",
       "wifi"
     ],
-    "free_cancellation": false,
+    "free_cancellation": true,
+    "rooms_left": 12,
     "book_url": "https://example.com/hotel/HT0005"
   },
   {
     "id": "HT0006",
-    "name": "Riverview Haven Bhopal 6",
+    "name": "Skyline Stay Bhopal 6",
     "city": "Bhopal",
     "area": "Arera Colony",
-    "stars": 1,
-    "price_per_night_inr": 2200,
+    "stars": 3,
+    "price_per_night_inr": 3100,
     "rating": 3.8,
     "amenities": [
-      "AC",
       "breakfast",
-      "parking",
-      "pool"
+      "wifi"
     ],
-    "free_cancellation": true,
+    "free_cancellation": false,
+    "rooms_left": 10,
     "book_url": "https://example.com/hotel/HT0006"
   },
   {
     "id": "HT0007",
-    "name": "Narmada Suites Bhopal 7",
+    "name": "Palm Haven Bhopal 7",
     "city": "Bhopal",
     "area": "New Market",
-    "stars": 4,
-    "price_per_night_inr": 4500,
-    "rating": 4.7,
+    "stars": 5,
+    "price_per_night_inr": 5000,
+    "rating": 4.2,
     "amenities": [
       "AC",
       "breakfast",
       "parking",
+      "pool",
       "wifi"
     ],
     "free_cancellation": false,
+    "rooms_left": 1,
     "book_url": "https://example.com/hotel/HT0007"
   },
   {
     "id": "HT0008",
-    "name": "Horizon Inn Bhopal 8",
+    "name": "Vindhya Inn Bhopal 8",
     "city": "Bhopal",
     "area": "Habibganj",
-    "stars": 3,
-    "price_per_night_inr": 3800,
-    "rating": 4.5,
-    "amenities": [
-      "breakfast",
-      "parking",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0008"
-  },
-  {
-    "id": "HT0009",
-    "name": "Vindhya Suites Bhopal 9",
-    "city": "Bhopal",
-    "area": "MP Nagar",
-    "stars": 4,
-    "price_per_night_inr": 5000,
+    "stars": 1,
+    "price_per_night_inr": 1300,
     "rating": 3.5,
     "amenities": [
-      "AC",
-      "parking",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0009"
-  },
-  {
-    "id": "HT0010",
-    "name": "Palm Residency Bhopal 10",
-    "city": "Bhopal",
-    "area": "Arera Colony",
-    "stars": 5,
-    "price_per_night_inr": 5700,
-    "rating": 4.3,
-    "amenities": [
-      "AC",
       "parking",
       "pool",
       "wifi"
     ],
     "free_cancellation": true,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0008"
+  },
+  {
+    "id": "HT0009",
+    "name": "Vindhya Stay Bhopal 9",
+    "city": "Bhopal",
+    "area": "MP Nagar",
+    "stars": 5,
+    "price_per_night_inr": 5700,
+    "rating": 4.7,
+    "amenities": [
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0009"
+  },
+  {
+    "id": "HT0010",
+    "name": "Crest Inn Bhopal 10",
+    "city": "Bhopal",
+    "area": "Arera Colony",
+    "stars": 5,
+    "price_per_night_inr": 5900,
+    "rating": 4.4,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 9,
     "book_url": "https://example.com/hotel/HT0010"
   },
   {
@@ -169,241 +182,254 @@
     "name": "Vindhya Residency Bhopal 11",
     "city": "Bhopal",
     "area": "New Market",
-    "stars": 1,
-    "price_per_night_inr": 1500,
-    "rating": 3.7,
+    "stars": 2,
+    "price_per_night_inr": 3000,
+    "rating": 4.7,
     "amenities": [
-      "AC",
       "breakfast",
       "parking",
-      "pool",
       "wifi"
     ],
-    "free_cancellation": false,
+    "free_cancellation": true,
+    "rooms_left": 8,
     "book_url": "https://example.com/hotel/HT0011"
   },
   {
     "id": "HT0012",
-    "name": "Skyline Suites Bhopal 12",
+    "name": "Banyan Residency Bhopal 12",
     "city": "Bhopal",
     "area": "Habibganj",
-    "stars": 4,
-    "price_per_night_inr": 4200,
-    "rating": 3.3,
+    "stars": 3,
+    "price_per_night_inr": 4000,
+    "rating": 4.6,
     "amenities": [
-      "AC",
       "breakfast",
       "parking",
       "pool",
       "wifi"
     ],
-    "free_cancellation": false,
+    "free_cancellation": true,
+    "rooms_left": 2,
     "book_url": "https://example.com/hotel/HT0012"
   },
   {
     "id": "HT0013",
-    "name": "Saffron Lodge Bhopal 13",
+    "name": "Crest Suites Bhopal 13",
     "city": "Bhopal",
     "area": "MP Nagar",
     "stars": 4,
-    "price_per_night_inr": 4800,
-    "rating": 4.1,
+    "price_per_night_inr": 4200,
+    "rating": 4.7,
     "amenities": [
-      "AC",
       "breakfast",
       "parking",
+      "pool",
       "wifi"
     ],
-    "free_cancellation": false,
+    "free_cancellation": true,
+    "rooms_left": 6,
     "book_url": "https://example.com/hotel/HT0013"
   },
   {
     "id": "HT0014",
-    "name": "Banyan Residency Bhopal 14",
+    "name": "Narmada Residency Bhopal 14",
     "city": "Bhopal",
     "area": "Arera Colony",
-    "stars": 2,
-    "price_per_night_inr": 2000,
-    "rating": 4.6,
+    "stars": 4,
+    "price_per_night_inr": 4800,
+    "rating": 3.7,
     "amenities": [
       "AC",
+      "breakfast",
       "parking",
+      "pool",
       "wifi"
     ],
     "free_cancellation": true,
+    "rooms_left": 12,
     "book_url": "https://example.com/hotel/HT0014"
   },
   {
     "id": "HT0015",
-    "name": "Vindhya Residency Bhopal 15",
+    "name": "Banyan Stay Bhopal 15",
     "city": "Bhopal",
     "area": "New Market",
-    "stars": 4,
-    "price_per_night_inr": 4200,
-    "rating": 4.8,
+    "stars": 5,
+    "price_per_night_inr": 4900,
+    "rating": 4.2,
     "amenities": [
       "breakfast",
       "parking",
-      "pool",
       "wifi"
     ],
     "free_cancellation": false,
+    "rooms_left": 7,
     "book_url": "https://example.com/hotel/HT0015"
   },
   {
     "id": "HT0016",
-    "name": "Palm Stay Bhopal 16",
+    "name": "Saffron Inn Bhopal 16",
     "city": "Bhopal",
     "area": "Habibganj",
-    "stars": 2,
-    "price_per_night_inr": 2000,
-    "rating": 4.8,
+    "stars": 4,
+    "price_per_night_inr": 4000,
+    "rating": 3.3,
     "amenities": [
       "AC",
-      "parking"
+      "breakfast",
+      "pool",
+      "wifi"
     ],
-    "free_cancellation": false,
+    "free_cancellation": true,
+    "rooms_left": 10,
     "book_url": "https://example.com/hotel/HT0016"
   },
   {
     "id": "HT0017",
-    "name": "Saffron Inn Bhopal 17",
+    "name": "Aravalli Retreat Bhopal 17",
     "city": "Bhopal",
     "area": "MP Nagar",
-    "stars": 2,
-    "price_per_night_inr": 2300,
-    "rating": 3.8,
+    "stars": 1,
+    "price_per_night_inr": 1400,
+    "rating": 4.2,
     "amenities": [
-      "AC",
       "breakfast",
       "wifi"
     ],
-    "free_cancellation": true,
+    "free_cancellation": false,
+    "rooms_left": 2,
     "book_url": "https://example.com/hotel/HT0017"
   },
   {
     "id": "HT0018",
-    "name": "Vindhya Inn Bhopal 18",
+    "name": "Palm Haven Bhopal 18",
     "city": "Bhopal",
     "area": "Arera Colony",
-    "stars": 5,
-    "price_per_night_inr": 4900,
-    "rating": 4.5,
+    "stars": 4,
+    "price_per_night_inr": 4300,
+    "rating": 4.6,
     "amenities": [
-      "breakfast",
-      "parking",
+      "AC",
+      "pool",
       "wifi"
     ],
     "free_cancellation": true,
+    "rooms_left": 13,
     "book_url": "https://example.com/hotel/HT0018"
   },
   {
     "id": "HT0019",
-    "name": "Riverview Lodge Indore 1",
+    "name": "Crest Retreat Indore 1",
     "city": "Indore",
     "area": "Vijay Nagar",
-    "stars": 3,
-    "price_per_night_inr": 3500,
-    "rating": 2.7,
+    "stars": 2,
+    "price_per_night_inr": 2400,
+    "rating": 2.8,
     "amenities": [
       "AC",
       "breakfast",
+      "parking",
       "pool",
       "wifi"
     ],
     "free_cancellation": false,
+    "rooms_left": 7,
     "book_url": "https://example.com/hotel/HT0019"
   },
   {
     "id": "HT0020",
-    "name": "Vindhya Suites Indore 2",
+    "name": "Lotus Retreat Indore 2",
     "city": "Indore",
     "area": "Palasia",
     "stars": 5,
-    "price_per_night_inr": 5100,
-    "rating": 4.2,
+    "price_per_night_inr": 5000,
+    "rating": 4.5,
     "amenities": [
       "breakfast",
+      "parking",
+      "pool",
       "wifi"
     ],
     "free_cancellation": true,
+    "rooms_left": 6,
     "book_url": "https://example.com/hotel/HT0020"
   },
   {
     "id": "HT0021",
-    "name": "Amaltas Residency Indore 3",
+    "name": "Lotus Lodge Indore 3",
     "city": "Indore",
     "area": "Rajwada",
-    "stars": 2,
-    "price_per_night_inr": 2800,
-    "rating": 4.6,
+    "stars": 3,
+    "price_per_night_inr": 3700,
+    "rating": 4.1,
     "amenities": [
+      "AC",
       "breakfast",
-      "parking"
+      "parking",
+      "pool",
+      "wifi"
     ],
     "free_cancellation": false,
+    "rooms_left": 11,
     "book_url": "https://example.com/hotel/HT0021"
   },
   {
     "id": "HT0022",
-    "name": "Aravalli Lodge Indore 4",
+    "name": "Lotus Haven Indore 4",
     "city": "Indore",
     "area": "Bhawarkua",
-    "stars": 2,
-    "price_per_night_inr": 2900,
-    "rating": 4.8,
+    "stars": 4,
+    "price_per_night_inr": 4500,
+    "rating": 4.2,
     "amenities": [
       "AC",
-      "breakfast",
-      "parking",
-      "pool"
+      "wifi"
     ],
-    "free_cancellation": false,
+    "free_cancellation": true,
+    "rooms_left": 11,
     "book_url": "https://example.com/hotel/HT0022"
   },
   {
     "id": "HT0023",
-    "name": "Crest Retreat Indore 5",
+    "name": "Saffron Retreat Indore 5",
     "city": "Indore",
     "area": "Vijay Nagar",
-    "stars": 2,
-    "price_per_night_inr": 2400,
-    "rating": 3.7,
+    "stars": 3,
+    "price_per_night_inr": 3100,
+    "rating": 2.8,
     "amenities": [
-      "AC",
-      "breakfast",
       "parking",
-      "pool",
       "wifi"
     ],
-    "free_cancellation": true,
+    "free_cancellation": false,
+    "rooms_left": 2,
     "book_url": "https://example.com/hotel/HT0023"
   },
   {
     "id": "HT0024",
-    "name": "Skyline Haven Indore 6",
+    "name": "Narmada Inn Indore 6",
     "city": "Indore",
     "area": "Palasia",
     "stars": 3,
-    "price_per_night_inr": 3800,
-    "rating": 2.9,
+    "price_per_night_inr": 2900,
+    "rating": 2.5,
     "amenities": [
+      "AC",
       "breakfast",
-      "parking",
-      "pool",
       "wifi"
     ],
-    "free_cancellation": true,
+    "free_cancellation": false,
+    "rooms_left": 0,
     "book_url": "https://example.com/hotel/HT0024"
   },
   {
     "id": "HT0025",
-    "name": "Vindhya Inn Indore 7",
+    "name": "Narmada Retreat Indore 7",
     "city": "Indore",
     "area": "Rajwada",
-    "stars": 3,
-    "price_per_night_inr": 3200,
-    "rating": 3.1,
+    "stars": 4,
+    "price_per_night_inr": 3900,
+    "rating": 3.2,
     "amenities": [
       "AC",
       "breakfast",
@@ -411,281 +437,177 @@
       "pool",
       "wifi"
     ],
-    "free_cancellation": false,
+    "free_cancellation": true,
+    "rooms_left": 0,
     "book_url": "https://example.com/hotel/HT0025"
   },
   {
     "id": "HT0026",
-    "name": "Crest Inn Indore 8",
+    "name": "Crest Haven Indore 8",
     "city": "Indore",
     "area": "Bhawarkua",
     "stars": 1,
-    "price_per_night_inr": 1300,
+    "price_per_night_inr": 2300,
     "rating": 3.9,
     "amenities": [
       "AC",
-      "breakfast",
+      "parking",
       "pool"
     ],
     "free_cancellation": true,
+    "rooms_left": 7,
     "book_url": "https://example.com/hotel/HT0026"
   },
   {
     "id": "HT0027",
-    "name": "Narmada Residency Indore 9",
+    "name": "Lotus Haven Indore 9",
     "city": "Indore",
     "area": "Vijay Nagar",
-    "stars": 3,
-    "price_per_night_inr": 3100,
-    "rating": 2.9,
+    "stars": 1,
+    "price_per_night_inr": 1900,
+    "rating": 4.4,
     "amenities": [
       "AC",
+      "breakfast",
       "parking",
       "pool",
       "wifi"
     ],
     "free_cancellation": false,
+    "rooms_left": 5,
     "book_url": "https://example.com/hotel/HT0027"
   },
   {
     "id": "HT0028",
-    "name": "Vindhya Suites Indore 10",
+    "name": "Amaltas Retreat Indore 10",
     "city": "Indore",
     "area": "Palasia",
     "stars": 1,
-    "price_per_night_inr": 2200,
-    "rating": 3.6,
+    "price_per_night_inr": 2000,
+    "rating": 3.5,
     "amenities": [
+      "AC",
+      "breakfast",
       "parking",
-      "pool"
+      "pool",
+      "wifi"
     ],
     "free_cancellation": true,
+    "rooms_left": 0,
     "book_url": "https://example.com/hotel/HT0028"
   },
   {
     "id": "HT0029",
-    "name": "Narmada Inn Indore 11",
+    "name": "Horizon Inn Indore 11",
     "city": "Indore",
     "area": "Rajwada",
-    "stars": 2,
-    "price_per_night_inr": 2800,
-    "rating": 2.5,
+    "stars": 4,
+    "price_per_night_inr": 4100,
+    "rating": 3.9,
     "amenities": [
+      "AC",
+      "breakfast",
       "pool",
       "wifi"
     ],
     "free_cancellation": false,
+    "rooms_left": 14,
     "book_url": "https://example.com/hotel/HT0029"
   },
   {
     "id": "HT0030",
-    "name": "Narmada Inn Indore 12",
+    "name": "Amaltas Stay Indore 12",
     "city": "Indore",
     "area": "Bhawarkua",
-    "stars": 4,
-    "price_per_night_inr": 3900,
-    "rating": 3.2,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0030"
-  },
-  {
-    "id": "HT0031",
-    "name": "Skyline Stay Indore 13",
-    "city": "Indore",
-    "area": "Vijay Nagar",
     "stars": 5,
-    "price_per_night_inr": 5700,
-    "rating": 4.6,
-    "amenities": [
-      "breakfast",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0031"
-  },
-  {
-    "id": "HT0032",
-    "name": "Riverview Stay Indore 14",
-    "city": "Indore",
-    "area": "Palasia",
-    "stars": 5,
-    "price_per_night_inr": 5800,
+    "price_per_night_inr": 5500,
     "rating": 4.7,
     "amenities": [
       "AC",
       "parking",
+      "pool",
       "wifi"
     ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0032"
+    "free_cancellation": false,
+    "rooms_left": 8,
+    "book_url": "https://example.com/hotel/HT0030"
   },
   {
-    "id": "HT0033",
-    "name": "Saffron Residency Indore 15",
+    "id": "HT0031",
+    "name": "Crest Residency Indore 13",
     "city": "Indore",
-    "area": "Rajwada",
-    "stars": 1,
-    "price_per_night_inr": 1900,
+    "area": "Vijay Nagar",
+    "stars": 3,
+    "price_per_night_inr": 3200,
     "rating": 3.1,
     "amenities": [
       "AC",
       "breakfast",
       "parking",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0031"
+  },
+  {
+    "id": "HT0032",
+    "name": "Banyan Haven Indore 14",
+    "city": "Indore",
+    "area": "Palasia",
+    "stars": 3,
+    "price_per_night_inr": 3100,
+    "rating": 4.0,
+    "amenities": [
+      "AC",
+      "parking",
       "pool",
       "wifi"
     ],
-    "free_cancellation": false,
+    "free_cancellation": true,
+    "rooms_left": 8,
+    "book_url": "https://example.com/hotel/HT0032"
+  },
+  {
+    "id": "HT0033",
+    "name": "Banyan Stay Indore 15",
+    "city": "Indore",
+    "area": "Rajwada",
+    "stars": 5,
+    "price_per_night_inr": 5000,
+    "rating": 4.5,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 14,
     "book_url": "https://example.com/hotel/HT0033"
   },
   {
     "id": "HT0034",
-    "name": "Narmada Lodge Indore 16",
+    "name": "Horizon Stay Indore 16",
     "city": "Indore",
     "area": "Bhawarkua",
-    "stars": 1,
-    "price_per_night_inr": 2000,
-    "rating": 4.2,
+    "stars": 3,
+    "price_per_night_inr": 3300,
+    "rating": 2.6,
     "amenities": [
       "AC",
-      "breakfast",
-      "parking",
-      "pool",
       "wifi"
     ],
     "free_cancellation": false,
+    "rooms_left": 9,
     "book_url": "https://example.com/hotel/HT0034"
   },
   {
     "id": "HT0035",
-    "name": "Horizon Retreat Indore 17",
+    "name": "Palm Inn Indore 17",
     "city": "Indore",
     "area": "Vijay Nagar",
-    "stars": 2,
-    "price_per_night_inr": 2000,
-    "rating": 4.5,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0035"
-  },
-  {
-    "id": "HT0036",
-    "name": "Narmada Retreat Indore 18",
-    "city": "Indore",
-    "area": "Palasia",
-    "stars": 4,
-    "price_per_night_inr": 4300,
-    "rating": 4.5,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0036"
-  },
-  {
-    "id": "HT0037",
-    "name": "Narmada Stay Indore 19",
-    "city": "Indore",
-    "area": "Rajwada",
-    "stars": 3,
-    "price_per_night_inr": 3300,
-    "rating": 2.7,
-    "amenities": [
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0037"
-  },
-  {
-    "id": "HT0038",
-    "name": "Aravalli Residency Indore 20",
-    "city": "Indore",
-    "area": "Bhawarkua",
-    "stars": 4,
-    "price_per_night_inr": 4200,
-    "rating": 3.2,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0038"
-  },
-  {
-    "id": "HT0039",
-    "name": "Banyan Haven Delhi 1",
-    "city": "Delhi",
-    "area": "Connaught Place",
-    "stars": 4,
-    "price_per_night_inr": 4600,
-    "rating": 3.5,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0039"
-  },
-  {
-    "id": "HT0040",
-    "name": "Banyan Stay Delhi 2",
-    "city": "Delhi",
-    "area": "Paharganj",
-    "stars": 5,
-    "price_per_night_inr": 5200,
-    "rating": 4.5,
-    "amenities": [
-      "AC",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0040"
-  },
-  {
-    "id": "HT0041",
-    "name": "Banyan Residency Delhi 3",
-    "city": "Delhi",
-    "area": "Aerocity",
-    "stars": 3,
-    "price_per_night_inr": 3300,
-    "rating": 3.8,
-    "amenities": [
-      "AC",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0041"
-  },
-  {
-    "id": "HT0042",
-    "name": "Crest Lodge Delhi 4",
-    "city": "Delhi",
-    "area": "Karol Bagh",
     "stars": 5,
     "price_per_night_inr": 5700,
     "rating": 4.7,
@@ -696,34 +618,159 @@
       "pool",
       "wifi"
     ],
+    "free_cancellation": true,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0035"
+  },
+  {
+    "id": "HT0036",
+    "name": "Lotus Residency Indore 18",
+    "city": "Indore",
+    "area": "Palasia",
+    "stars": 1,
+    "price_per_night_inr": 1600,
+    "rating": 2.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0036"
+  },
+  {
+    "id": "HT0037",
+    "name": "Lotus Inn Delhi 1",
+    "city": "Delhi",
+    "area": "Connaught Place",
+    "stars": 4,
+    "price_per_night_inr": 4400,
+    "rating": 4.8,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
     "free_cancellation": false,
+    "rooms_left": 13,
+    "book_url": "https://example.com/hotel/HT0037"
+  },
+  {
+    "id": "HT0038",
+    "name": "Narmada Suites Delhi 2",
+    "city": "Delhi",
+    "area": "Paharganj",
+    "stars": 4,
+    "price_per_night_inr": 4500,
+    "rating": 3.7,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0038"
+  },
+  {
+    "id": "HT0039",
+    "name": "Banyan Retreat Delhi 3",
+    "city": "Delhi",
+    "area": "Aerocity",
+    "stars": 3,
+    "price_per_night_inr": 3700,
+    "rating": 2.7,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0039"
+  },
+  {
+    "id": "HT0040",
+    "name": "Aravalli Stay Delhi 4",
+    "city": "Delhi",
+    "area": "Karol Bagh",
+    "stars": 5,
+    "price_per_night_inr": 5400,
+    "rating": 4.3,
+    "amenities": [
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0040"
+  },
+  {
+    "id": "HT0041",
+    "name": "Horizon Inn Delhi 5",
+    "city": "Delhi",
+    "area": "Connaught Place",
+    "stars": 1,
+    "price_per_night_inr": 1300,
+    "rating": 4.2,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0041"
+  },
+  {
+    "id": "HT0042",
+    "name": "Narmada Suites Delhi 6",
+    "city": "Delhi",
+    "area": "Paharganj",
+    "stars": 5,
+    "price_per_night_inr": 5600,
+    "rating": 4.3,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 1,
     "book_url": "https://example.com/hotel/HT0042"
   },
   {
     "id": "HT0043",
-    "name": "Palm Lodge Delhi 5",
+    "name": "Skyline Inn Delhi 7",
     "city": "Delhi",
-    "area": "Connaught Place",
-    "stars": 1,
-    "price_per_night_inr": 2300,
-    "rating": 4.2,
+    "area": "Aerocity",
+    "stars": 4,
+    "price_per_night_inr": 4600,
+    "rating": 4.0,
     "amenities": [
       "AC",
-      "breakfast",
-      "parking",
+      "pool",
       "wifi"
     ],
     "free_cancellation": true,
+    "rooms_left": 13,
     "book_url": "https://example.com/hotel/HT0043"
   },
   {
     "id": "HT0044",
-    "name": "Aravalli Residency Delhi 6",
+    "name": "Saffron Inn Delhi 8",
     "city": "Delhi",
-    "area": "Paharganj",
-    "stars": 2,
-    "price_per_night_inr": 2100,
-    "rating": 3.5,
+    "area": "Karol Bagh",
+    "stars": 4,
+    "price_per_night_inr": 4100,
+    "rating": 4.5,
     "amenities": [
       "AC",
       "breakfast",
@@ -731,49 +778,157 @@
       "pool",
       "wifi"
     ],
-    "free_cancellation": false,
+    "free_cancellation": true,
+    "rooms_left": 9,
     "book_url": "https://example.com/hotel/HT0044"
   },
   {
     "id": "HT0045",
-    "name": "Palm Haven Delhi 7",
+    "name": "Narmada Suites Delhi 9",
     "city": "Delhi",
-    "area": "Aerocity",
+    "area": "Connaught Place",
     "stars": 3,
-    "price_per_night_inr": 3500,
-    "rating": 3.0,
+    "price_per_night_inr": 3800,
+    "rating": 2.7,
     "amenities": [
+      "breakfast",
+      "parking",
       "pool",
       "wifi"
     ],
-    "free_cancellation": false,
+    "free_cancellation": true,
+    "rooms_left": 12,
     "book_url": "https://example.com/hotel/HT0045"
   },
   {
     "id": "HT0046",
-    "name": "Horizon Retreat Delhi 8",
+    "name": "Skyline Lodge Delhi 10",
     "city": "Delhi",
-    "area": "Karol Bagh",
+    "area": "Paharganj",
     "stars": 4,
-    "price_per_night_inr": 4500,
-    "rating": 4.6,
+    "price_per_night_inr": 4200,
+    "rating": 3.6,
     "amenities": [
+      "AC",
       "breakfast",
       "parking",
       "pool",
       "wifi"
     ],
     "free_cancellation": true,
+    "rooms_left": 14,
     "book_url": "https://example.com/hotel/HT0046"
   },
   {
     "id": "HT0047",
-    "name": "Saffron Inn Delhi 9",
+    "name": "Skyline Inn Delhi 11",
+    "city": "Delhi",
+    "area": "Aerocity",
+    "stars": 5,
+    "price_per_night_inr": 5800,
+    "rating": 4.4,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 10,
+    "book_url": "https://example.com/hotel/HT0047"
+  },
+  {
+    "id": "HT0048",
+    "name": "Riverview Inn Delhi 12",
+    "city": "Delhi",
+    "area": "Karol Bagh",
+    "stars": 1,
+    "price_per_night_inr": 2000,
+    "rating": 2.9,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0048"
+  },
+  {
+    "id": "HT0049",
+    "name": "Palm Haven Delhi 13",
     "city": "Delhi",
     "area": "Connaught Place",
+    "stars": 3,
+    "price_per_night_inr": 4000,
+    "rating": 2.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0049"
+  },
+  {
+    "id": "HT0050",
+    "name": "Amaltas Stay Delhi 14",
+    "city": "Delhi",
+    "area": "Paharganj",
+    "stars": 3,
+    "price_per_night_inr": 3200,
+    "rating": 4.3,
+    "amenities": [
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0050"
+  },
+  {
+    "id": "HT0051",
+    "name": "Palm Suites Delhi 15",
+    "city": "Delhi",
+    "area": "Aerocity",
     "stars": 2,
-    "price_per_night_inr": 2500,
+    "price_per_night_inr": 3200,
     "rating": 4.2,
+    "amenities": [
+      "AC",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0051"
+  },
+  {
+    "id": "HT0052",
+    "name": "Riverview Residency Delhi 16",
+    "city": "Delhi",
+    "area": "Karol Bagh",
+    "stars": 5,
+    "price_per_night_inr": 5200,
+    "rating": 4.2,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0052"
+  },
+  {
+    "id": "HT0053",
+    "name": "Palm Retreat Delhi 17",
+    "city": "Delhi",
+    "area": "Connaught Place",
+    "stars": 4,
+    "price_per_night_inr": 4400,
+    "rating": 4.3,
     "amenities": [
       "AC",
       "breakfast",
@@ -782,97 +937,104 @@
       "wifi"
     ],
     "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0047"
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0053"
   },
   {
-    "id": "HT0048",
-    "name": "Vindhya Lodge Delhi 10",
-    "city": "Delhi",
-    "area": "Paharganj",
-    "stars": 1,
-    "price_per_night_inr": 1600,
-    "rating": 4.7,
+    "id": "HT0054",
+    "name": "Lotus Haven Mumbai 1",
+    "city": "Mumbai",
+    "area": "Andheri West",
+    "stars": 4,
+    "price_per_night_inr": 4400,
+    "rating": 3.4,
     "amenities": [
       "AC",
-      "parking",
-      "pool"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0048"
-  },
-  {
-    "id": "HT0049",
-    "name": "Narmada Lodge Delhi 11",
-    "city": "Delhi",
-    "area": "Aerocity",
-    "stars": 1,
-    "price_per_night_inr": 1900,
-    "rating": 2.7,
-    "amenities": [
       "breakfast",
+      "parking",
       "wifi"
     ],
     "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0049"
+    "rooms_left": 14,
+    "book_url": "https://example.com/hotel/HT0054"
   },
   {
-    "id": "HT0050",
-    "name": "Amaltas Suites Delhi 12",
-    "city": "Delhi",
-    "area": "Karol Bagh",
-    "stars": 2,
+    "id": "HT0055",
+    "name": "Narmada Residency Mumbai 2",
+    "city": "Mumbai",
+    "area": "Bandra",
+    "stars": 5,
+    "price_per_night_inr": 5500,
+    "rating": 4.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 13,
+    "book_url": "https://example.com/hotel/HT0055"
+  },
+  {
+    "id": "HT0056",
+    "name": "Horizon Suites Mumbai 3",
+    "city": "Mumbai",
+    "area": "Colaba",
+    "stars": 1,
     "price_per_night_inr": 2200,
     "rating": 3.7,
     "amenities": [
       "AC",
       "breakfast",
-      "parking",
-      "wifi"
+      "pool"
     ],
     "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0050"
+    "rooms_left": 14,
+    "book_url": "https://example.com/hotel/HT0056"
   },
   {
-    "id": "HT0051",
-    "name": "Horizon Retreat Delhi 13",
-    "city": "Delhi",
-    "area": "Connaught Place",
-    "stars": 5,
-    "price_per_night_inr": 5000,
-    "rating": 4.8,
+    "id": "HT0057",
+    "name": "Palm Haven Mumbai 4",
+    "city": "Mumbai",
+    "area": "Powai",
+    "stars": 1,
+    "price_per_night_inr": 2200,
+    "rating": 4.1,
+    "amenities": [
+      "breakfast",
+      "pool"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0057"
+  },
+  {
+    "id": "HT0058",
+    "name": "Crest Retreat Mumbai 5",
+    "city": "Mumbai",
+    "area": "Andheri West",
+    "stars": 2,
+    "price_per_night_inr": 2100,
+    "rating": 4.5,
     "amenities": [
       "AC",
       "breakfast",
       "parking",
-      "pool",
-      "wifi"
+      "pool"
     ],
     "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0051"
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0058"
   },
   {
-    "id": "HT0052",
-    "name": "Narmada Retreat Delhi 14",
-    "city": "Delhi",
-    "area": "Paharganj",
-    "stars": 3,
-    "price_per_night_inr": 3400,
-    "rating": 3.1,
-    "amenities": [
-      "AC",
-      "parking",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0052"
-  },
-  {
-    "id": "HT0053",
-    "name": "Aravalli Residency Delhi 15",
-    "city": "Delhi",
-    "area": "Aerocity",
-    "stars": 3,
-    "price_per_night_inr": 3500,
+    "id": "HT0059",
+    "name": "Narmada Suites Mumbai 6",
+    "city": "Mumbai",
+    "area": "Bandra",
+    "stars": 4,
+    "price_per_night_inr": 4600,
     "rating": 3.9,
     "amenities": [
       "breakfast",
@@ -880,17 +1042,108 @@
       "pool",
       "wifi"
     ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0053"
+    "free_cancellation": true,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0059"
   },
   {
-    "id": "HT0054",
-    "name": "Skyline Haven Delhi 16",
-    "city": "Delhi",
-    "area": "Karol Bagh",
+    "id": "HT0060",
+    "name": "Lotus Retreat Mumbai 7",
+    "city": "Mumbai",
+    "area": "Colaba",
+    "stars": 4,
+    "price_per_night_inr": 4800,
+    "rating": 3.8,
+    "amenities": [
+      "AC",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0060"
+  },
+  {
+    "id": "HT0061",
+    "name": "Palm Stay Mumbai 8",
+    "city": "Mumbai",
+    "area": "Powai",
+    "stars": 4,
+    "price_per_night_inr": 4400,
+    "rating": 3.2,
+    "amenities": [
+      "AC",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 13,
+    "book_url": "https://example.com/hotel/HT0061"
+  },
+  {
+    "id": "HT0062",
+    "name": "Aravalli Inn Mumbai 9",
+    "city": "Mumbai",
+    "area": "Andheri West",
+    "stars": 1,
+    "price_per_night_inr": 2200,
+    "rating": 4.3,
+    "amenities": [
+      "AC",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0062"
+  },
+  {
+    "id": "HT0063",
+    "name": "Aravalli Stay Mumbai 10",
+    "city": "Mumbai",
+    "area": "Bandra",
     "stars": 2,
-    "price_per_night_inr": 2500,
-    "rating": 3.5,
+    "price_per_night_inr": 2800,
+    "rating": 4.9,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0063"
+  },
+  {
+    "id": "HT0064",
+    "name": "Horizon Suites Mumbai 11",
+    "city": "Mumbai",
+    "area": "Colaba",
+    "stars": 2,
+    "price_per_night_inr": 3000,
+    "rating": 4.7,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0064"
+  },
+  {
+    "id": "HT0065",
+    "name": "Saffron Suites Mumbai 12",
+    "city": "Mumbai",
+    "area": "Powai",
+    "stars": 1,
+    "price_per_night_inr": 2200,
+    "rating": 4.4,
     "amenities": [
       "AC",
       "breakfast",
@@ -898,15 +1151,89 @@
       "wifi"
     ],
     "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0054"
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0065"
   },
   {
-    "id": "HT0055",
-    "name": "Banyan Lodge Delhi 17",
-    "city": "Delhi",
-    "area": "Connaught Place",
-    "stars": 4,
-    "price_per_night_inr": 3800,
+    "id": "HT0066",
+    "name": "Amaltas Haven Mumbai 13",
+    "city": "Mumbai",
+    "area": "Andheri West",
+    "stars": 5,
+    "price_per_night_inr": 4700,
+    "rating": 4.3,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 10,
+    "book_url": "https://example.com/hotel/HT0066"
+  },
+  {
+    "id": "HT0067",
+    "name": "Saffron Haven Mumbai 14",
+    "city": "Mumbai",
+    "area": "Bandra",
+    "stars": 5,
+    "price_per_night_inr": 5100,
+    "rating": 4.2,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0067"
+  },
+  {
+    "id": "HT0068",
+    "name": "Saffron Retreat Mumbai 15",
+    "city": "Mumbai",
+    "area": "Colaba",
+    "stars": 1,
+    "price_per_night_inr": 1800,
+    "rating": 4.3,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0068"
+  },
+  {
+    "id": "HT0069",
+    "name": "Riverview Stay Mumbai 16",
+    "city": "Mumbai",
+    "area": "Powai",
+    "stars": 1,
+    "price_per_night_inr": 2100,
+    "rating": 3.5,
+    "amenities": [
+      "AC",
+      "breakfast"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0069"
+  },
+  {
+    "id": "HT0070",
+    "name": "Aravalli Stay Mumbai 17",
+    "city": "Mumbai",
+    "area": "Andheri West",
+    "stars": 1,
+    "price_per_night_inr": 1400,
     "rating": 3.3,
     "amenities": [
       "AC",
@@ -916,31 +1243,191 @@
       "wifi"
     ],
     "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0055"
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0070"
   },
   {
-    "id": "HT0056",
-    "name": "Saffron Inn Delhi 18",
-    "city": "Delhi",
-    "area": "Paharganj",
+    "id": "HT0071",
+    "name": "Aravalli Suites Mumbai 18",
+    "city": "Mumbai",
+    "area": "Bandra",
+    "stars": 5,
+    "price_per_night_inr": 5600,
+    "rating": 4.9,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0071"
+  },
+  {
+    "id": "HT0072",
+    "name": "Crest Residency Pune 1",
+    "city": "Pune",
+    "area": "Koregaon Park",
     "stars": 2,
-    "price_per_night_inr": 2500,
-    "rating": 4.1,
+    "price_per_night_inr": 2900,
+    "rating": 4.9,
     "amenities": [
       "AC",
+      "parking",
+      "pool",
       "wifi"
     ],
     "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0056"
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0072"
   },
   {
-    "id": "HT0057",
-    "name": "Skyline Retreat Mumbai 1",
-    "city": "Mumbai",
-    "area": "Andheri West",
+    "id": "HT0073",
+    "name": "Lotus Stay Pune 2",
+    "city": "Pune",
+    "area": "Hinjewadi",
+    "stars": 3,
+    "price_per_night_inr": 3700,
+    "rating": 3.9,
+    "amenities": [
+      "AC",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0073"
+  },
+  {
+    "id": "HT0074",
+    "name": "Amaltas Suites Pune 3",
+    "city": "Pune",
+    "area": "Shivajinagar",
+    "stars": 4,
+    "price_per_night_inr": 4200,
+    "rating": 3.9,
+    "amenities": [
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0074"
+  },
+  {
+    "id": "HT0075",
+    "name": "Banyan Lodge Pune 4",
+    "city": "Pune",
+    "area": "Viman Nagar",
+    "stars": 1,
+    "price_per_night_inr": 1600,
+    "rating": 4.4,
+    "amenities": [
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0075"
+  },
+  {
+    "id": "HT0076",
+    "name": "Narmada Stay Pune 5",
+    "city": "Pune",
+    "area": "Koregaon Park",
+    "stars": 3,
+    "price_per_night_inr": 4000,
+    "rating": 3.1,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0076"
+  },
+  {
+    "id": "HT0077",
+    "name": "Vindhya Haven Pune 6",
+    "city": "Pune",
+    "area": "Hinjewadi",
+    "stars": 2,
+    "price_per_night_inr": 2600,
+    "rating": 3.2,
+    "amenities": [
+      "AC",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0077"
+  },
+  {
+    "id": "HT0078",
+    "name": "Amaltas Haven Pune 7",
+    "city": "Pune",
+    "area": "Shivajinagar",
+    "stars": 1,
+    "price_per_night_inr": 2100,
+    "rating": 4.0,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0078"
+  },
+  {
+    "id": "HT0079",
+    "name": "Horizon Suites Pune 8",
+    "city": "Pune",
+    "area": "Viman Nagar",
+    "stars": 4,
+    "price_per_night_inr": 3800,
+    "rating": 4.8,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0079"
+  },
+  {
+    "id": "HT0080",
+    "name": "Lotus Stay Pune 9",
+    "city": "Pune",
+    "area": "Koregaon Park",
     "stars": 3,
     "price_per_night_inr": 3900,
-    "rating": 4.0,
+    "rating": 4.1,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0080"
+  },
+  {
+    "id": "HT0081",
+    "name": "Riverview Lodge Pune 10",
+    "city": "Pune",
+    "area": "Hinjewadi",
+    "stars": 3,
+    "price_per_night_inr": 3700,
+    "rating": 4.6,
     "amenities": [
       "AC",
       "breakfast",
@@ -948,15 +1435,301 @@
       "wifi"
     ],
     "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0057"
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0081"
   },
   {
-    "id": "HT0058",
-    "name": "Vindhya Stay Mumbai 2",
-    "city": "Mumbai",
-    "area": "Bandra",
-    "stars": 2,
-    "price_per_night_inr": 2100,
+    "id": "HT0082",
+    "name": "Saffron Suites Pune 11",
+    "city": "Pune",
+    "area": "Shivajinagar",
+    "stars": 1,
+    "price_per_night_inr": 1100,
+    "rating": 4.0,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 13,
+    "book_url": "https://example.com/hotel/HT0082"
+  },
+  {
+    "id": "HT0083",
+    "name": "Amaltas Suites Pune 12",
+    "city": "Pune",
+    "area": "Viman Nagar",
+    "stars": 1,
+    "price_per_night_inr": 2000,
+    "rating": 2.6,
+    "amenities": [
+      "breakfast",
+      "parking"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0083"
+  },
+  {
+    "id": "HT0084",
+    "name": "Horizon Suites Pune 13",
+    "city": "Pune",
+    "area": "Koregaon Park",
+    "stars": 5,
+    "price_per_night_inr": 5600,
+    "rating": 4.2,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0084"
+  },
+  {
+    "id": "HT0085",
+    "name": "Aravalli Suites Pune 14",
+    "city": "Pune",
+    "area": "Hinjewadi",
+    "stars": 1,
+    "price_per_night_inr": 1100,
+    "rating": 2.9,
+    "amenities": [
+      "AC",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0085"
+  },
+  {
+    "id": "HT0086",
+    "name": "Vindhya Retreat Pune 15",
+    "city": "Pune",
+    "area": "Shivajinagar",
+    "stars": 3,
+    "price_per_night_inr": 3200,
+    "rating": 3.2,
+    "amenities": [
+      "AC",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 14,
+    "book_url": "https://example.com/hotel/HT0086"
+  },
+  {
+    "id": "HT0087",
+    "name": "Banyan Haven Pune 16",
+    "city": "Pune",
+    "area": "Viman Nagar",
+    "stars": 3,
+    "price_per_night_inr": 3700,
+    "rating": 2.9,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0087"
+  },
+  {
+    "id": "HT0088",
+    "name": "Horizon Haven Pune 17",
+    "city": "Pune",
+    "area": "Koregaon Park",
+    "stars": 4,
+    "price_per_night_inr": 4300,
+    "rating": 4.1,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0088"
+  },
+  {
+    "id": "HT0089",
+    "name": "Riverview Stay Pune 18",
+    "city": "Pune",
+    "area": "Hinjewadi",
+    "stars": 3,
+    "price_per_night_inr": 4000,
+    "rating": 4.2,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0089"
+  },
+  {
+    "id": "HT0090",
+    "name": "Saffron Stay Bangalore 1",
+    "city": "Bangalore",
+    "area": "Indiranagar",
+    "stars": 5,
+    "price_per_night_inr": 4700,
+    "rating": 4.7,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0090"
+  },
+  {
+    "id": "HT0091",
+    "name": "Aravalli Haven Bangalore 2",
+    "city": "Bangalore",
+    "area": "Koramangala",
+    "stars": 3,
+    "price_per_night_inr": 2900,
+    "rating": 4.2,
+    "amenities": [
+      "AC",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0091"
+  },
+  {
+    "id": "HT0092",
+    "name": "Aravalli Lodge Bangalore 3",
+    "city": "Bangalore",
+    "area": "MG Road",
+    "stars": 3,
+    "price_per_night_inr": 3500,
+    "rating": 2.7,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0092"
+  },
+  {
+    "id": "HT0093",
+    "name": "Horizon Stay Bangalore 4",
+    "city": "Bangalore",
+    "area": "Whitefield",
+    "stars": 4,
+    "price_per_night_inr": 4000,
+    "rating": 4.2,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0093"
+  },
+  {
+    "id": "HT0094",
+    "name": "Aravalli Retreat Bangalore 5",
+    "city": "Bangalore",
+    "area": "Indiranagar",
+    "stars": 4,
+    "price_per_night_inr": 4700,
+    "rating": 3.7,
+    "amenities": [
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0094"
+  },
+  {
+    "id": "HT0095",
+    "name": "Narmada Retreat Bangalore 6",
+    "city": "Bangalore",
+    "area": "Koramangala",
+    "stars": 3,
+    "price_per_night_inr": 4000,
+    "rating": 4.5,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0095"
+  },
+  {
+    "id": "HT0096",
+    "name": "Amaltas Lodge Bangalore 7",
+    "city": "Bangalore",
+    "area": "MG Road",
+    "stars": 1,
+    "price_per_night_inr": 1400,
+    "rating": 4.8,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0096"
+  },
+  {
+    "id": "HT0097",
+    "name": "Banyan Residency Bangalore 8",
+    "city": "Bangalore",
+    "area": "Whitefield",
+    "stars": 1,
+    "price_per_night_inr": 1100,
+    "rating": 2.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0097"
+  },
+  {
+    "id": "HT0098",
+    "name": "Aravalli Retreat Bangalore 9",
+    "city": "Bangalore",
+    "area": "Indiranagar",
+    "stars": 4,
+    "price_per_night_inr": 4900,
     "rating": 4.5,
     "amenities": [
       "AC",
@@ -964,31 +1737,88 @@
       "pool",
       "wifi"
     ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0058"
+    "free_cancellation": true,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0098"
   },
   {
-    "id": "HT0059",
-    "name": "Riverview Inn Mumbai 3",
-    "city": "Mumbai",
-    "area": "Colaba",
-    "stars": 1,
-    "price_per_night_inr": 1700,
-    "rating": 4.0,
+    "id": "HT0099",
+    "name": "Crest Retreat Bangalore 10",
+    "city": "Bangalore",
+    "area": "Koramangala",
+    "stars": 4,
+    "price_per_night_inr": 4000,
+    "rating": 4.9,
     "amenities": [
+      "AC",
       "breakfast",
-      "pool"
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0099"
+  },
+  {
+    "id": "HT0100",
+    "name": "Lotus Stay Bangalore 11",
+    "city": "Bangalore",
+    "area": "MG Road",
+    "stars": 4,
+    "price_per_night_inr": 4100,
+    "rating": 3.8,
+    "amenities": [
+      "AC",
+      "pool",
+      "wifi"
     ],
     "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0059"
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0100"
   },
   {
-    "id": "HT0060",
-    "name": "Horizon Stay Mumbai 4",
-    "city": "Mumbai",
-    "area": "Powai",
-    "stars": 1,
-    "price_per_night_inr": 1500,
+    "id": "HT0101",
+    "name": "Horizon Stay Bangalore 12",
+    "city": "Bangalore",
+    "area": "Whitefield",
+    "stars": 3,
+    "price_per_night_inr": 3000,
+    "rating": 4.8,
+    "amenities": [
+      "AC",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 14,
+    "book_url": "https://example.com/hotel/HT0101"
+  },
+  {
+    "id": "HT0102",
+    "name": "Skyline Lodge Bangalore 13",
+    "city": "Bangalore",
+    "area": "Indiranagar",
+    "stars": 5,
+    "price_per_night_inr": 5400,
+    "rating": 4.7,
+    "amenities": [
+      "AC",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0102"
+  },
+  {
+    "id": "HT0103",
+    "name": "Banyan Retreat Bangalore 14",
+    "city": "Bangalore",
+    "area": "Koramangala",
+    "stars": 5,
+    "price_per_night_inr": 5400,
     "rating": 4.4,
     "amenities": [
       "AC",
@@ -998,47 +1828,155 @@
       "wifi"
     ],
     "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0060"
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0103"
   },
   {
-    "id": "HT0061",
-    "name": "Crest Inn Mumbai 5",
-    "city": "Mumbai",
-    "area": "Andheri West",
+    "id": "HT0104",
+    "name": "Horizon Suites Bangalore 15",
+    "city": "Bangalore",
+    "area": "MG Road",
     "stars": 3,
     "price_per_night_inr": 4000,
-    "rating": 4.0,
+    "rating": 3.8,
     "amenities": [
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0104"
+  },
+  {
+    "id": "HT0105",
+    "name": "Skyline Retreat Bangalore 16",
+    "city": "Bangalore",
+    "area": "Whitefield",
+    "stars": 5,
+    "price_per_night_inr": 5500,
+    "rating": 4.8,
+    "amenities": [
+      "AC",
       "breakfast",
       "parking",
       "pool",
       "wifi"
     ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0061"
+    "free_cancellation": false,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0105"
   },
   {
-    "id": "HT0062",
-    "name": "Saffron Stay Mumbai 6",
-    "city": "Mumbai",
-    "area": "Bandra",
-    "stars": 1,
-    "price_per_night_inr": 1400,
-    "rating": 3.4,
+    "id": "HT0106",
+    "name": "Horizon Retreat Bangalore 17",
+    "city": "Bangalore",
+    "area": "Indiranagar",
+    "stars": 4,
+    "price_per_night_inr": 4500,
+    "rating": 3.5,
     "amenities": [
       "AC",
+      "parking",
+      "pool",
       "wifi"
     ],
     "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0062"
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0106"
   },
   {
-    "id": "HT0063",
-    "name": "Palm Inn Mumbai 7",
-    "city": "Mumbai",
-    "area": "Colaba",
+    "id": "HT0107",
+    "name": "Lotus Residency Bangalore 18",
+    "city": "Bangalore",
+    "area": "Koramangala",
+    "stars": 3,
+    "price_per_night_inr": 3800,
+    "rating": 3.4,
+    "amenities": [
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0107"
+  },
+  {
+    "id": "HT0108",
+    "name": "Palm Lodge Bangalore 19",
+    "city": "Bangalore",
+    "area": "MG Road",
     "stars": 4,
-    "price_per_night_inr": 4400,
+    "price_per_night_inr": 4600,
+    "rating": 4.2,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0108"
+  },
+  {
+    "id": "HT0109",
+    "name": "Amaltas Residency Bangalore 20",
+    "city": "Bangalore",
+    "area": "Whitefield",
+    "stars": 4,
+    "price_per_night_inr": 4900,
+    "rating": 4.5,
+    "amenities": [
+      "AC",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0109"
+  },
+  {
+    "id": "HT0110",
+    "name": "Aravalli Inn Hyderabad 1",
+    "city": "Hyderabad",
+    "area": "Banjara Hills",
+    "stars": 5,
+    "price_per_night_inr": 5000,
+    "rating": 4.5,
+    "amenities": [
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0110"
+  },
+  {
+    "id": "HT0111",
+    "name": "Lotus Stay Hyderabad 2",
+    "city": "Hyderabad",
+    "area": "Hitech City",
+    "stars": 3,
+    "price_per_night_inr": 4000,
+    "rating": 3.2,
+    "amenities": [
+      "AC",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0111"
+  },
+  {
+    "id": "HT0112",
+    "name": "Vindhya Inn Hyderabad 3",
+    "city": "Hyderabad",
+    "area": "Gachibowli",
+    "stars": 5,
+    "price_per_night_inr": 5800,
     "rating": 4.6,
     "amenities": [
       "AC",
@@ -1048,16 +1986,208 @@
       "wifi"
     ],
     "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0063"
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0112"
   },
   {
-    "id": "HT0064",
-    "name": "Amaltas Lodge Mumbai 8",
-    "city": "Mumbai",
-    "area": "Powai",
+    "id": "HT0113",
+    "name": "Palm Suites Hyderabad 4",
+    "city": "Hyderabad",
+    "area": "Secunderabad",
     "stars": 4,
-    "price_per_night_inr": 4800,
+    "price_per_night_inr": 5000,
+    "rating": 3.5,
+    "amenities": [
+      "AC",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0113"
+  },
+  {
+    "id": "HT0114",
+    "name": "Lotus Residency Hyderabad 5",
+    "city": "Hyderabad",
+    "area": "Banjara Hills",
+    "stars": 4,
+    "price_per_night_inr": 4600,
+    "rating": 4.4,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0114"
+  },
+  {
+    "id": "HT0115",
+    "name": "Riverview Residency Hyderabad 6",
+    "city": "Hyderabad",
+    "area": "Hitech City",
+    "stars": 1,
+    "price_per_night_inr": 2200,
+    "rating": 2.9,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0115"
+  },
+  {
+    "id": "HT0116",
+    "name": "Palm Haven Hyderabad 7",
+    "city": "Hyderabad",
+    "area": "Gachibowli",
+    "stars": 5,
+    "price_per_night_inr": 5700,
+    "rating": 4.5,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0116"
+  },
+  {
+    "id": "HT0117",
+    "name": "Vindhya Haven Hyderabad 8",
+    "city": "Hyderabad",
+    "area": "Secunderabad",
+    "stars": 5,
+    "price_per_night_inr": 4700,
+    "rating": 4.6,
+    "amenities": [
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0117"
+  },
+  {
+    "id": "HT0118",
+    "name": "Amaltas Retreat Hyderabad 9",
+    "city": "Hyderabad",
+    "area": "Banjara Hills",
+    "stars": 1,
+    "price_per_night_inr": 1400,
     "rating": 3.9,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "pool"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0118"
+  },
+  {
+    "id": "HT0119",
+    "name": "Palm Haven Hyderabad 10",
+    "city": "Hyderabad",
+    "area": "Hitech City",
+    "stars": 3,
+    "price_per_night_inr": 3400,
+    "rating": 3.8,
+    "amenities": [
+      "AC",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0119"
+  },
+  {
+    "id": "HT0120",
+    "name": "Lotus Inn Hyderabad 11",
+    "city": "Hyderabad",
+    "area": "Gachibowli",
+    "stars": 1,
+    "price_per_night_inr": 1500,
+    "rating": 3.2,
+    "amenities": [
+      "AC",
+      "parking"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0120"
+  },
+  {
+    "id": "HT0121",
+    "name": "Narmada Haven Hyderabad 12",
+    "city": "Hyderabad",
+    "area": "Secunderabad",
+    "stars": 5,
+    "price_per_night_inr": 5400,
+    "rating": 4.4,
+    "amenities": [
+      "AC",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0121"
+  },
+  {
+    "id": "HT0122",
+    "name": "Vindhya Stay Hyderabad 13",
+    "city": "Hyderabad",
+    "area": "Banjara Hills",
+    "stars": 1,
+    "price_per_night_inr": 2300,
+    "rating": 4.5,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 8,
+    "book_url": "https://example.com/hotel/HT0122"
+  },
+  {
+    "id": "HT0123",
+    "name": "Saffron Retreat Hyderabad 14",
+    "city": "Hyderabad",
+    "area": "Hitech City",
+    "stars": 4,
+    "price_per_night_inr": 4900,
+    "rating": 3.9,
+    "amenities": [
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0123"
+  },
+  {
+    "id": "HT0124",
+    "name": "Skyline Retreat Hyderabad 15",
+    "city": "Hyderabad",
+    "area": "Gachibowli",
+    "stars": 3,
+    "price_per_night_inr": 3200,
+    "rating": 2.8,
     "amenities": [
       "AC",
       "breakfast",
@@ -1066,15 +2196,1366 @@
       "wifi"
     ],
     "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0064"
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0124"
   },
   {
-    "id": "HT0065",
-    "name": "Banyan Stay Mumbai 9",
-    "city": "Mumbai",
-    "area": "Andheri West",
+    "id": "HT0125",
+    "name": "Vindhya Haven Jaipur 1",
+    "city": "Jaipur",
+    "area": "MI Road",
+    "stars": 1,
+    "price_per_night_inr": 2000,
+    "rating": 3.6,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0125"
+  },
+  {
+    "id": "HT0126",
+    "name": "Lotus Stay Jaipur 2",
+    "city": "Jaipur",
+    "area": "Bani Park",
+    "stars": 1,
+    "price_per_night_inr": 1800,
+    "rating": 3.4,
+    "amenities": [
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0126"
+  },
+  {
+    "id": "HT0127",
+    "name": "Amaltas Suites Jaipur 3",
+    "city": "Jaipur",
+    "area": "Malviya Nagar",
+    "stars": 1,
+    "price_per_night_inr": 1800,
+    "rating": 3.1,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0127"
+  },
+  {
+    "id": "HT0128",
+    "name": "Amaltas Haven Jaipur 4",
+    "city": "Jaipur",
+    "area": "C-Scheme",
+    "stars": 2,
+    "price_per_night_inr": 2900,
+    "rating": 4.1,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0128"
+  },
+  {
+    "id": "HT0129",
+    "name": "Lotus Inn Jaipur 5",
+    "city": "Jaipur",
+    "area": "MI Road",
+    "stars": 5,
+    "price_per_night_inr": 5800,
+    "rating": 4.4,
+    "amenities": [
+      "AC",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0129"
+  },
+  {
+    "id": "HT0130",
+    "name": "Saffron Retreat Jaipur 6",
+    "city": "Jaipur",
+    "area": "Bani Park",
+    "stars": 3,
+    "price_per_night_inr": 3800,
+    "rating": 4.4,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0130"
+  },
+  {
+    "id": "HT0131",
+    "name": "Riverview Suites Jaipur 7",
+    "city": "Jaipur",
+    "area": "Malviya Nagar",
+    "stars": 1,
+    "price_per_night_inr": 1900,
+    "rating": 3.2,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0131"
+  },
+  {
+    "id": "HT0132",
+    "name": "Narmada Inn Jaipur 8",
+    "city": "Jaipur",
+    "area": "C-Scheme",
+    "stars": 5,
+    "price_per_night_inr": 5500,
+    "rating": 4.8,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0132"
+  },
+  {
+    "id": "HT0133",
+    "name": "Horizon Suites Jaipur 9",
+    "city": "Jaipur",
+    "area": "MI Road",
+    "stars": 4,
+    "price_per_night_inr": 5000,
+    "rating": 4.8,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0133"
+  },
+  {
+    "id": "HT0134",
+    "name": "Horizon Suites Jaipur 10",
+    "city": "Jaipur",
+    "area": "Bani Park",
+    "stars": 2,
+    "price_per_night_inr": 2100,
+    "rating": 3.8,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0134"
+  },
+  {
+    "id": "HT0135",
+    "name": "Aravalli Suites Jaipur 11",
+    "city": "Jaipur",
+    "area": "Malviya Nagar",
+    "stars": 1,
+    "price_per_night_inr": 2300,
+    "rating": 3.1,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "pool"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0135"
+  },
+  {
+    "id": "HT0136",
+    "name": "Saffron Stay Jaipur 12",
+    "city": "Jaipur",
+    "area": "C-Scheme",
+    "stars": 5,
+    "price_per_night_inr": 5700,
+    "rating": 4.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 8,
+    "book_url": "https://example.com/hotel/HT0136"
+  },
+  {
+    "id": "HT0137",
+    "name": "Aravalli Residency Jaipur 13",
+    "city": "Jaipur",
+    "area": "MI Road",
+    "stars": 5,
+    "price_per_night_inr": 5800,
+    "rating": 4.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 10,
+    "book_url": "https://example.com/hotel/HT0137"
+  },
+  {
+    "id": "HT0138",
+    "name": "Horizon Retreat Jaipur 14",
+    "city": "Jaipur",
+    "area": "Bani Park",
+    "stars": 2,
+    "price_per_night_inr": 2700,
+    "rating": 2.8,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0138"
+  },
+  {
+    "id": "HT0139",
+    "name": "Saffron Stay Jaipur 15",
+    "city": "Jaipur",
+    "area": "Malviya Nagar",
+    "stars": 2,
+    "price_per_night_inr": 3100,
+    "rating": 4.2,
+    "amenities": [
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 8,
+    "book_url": "https://example.com/hotel/HT0139"
+  },
+  {
+    "id": "HT0140",
+    "name": "Saffron Stay Lucknow 1",
+    "city": "Lucknow",
+    "area": "Hazratganj",
+    "stars": 4,
+    "price_per_night_inr": 4400,
+    "rating": 3.7,
+    "amenities": [
+      "AC",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0140"
+  },
+  {
+    "id": "HT0141",
+    "name": "Crest Residency Lucknow 2",
+    "city": "Lucknow",
+    "area": "Gomti Nagar",
+    "stars": 3,
+    "price_per_night_inr": 3400,
+    "rating": 4.0,
+    "amenities": [
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0141"
+  },
+  {
+    "id": "HT0142",
+    "name": "Vindhya Suites Lucknow 3",
+    "city": "Lucknow",
+    "area": "Alambagh",
+    "stars": 1,
+    "price_per_night_inr": 1500,
+    "rating": 2.9,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0142"
+  },
+  {
+    "id": "HT0143",
+    "name": "Riverview Suites Lucknow 4",
+    "city": "Lucknow",
+    "area": "Charbagh",
+    "stars": 5,
+    "price_per_night_inr": 5200,
+    "rating": 4.2,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0143"
+  },
+  {
+    "id": "HT0144",
+    "name": "Crest Stay Lucknow 5",
+    "city": "Lucknow",
+    "area": "Hazratganj",
+    "stars": 3,
+    "price_per_night_inr": 2900,
+    "rating": 3.3,
+    "amenities": [
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0144"
+  },
+  {
+    "id": "HT0145",
+    "name": "Crest Retreat Lucknow 6",
+    "city": "Lucknow",
+    "area": "Gomti Nagar",
+    "stars": 4,
+    "price_per_night_inr": 4100,
+    "rating": 3.4,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0145"
+  },
+  {
+    "id": "HT0146",
+    "name": "Crest Stay Lucknow 7",
+    "city": "Lucknow",
+    "area": "Alambagh",
+    "stars": 4,
+    "price_per_night_inr": 4900,
+    "rating": 4.1,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0146"
+  },
+  {
+    "id": "HT0147",
+    "name": "Vindhya Lodge Lucknow 8",
+    "city": "Lucknow",
+    "area": "Charbagh",
+    "stars": 3,
+    "price_per_night_inr": 3300,
+    "rating": 4.1,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 10,
+    "book_url": "https://example.com/hotel/HT0147"
+  },
+  {
+    "id": "HT0148",
+    "name": "Palm Inn Lucknow 9",
+    "city": "Lucknow",
+    "area": "Hazratganj",
+    "stars": 2,
+    "price_per_night_inr": 2200,
+    "rating": 3.8,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "pool"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0148"
+  },
+  {
+    "id": "HT0149",
+    "name": "Saffron Stay Lucknow 10",
+    "city": "Lucknow",
+    "area": "Gomti Nagar",
+    "stars": 1,
+    "price_per_night_inr": 2200,
+    "rating": 3.6,
+    "amenities": [
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0149"
+  },
+  {
+    "id": "HT0150",
+    "name": "Horizon Residency Lucknow 11",
+    "city": "Lucknow",
+    "area": "Alambagh",
+    "stars": 3,
+    "price_per_night_inr": 3800,
+    "rating": 4.3,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0150"
+  },
+  {
+    "id": "HT0151",
+    "name": "Banyan Suites Lucknow 12",
+    "city": "Lucknow",
+    "area": "Charbagh",
+    "stars": 1,
+    "price_per_night_inr": 1500,
+    "rating": 3.9,
+    "amenities": [
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0151"
+  },
+  {
+    "id": "HT0152",
+    "name": "Vindhya Inn Lucknow 13",
+    "city": "Lucknow",
+    "area": "Hazratganj",
+    "stars": 1,
+    "price_per_night_inr": 2000,
+    "rating": 3.3,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0152"
+  },
+  {
+    "id": "HT0153",
+    "name": "Palm Stay Lucknow 14",
+    "city": "Lucknow",
+    "area": "Gomti Nagar",
+    "stars": 2,
+    "price_per_night_inr": 2900,
+    "rating": 4.1,
+    "amenities": [
+      "AC",
+      "pool"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0153"
+  },
+  {
+    "id": "HT0154",
+    "name": "Saffron Lodge Lucknow 15",
+    "city": "Lucknow",
+    "area": "Alambagh",
+    "stars": 2,
+    "price_per_night_inr": 2000,
+    "rating": 4.3,
+    "amenities": [
+      "AC",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0154"
+  },
+  {
+    "id": "HT0155",
+    "name": "Vindhya Inn Lucknow 16",
+    "city": "Lucknow",
+    "area": "Charbagh",
+    "stars": 1,
+    "price_per_night_inr": 1700,
+    "rating": 3.1,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0155"
+  },
+  {
+    "id": "HT0156",
+    "name": "Banyan Lodge Lucknow 17",
+    "city": "Lucknow",
+    "area": "Hazratganj",
+    "stars": 2,
+    "price_per_night_inr": 2800,
+    "rating": 2.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0156"
+  },
+  {
+    "id": "HT0157",
+    "name": "Saffron Haven Nagpur 1",
+    "city": "Nagpur",
+    "area": "Sitabuldi",
+    "stars": 4,
+    "price_per_night_inr": 4800,
+    "rating": 4.4,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0157"
+  },
+  {
+    "id": "HT0158",
+    "name": "Narmada Inn Nagpur 2",
+    "city": "Nagpur",
+    "area": "Dharampeth",
+    "stars": 2,
+    "price_per_night_inr": 2300,
+    "rating": 4.2,
+    "amenities": [
+      "parking",
+      "pool"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0158"
+  },
+  {
+    "id": "HT0159",
+    "name": "Saffron Haven Nagpur 3",
+    "city": "Nagpur",
+    "area": "Civil Lines",
+    "stars": 3,
+    "price_per_night_inr": 3200,
+    "rating": 3.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 14,
+    "book_url": "https://example.com/hotel/HT0159"
+  },
+  {
+    "id": "HT0160",
+    "name": "Narmada Residency Nagpur 4",
+    "city": "Nagpur",
+    "area": "Sadar",
+    "stars": 5,
+    "price_per_night_inr": 4700,
+    "rating": 4.3,
+    "amenities": [
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0160"
+  },
+  {
+    "id": "HT0161",
+    "name": "Amaltas Suites Nagpur 5",
+    "city": "Nagpur",
+    "area": "Sitabuldi",
+    "stars": 4,
+    "price_per_night_inr": 4700,
+    "rating": 4.2,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 8,
+    "book_url": "https://example.com/hotel/HT0161"
+  },
+  {
+    "id": "HT0162",
+    "name": "Horizon Haven Nagpur 6",
+    "city": "Nagpur",
+    "area": "Dharampeth",
+    "stars": 1,
+    "price_per_night_inr": 1900,
+    "rating": 3.7,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0162"
+  },
+  {
+    "id": "HT0163",
+    "name": "Aravalli Residency Nagpur 7",
+    "city": "Nagpur",
+    "area": "Civil Lines",
+    "stars": 5,
+    "price_per_night_inr": 5000,
+    "rating": 4.3,
+    "amenities": [
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0163"
+  },
+  {
+    "id": "HT0164",
+    "name": "Palm Haven Nagpur 8",
+    "city": "Nagpur",
+    "area": "Sadar",
+    "stars": 1,
+    "price_per_night_inr": 2100,
+    "rating": 2.9,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0164"
+  },
+  {
+    "id": "HT0165",
+    "name": "Aravalli Lodge Nagpur 9",
+    "city": "Nagpur",
+    "area": "Sitabuldi",
+    "stars": 5,
+    "price_per_night_inr": 5200,
+    "rating": 4.6,
+    "amenities": [
+      "AC",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0165"
+  },
+  {
+    "id": "HT0166",
+    "name": "Skyline Retreat Nagpur 10",
+    "city": "Nagpur",
+    "area": "Dharampeth",
     "stars": 4,
     "price_per_night_inr": 3900,
+    "rating": 4.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 14,
+    "book_url": "https://example.com/hotel/HT0166"
+  },
+  {
+    "id": "HT0167",
+    "name": "Crest Stay Nagpur 11",
+    "city": "Nagpur",
+    "area": "Civil Lines",
+    "stars": 2,
+    "price_per_night_inr": 2300,
+    "rating": 3.8,
+    "amenities": [
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0167"
+  },
+  {
+    "id": "HT0168",
+    "name": "Riverview Lodge Nagpur 12",
+    "city": "Nagpur",
+    "area": "Sadar",
+    "stars": 5,
+    "price_per_night_inr": 5300,
+    "rating": 4.2,
+    "amenities": [
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0168"
+  },
+  {
+    "id": "HT0169",
+    "name": "Skyline Lodge Nagpur 13",
+    "city": "Nagpur",
+    "area": "Sitabuldi",
+    "stars": 4,
+    "price_per_night_inr": 4500,
+    "rating": 4.8,
+    "amenities": [
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 10,
+    "book_url": "https://example.com/hotel/HT0169"
+  },
+  {
+    "id": "HT0170",
+    "name": "Palm Haven Nagpur 14",
+    "city": "Nagpur",
+    "area": "Dharampeth",
+    "stars": 2,
+    "price_per_night_inr": 2600,
+    "rating": 2.8,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0170"
+  },
+  {
+    "id": "HT0171",
+    "name": "Saffron Inn Nagpur 15",
+    "city": "Nagpur",
+    "area": "Civil Lines",
+    "stars": 1,
+    "price_per_night_inr": 2000,
+    "rating": 4.5,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0171"
+  },
+  {
+    "id": "HT0172",
+    "name": "Aravalli Suites Itarsi 1",
+    "city": "Itarsi",
+    "area": "Station Road",
+    "stars": 2,
+    "price_per_night_inr": 2800,
+    "rating": 4.3,
+    "amenities": [
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0172"
+  },
+  {
+    "id": "HT0173",
+    "name": "Skyline Residency Itarsi 2",
+    "city": "Itarsi",
+    "area": "Bharat Talkies",
+    "stars": 2,
+    "price_per_night_inr": 2200,
+    "rating": 4.4,
+    "amenities": [
+      "AC",
+      "breakfast"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0173"
+  },
+  {
+    "id": "HT0174",
+    "name": "Skyline Lodge Itarsi 3",
+    "city": "Itarsi",
+    "area": "Gandhi Nagar",
+    "stars": 5,
+    "price_per_night_inr": 5000,
+    "rating": 4.5,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0174"
+  },
+  {
+    "id": "HT0175",
+    "name": "Palm Residency Itarsi 4",
+    "city": "Itarsi",
+    "area": "Line Area",
+    "stars": 2,
+    "price_per_night_inr": 2000,
+    "rating": 4.1,
+    "amenities": [
+      "AC",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 14,
+    "book_url": "https://example.com/hotel/HT0175"
+  },
+  {
+    "id": "HT0176",
+    "name": "Banyan Lodge Itarsi 5",
+    "city": "Itarsi",
+    "area": "Station Road",
+    "stars": 3,
+    "price_per_night_inr": 3200,
+    "rating": 3.8,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0176"
+  },
+  {
+    "id": "HT0177",
+    "name": "Skyline Haven Itarsi 6",
+    "city": "Itarsi",
+    "area": "Bharat Talkies",
+    "stars": 2,
+    "price_per_night_inr": 2200,
+    "rating": 2.8,
+    "amenities": [
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0177"
+  },
+  {
+    "id": "HT0178",
+    "name": "Banyan Inn Itarsi 7",
+    "city": "Itarsi",
+    "area": "Gandhi Nagar",
+    "stars": 3,
+    "price_per_night_inr": 3300,
+    "rating": 4.9,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0178"
+  },
+  {
+    "id": "HT0179",
+    "name": "Skyline Stay Itarsi 8",
+    "city": "Itarsi",
+    "area": "Line Area",
+    "stars": 3,
+    "price_per_night_inr": 3000,
+    "rating": 3.6,
+    "amenities": [
+      "AC",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0179"
+  },
+  {
+    "id": "HT0180",
+    "name": "Banyan Inn Itarsi 9",
+    "city": "Itarsi",
+    "area": "Station Road",
+    "stars": 3,
+    "price_per_night_inr": 3100,
+    "rating": 3.6,
+    "amenities": [
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 14,
+    "book_url": "https://example.com/hotel/HT0180"
+  },
+  {
+    "id": "HT0181",
+    "name": "Aravalli Lodge Itarsi 10",
+    "city": "Itarsi",
+    "area": "Bharat Talkies",
+    "stars": 2,
+    "price_per_night_inr": 2900,
+    "rating": 2.9,
+    "amenities": [
+      "AC",
+      "parking"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0181"
+  },
+  {
+    "id": "HT0182",
+    "name": "Riverview Retreat Itarsi 11",
+    "city": "Itarsi",
+    "area": "Gandhi Nagar",
+    "stars": 2,
+    "price_per_night_inr": 3000,
+    "rating": 4.5,
+    "amenities": [
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0182"
+  },
+  {
+    "id": "HT0183",
+    "name": "Banyan Haven Itarsi 12",
+    "city": "Itarsi",
+    "area": "Line Area",
+    "stars": 5,
+    "price_per_night_inr": 5400,
+    "rating": 4.7,
+    "amenities": [
+      "AC",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0183"
+  },
+  {
+    "id": "HT0184",
+    "name": "Skyline Suites Itarsi 13",
+    "city": "Itarsi",
+    "area": "Station Road",
+    "stars": 5,
+    "price_per_night_inr": 5900,
+    "rating": 4.9,
+    "amenities": [
+      "AC",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0184"
+  },
+  {
+    "id": "HT0185",
+    "name": "Narmada Lodge Itarsi 14",
+    "city": "Itarsi",
+    "area": "Bharat Talkies",
+    "stars": 2,
+    "price_per_night_inr": 3100,
+    "rating": 4.1,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 13,
+    "book_url": "https://example.com/hotel/HT0185"
+  },
+  {
+    "id": "HT0186",
+    "name": "Saffron Stay Itarsi 15",
+    "city": "Itarsi",
+    "area": "Gandhi Nagar",
+    "stars": 3,
+    "price_per_night_inr": 3500,
+    "rating": 4.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 13,
+    "book_url": "https://example.com/hotel/HT0186"
+  },
+  {
+    "id": "HT0187",
+    "name": "Narmada Haven Itarsi 16",
+    "city": "Itarsi",
+    "area": "Line Area",
+    "stars": 5,
+    "price_per_night_inr": 4900,
+    "rating": 4.7,
+    "amenities": [
+      "AC",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0187"
+  },
+  {
+    "id": "HT0188",
+    "name": "Vindhya Retreat Itarsi 17",
+    "city": "Itarsi",
+    "area": "Station Road",
+    "stars": 3,
+    "price_per_night_inr": 3500,
+    "rating": 4.2,
+    "amenities": [
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0188"
+  },
+  {
+    "id": "HT0189",
+    "name": "Saffron Lodge Itarsi 18",
+    "city": "Itarsi",
+    "area": "Bharat Talkies",
+    "stars": 4,
+    "price_per_night_inr": 4100,
+    "rating": 3.5,
+    "amenities": [
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0189"
+  },
+  {
+    "id": "HT0190",
+    "name": "Aravalli Suites Itarsi 19",
+    "city": "Itarsi",
+    "area": "Gandhi Nagar",
+    "stars": 3,
+    "price_per_night_inr": 4000,
+    "rating": 4.7,
+    "amenities": [
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0190"
+  },
+  {
+    "id": "HT0191",
+    "name": "Aravalli Suites Ujjain 1",
+    "city": "Ujjain",
+    "area": "Freeganj",
+    "stars": 1,
+    "price_per_night_inr": 1100,
+    "rating": 4.1,
+    "amenities": [
+      "AC",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0191"
+  },
+  {
+    "id": "HT0192",
+    "name": "Horizon Lodge Ujjain 2",
+    "city": "Ujjain",
+    "area": "Mahakal Marg",
+    "stars": 3,
+    "price_per_night_inr": 3300,
+    "rating": 3.0,
+    "amenities": [
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0192"
+  },
+  {
+    "id": "HT0193",
+    "name": "Amaltas Inn Ujjain 3",
+    "city": "Ujjain",
+    "area": "Nanakheda",
+    "stars": 2,
+    "price_per_night_inr": 2000,
+    "rating": 4.0,
+    "amenities": [
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0193"
+  },
+  {
+    "id": "HT0194",
+    "name": "Amaltas Suites Ujjain 4",
+    "city": "Ujjain",
+    "area": "Tower Chowk",
+    "stars": 4,
+    "price_per_night_inr": 4900,
+    "rating": 4.0,
+    "amenities": [
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0194"
+  },
+  {
+    "id": "HT0195",
+    "name": "Horizon Haven Ujjain 5",
+    "city": "Ujjain",
+    "area": "Freeganj",
+    "stars": 1,
+    "price_per_night_inr": 2100,
+    "rating": 4.0,
+    "amenities": [
+      "AC",
+      "pool"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0195"
+  },
+  {
+    "id": "HT0196",
+    "name": "Banyan Retreat Ujjain 6",
+    "city": "Ujjain",
+    "area": "Mahakal Marg",
+    "stars": 1,
+    "price_per_night_inr": 1100,
+    "rating": 2.7,
+    "amenities": [
+      "AC",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 8,
+    "book_url": "https://example.com/hotel/HT0196"
+  },
+  {
+    "id": "HT0197",
+    "name": "Aravalli Suites Ujjain 7",
+    "city": "Ujjain",
+    "area": "Nanakheda",
+    "stars": 5,
+    "price_per_night_inr": 5100,
+    "rating": 4.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 10,
+    "book_url": "https://example.com/hotel/HT0197"
+  },
+  {
+    "id": "HT0198",
+    "name": "Palm Suites Ujjain 8",
+    "city": "Ujjain",
+    "area": "Tower Chowk",
+    "stars": 5,
+    "price_per_night_inr": 4900,
+    "rating": 4.3,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0198"
+  },
+  {
+    "id": "HT0199",
+    "name": "Aravalli Haven Ujjain 9",
+    "city": "Ujjain",
+    "area": "Freeganj",
+    "stars": 4,
+    "price_per_night_inr": 4800,
+    "rating": 3.9,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0199"
+  },
+  {
+    "id": "HT0200",
+    "name": "Banyan Inn Ujjain 10",
+    "city": "Ujjain",
+    "area": "Mahakal Marg",
+    "stars": 4,
+    "price_per_night_inr": 4500,
+    "rating": 4.5,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0200"
+  },
+  {
+    "id": "HT0201",
+    "name": "Palm Suites Ujjain 11",
+    "city": "Ujjain",
+    "area": "Nanakheda",
+    "stars": 3,
+    "price_per_night_inr": 3700,
+    "rating": 4.7,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0201"
+  },
+  {
+    "id": "HT0202",
+    "name": "Horizon Lodge Ujjain 12",
+    "city": "Ujjain",
+    "area": "Tower Chowk",
+    "stars": 1,
+    "price_per_night_inr": 2100,
     "rating": 4.0,
     "amenities": [
       "AC",
@@ -1082,15 +3563,275 @@
       "wifi"
     ],
     "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0065"
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0202"
   },
   {
-    "id": "HT0066",
-    "name": "Horizon Stay Mumbai 10",
-    "city": "Mumbai",
-    "area": "Bandra",
+    "id": "HT0203",
+    "name": "Amaltas Stay Ujjain 13",
+    "city": "Ujjain",
+    "area": "Freeganj",
+    "stars": 3,
+    "price_per_night_inr": 3100,
+    "rating": 3.7,
+    "amenities": [
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 10,
+    "book_url": "https://example.com/hotel/HT0203"
+  },
+  {
+    "id": "HT0204",
+    "name": "Amaltas Lodge Ujjain 14",
+    "city": "Ujjain",
+    "area": "Mahakal Marg",
     "stars": 4,
-    "price_per_night_inr": 3800,
+    "price_per_night_inr": 4700,
+    "rating": 4.7,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0204"
+  },
+  {
+    "id": "HT0205",
+    "name": "Palm Retreat Ujjain 15",
+    "city": "Ujjain",
+    "area": "Nanakheda",
+    "stars": 3,
+    "price_per_night_inr": 3700,
+    "rating": 4.6,
+    "amenities": [
+      "AC",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0205"
+  },
+  {
+    "id": "HT0206",
+    "name": "Lotus Residency Jabalpur 1",
+    "city": "Jabalpur",
+    "area": "Civic Center",
+    "stars": 3,
+    "price_per_night_inr": 4100,
+    "rating": 4.3,
+    "amenities": [
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0206"
+  },
+  {
+    "id": "HT0207",
+    "name": "Banyan Suites Jabalpur 2",
+    "city": "Jabalpur",
+    "area": "Napier Town",
+    "stars": 4,
+    "price_per_night_inr": 3900,
+    "rating": 4.8,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0207"
+  },
+  {
+    "id": "HT0208",
+    "name": "Aravalli Stay Jabalpur 3",
+    "city": "Jabalpur",
+    "area": "Wright Town",
+    "stars": 1,
+    "price_per_night_inr": 1700,
+    "rating": 4.1,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0208"
+  },
+  {
+    "id": "HT0209",
+    "name": "Horizon Residency Jabalpur 4",
+    "city": "Jabalpur",
+    "area": "Vijay Nagar",
+    "stars": 2,
+    "price_per_night_inr": 2300,
+    "rating": 3.8,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0209"
+  },
+  {
+    "id": "HT0210",
+    "name": "Aravalli Haven Jabalpur 5",
+    "city": "Jabalpur",
+    "area": "Civic Center",
+    "stars": 2,
+    "price_per_night_inr": 2000,
+    "rating": 3.6,
+    "amenities": [
+      "AC",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 14,
+    "book_url": "https://example.com/hotel/HT0210"
+  },
+  {
+    "id": "HT0211",
+    "name": "Crest Inn Jabalpur 6",
+    "city": "Jabalpur",
+    "area": "Napier Town",
+    "stars": 2,
+    "price_per_night_inr": 2000,
+    "rating": 3.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0211"
+  },
+  {
+    "id": "HT0212",
+    "name": "Vindhya Stay Jabalpur 7",
+    "city": "Jabalpur",
+    "area": "Wright Town",
+    "stars": 4,
+    "price_per_night_inr": 3900,
+    "rating": 4.0,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 14,
+    "book_url": "https://example.com/hotel/HT0212"
+  },
+  {
+    "id": "HT0213",
+    "name": "Horizon Lodge Jabalpur 8",
+    "city": "Jabalpur",
+    "area": "Vijay Nagar",
+    "stars": 1,
+    "price_per_night_inr": 1200,
+    "rating": 2.5,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0213"
+  },
+  {
+    "id": "HT0214",
+    "name": "Amaltas Inn Jabalpur 9",
+    "city": "Jabalpur",
+    "area": "Civic Center",
+    "stars": 2,
+    "price_per_night_inr": 2800,
+    "rating": 4.5,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0214"
+  },
+  {
+    "id": "HT0215",
+    "name": "Horizon Suites Jabalpur 10",
+    "city": "Jabalpur",
+    "area": "Napier Town",
+    "stars": 1,
+    "price_per_night_inr": 1200,
+    "rating": 4.5,
+    "amenities": [
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0215"
+  },
+  {
+    "id": "HT0216",
+    "name": "Palm Retreat Jabalpur 11",
+    "city": "Jabalpur",
+    "area": "Wright Town",
+    "stars": 5,
+    "price_per_night_inr": 5500,
+    "rating": 4.2,
+    "amenities": [
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0216"
+  },
+  {
+    "id": "HT0217",
+    "name": "Lotus Suites Jabalpur 12",
+    "city": "Jabalpur",
+    "area": "Vijay Nagar",
+    "stars": 1,
+    "price_per_night_inr": 2100,
+    "rating": 4.3,
+    "amenities": [
+      "AC",
+      "breakfast"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0217"
+  },
+  {
+    "id": "HT0218",
+    "name": "Horizon Lodge Jabalpur 13",
+    "city": "Jabalpur",
+    "area": "Civic Center",
+    "stars": 3,
+    "price_per_night_inr": 3300,
     "rating": 3.6,
     "amenities": [
       "AC",
@@ -1099,16 +3840,301 @@
       "wifi"
     ],
     "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0066"
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0218"
   },
   {
-    "id": "HT0067",
-    "name": "Crest Residency Mumbai 11",
-    "city": "Mumbai",
-    "area": "Colaba",
+    "id": "HT0219",
+    "name": "Vindhya Inn Jabalpur 14",
+    "city": "Jabalpur",
+    "area": "Napier Town",
+    "stars": 3,
+    "price_per_night_inr": 3100,
+    "rating": 3.2,
+    "amenities": [
+      "AC",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 10,
+    "book_url": "https://example.com/hotel/HT0219"
+  },
+  {
+    "id": "HT0220",
+    "name": "Crest Stay Jabalpur 15",
+    "city": "Jabalpur",
+    "area": "Wright Town",
+    "stars": 5,
+    "price_per_night_inr": 4800,
+    "rating": 4.9,
+    "amenities": [
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0220"
+  },
+  {
+    "id": "HT0221",
+    "name": "Vindhya Lodge Jabalpur 16",
+    "city": "Jabalpur",
+    "area": "Vijay Nagar",
+    "stars": 1,
+    "price_per_night_inr": 1100,
+    "rating": 4.4,
+    "amenities": [
+      "AC",
+      "pool"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0221"
+  },
+  {
+    "id": "HT0222",
+    "name": "Amaltas Residency Jabalpur 17",
+    "city": "Jabalpur",
+    "area": "Civic Center",
+    "stars": 5,
+    "price_per_night_inr": 5300,
+    "rating": 4.8,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0222"
+  },
+  {
+    "id": "HT0223",
+    "name": "Crest Stay Jabalpur 18",
+    "city": "Jabalpur",
+    "area": "Napier Town",
     "stars": 2,
-    "price_per_night_inr": 2900,
-    "rating": 2.7,
+    "price_per_night_inr": 2800,
+    "rating": 4.4,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 14,
+    "book_url": "https://example.com/hotel/HT0223"
+  },
+  {
+    "id": "HT0224",
+    "name": "Skyline Residency Jabalpur 19",
+    "city": "Jabalpur",
+    "area": "Wright Town",
+    "stars": 4,
+    "price_per_night_inr": 4900,
+    "rating": 4.7,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 14,
+    "book_url": "https://example.com/hotel/HT0224"
+  },
+  {
+    "id": "HT0225",
+    "name": "Skyline Retreat Jabalpur 20",
+    "city": "Jabalpur",
+    "area": "Vijay Nagar",
+    "stars": 3,
+    "price_per_night_inr": 4000,
+    "rating": 2.8,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 8,
+    "book_url": "https://example.com/hotel/HT0225"
+  },
+  {
+    "id": "HT0226",
+    "name": "Vindhya Lodge Gwalior 1",
+    "city": "Gwalior",
+    "area": "City Centre",
+    "stars": 3,
+    "price_per_night_inr": 3700,
+    "rating": 3.2,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0226"
+  },
+  {
+    "id": "HT0227",
+    "name": "Saffron Suites Gwalior 2",
+    "city": "Gwalior",
+    "area": "Lashkar",
+    "stars": 2,
+    "price_per_night_inr": 2800,
+    "rating": 2.6,
+    "amenities": [
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0227"
+  },
+  {
+    "id": "HT0228",
+    "name": "Lotus Stay Gwalior 3",
+    "city": "Gwalior",
+    "area": "Morar",
+    "stars": 2,
+    "price_per_night_inr": 2400,
+    "rating": 4.3,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 14,
+    "book_url": "https://example.com/hotel/HT0228"
+  },
+  {
+    "id": "HT0229",
+    "name": "Riverview Inn Gwalior 4",
+    "city": "Gwalior",
+    "area": "Thatipur",
+    "stars": 5,
+    "price_per_night_inr": 5800,
+    "rating": 4.3,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 13,
+    "book_url": "https://example.com/hotel/HT0229"
+  },
+  {
+    "id": "HT0230",
+    "name": "Banyan Lodge Gwalior 5",
+    "city": "Gwalior",
+    "area": "City Centre",
+    "stars": 1,
+    "price_per_night_inr": 1400,
+    "rating": 4.4,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0230"
+  },
+  {
+    "id": "HT0231",
+    "name": "Palm Stay Gwalior 6",
+    "city": "Gwalior",
+    "area": "Lashkar",
+    "stars": 1,
+    "price_per_night_inr": 2000,
+    "rating": 2.9,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 13,
+    "book_url": "https://example.com/hotel/HT0231"
+  },
+  {
+    "id": "HT0232",
+    "name": "Amaltas Inn Gwalior 7",
+    "city": "Gwalior",
+    "area": "Morar",
+    "stars": 2,
+    "price_per_night_inr": 3100,
+    "rating": 3.8,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 10,
+    "book_url": "https://example.com/hotel/HT0232"
+  },
+  {
+    "id": "HT0233",
+    "name": "Narmada Haven Gwalior 8",
+    "city": "Gwalior",
+    "area": "Thatipur",
+    "stars": 3,
+    "price_per_night_inr": 3200,
+    "rating": 3.9,
+    "amenities": [
+      "AC",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0233"
+  },
+  {
+    "id": "HT0234",
+    "name": "Vindhya Residency Gwalior 9",
+    "city": "Gwalior",
+    "area": "City Centre",
+    "stars": 5,
+    "price_per_night_inr": 5700,
+    "rating": 4.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0234"
+  },
+  {
+    "id": "HT0235",
+    "name": "Narmada Lodge Gwalior 10",
+    "city": "Gwalior",
+    "area": "Lashkar",
+    "stars": 3,
+    "price_per_night_inr": 3900,
+    "rating": 4.0,
     "amenities": [
       "AC",
       "breakfast",
@@ -1116,816 +4142,1218 @@
       "wifi"
     ],
     "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0067"
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0235"
   },
   {
-    "id": "HT0068",
-    "name": "Lotus Lodge Mumbai 12",
-    "city": "Mumbai",
-    "area": "Powai",
+    "id": "HT0236",
+    "name": "Aravalli Stay Gwalior 11",
+    "city": "Gwalior",
+    "area": "Morar",
+    "stars": 2,
+    "price_per_night_inr": 2000,
+    "rating": 4.2,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0236"
+  },
+  {
+    "id": "HT0237",
+    "name": "Vindhya Stay Gwalior 12",
+    "city": "Gwalior",
+    "area": "Thatipur",
+    "stars": 5,
+    "price_per_night_inr": 5000,
+    "rating": 4.2,
+    "amenities": [
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0237"
+  },
+  {
+    "id": "HT0238",
+    "name": "Palm Retreat Gwalior 13",
+    "city": "Gwalior",
+    "area": "City Centre",
+    "stars": 1,
+    "price_per_night_inr": 2100,
+    "rating": 2.6,
+    "amenities": [
+      "breakfast",
+      "parking"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0238"
+  },
+  {
+    "id": "HT0239",
+    "name": "Crest Residency Gwalior 14",
+    "city": "Gwalior",
+    "area": "Lashkar",
+    "stars": 5,
+    "price_per_night_inr": 5900,
+    "rating": 4.6,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0239"
+  },
+  {
+    "id": "HT0240",
+    "name": "Skyline Stay Gwalior 15",
+    "city": "Gwalior",
+    "area": "Morar",
+    "stars": 2,
+    "price_per_night_inr": 2400,
+    "rating": 4.3,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 10,
+    "book_url": "https://example.com/hotel/HT0240"
+  },
+  {
+    "id": "HT0241",
+    "name": "Riverview Inn Gwalior 16",
+    "city": "Gwalior",
+    "area": "Thatipur",
+    "stars": 3,
+    "price_per_night_inr": 4000,
+    "rating": 4.2,
+    "amenities": [
+      "AC",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0241"
+  },
+  {
+    "id": "HT0242",
+    "name": "Vindhya Haven Gwalior 17",
+    "city": "Gwalior",
+    "area": "City Centre",
+    "stars": 5,
+    "price_per_night_inr": 5400,
+    "rating": 4.4,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 8,
+    "book_url": "https://example.com/hotel/HT0242"
+  },
+  {
+    "id": "HT0243",
+    "name": "Palm Stay Kota 1",
+    "city": "Kota",
+    "area": "Talwandi",
+    "stars": 4,
+    "price_per_night_inr": 4900,
+    "rating": 4.3,
+    "amenities": [
+      "AC",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0243"
+  },
+  {
+    "id": "HT0244",
+    "name": "Banyan Inn Kota 2",
+    "city": "Kota",
+    "area": "Vigyan Nagar",
+    "stars": 3,
+    "price_per_night_inr": 3700,
+    "rating": 4.9,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 8,
+    "book_url": "https://example.com/hotel/HT0244"
+  },
+  {
+    "id": "HT0245",
+    "name": "Lotus Retreat Kota 3",
+    "city": "Kota",
+    "area": "Gumanpura",
+    "stars": 3,
+    "price_per_night_inr": 4100,
+    "rating": 2.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0245"
+  },
+  {
+    "id": "HT0246",
+    "name": "Horizon Residency Kota 4",
+    "city": "Kota",
+    "area": "Dadabari",
+    "stars": 4,
+    "price_per_night_inr": 5000,
+    "rating": 3.8,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0246"
+  },
+  {
+    "id": "HT0247",
+    "name": "Saffron Suites Kota 5",
+    "city": "Kota",
+    "area": "Talwandi",
+    "stars": 4,
+    "price_per_night_inr": 3900,
+    "rating": 3.8,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0247"
+  },
+  {
+    "id": "HT0248",
+    "name": "Riverview Stay Kota 6",
+    "city": "Kota",
+    "area": "Vigyan Nagar",
+    "stars": 1,
+    "price_per_night_inr": 2300,
+    "rating": 2.8,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0248"
+  },
+  {
+    "id": "HT0249",
+    "name": "Riverview Lodge Kota 7",
+    "city": "Kota",
+    "area": "Gumanpura",
+    "stars": 4,
+    "price_per_night_inr": 4400,
+    "rating": 4.8,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0249"
+  },
+  {
+    "id": "HT0250",
+    "name": "Skyline Haven Kota 8",
+    "city": "Kota",
+    "area": "Dadabari",
+    "stars": 1,
+    "price_per_night_inr": 1400,
+    "rating": 4.0,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 8,
+    "book_url": "https://example.com/hotel/HT0250"
+  },
+  {
+    "id": "HT0251",
+    "name": "Banyan Residency Kota 9",
+    "city": "Kota",
+    "area": "Talwandi",
     "stars": 2,
     "price_per_night_inr": 3200,
+    "rating": 4.6,
+    "amenities": [
+      "AC",
+      "pool"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 8,
+    "book_url": "https://example.com/hotel/HT0251"
+  },
+  {
+    "id": "HT0252",
+    "name": "Palm Haven Kota 10",
+    "city": "Kota",
+    "area": "Vigyan Nagar",
+    "stars": 4,
+    "price_per_night_inr": 3900,
+    "rating": 4.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0252"
+  },
+  {
+    "id": "HT0253",
+    "name": "Narmada Retreat Kota 11",
+    "city": "Kota",
+    "area": "Gumanpura",
+    "stars": 5,
+    "price_per_night_inr": 5400,
+    "rating": 4.6,
+    "amenities": [
+      "AC",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0253"
+  },
+  {
+    "id": "HT0254",
+    "name": "Vindhya Retreat Kota 12",
+    "city": "Kota",
+    "area": "Dadabari",
+    "stars": 5,
+    "price_per_night_inr": 4900,
+    "rating": 4.3,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0254"
+  },
+  {
+    "id": "HT0255",
+    "name": "Palm Inn Kota 13",
+    "city": "Kota",
+    "area": "Talwandi",
+    "stars": 2,
+    "price_per_night_inr": 2600,
+    "rating": 2.5,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0255"
+  },
+  {
+    "id": "HT0256",
+    "name": "Vindhya Inn Kota 14",
+    "city": "Kota",
+    "area": "Vigyan Nagar",
+    "stars": 5,
+    "price_per_night_inr": 5500,
+    "rating": 4.2,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0256"
+  },
+  {
+    "id": "HT0257",
+    "name": "Amaltas Lodge Kota 15",
+    "city": "Kota",
+    "area": "Gumanpura",
+    "stars": 3,
+    "price_per_night_inr": 3100,
+    "rating": 4.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 10,
+    "book_url": "https://example.com/hotel/HT0257"
+  },
+  {
+    "id": "HT0258",
+    "name": "Riverview Haven Kota 16",
+    "city": "Kota",
+    "area": "Dadabari",
+    "stars": 4,
+    "price_per_night_inr": 4300,
+    "rating": 3.6,
+    "amenities": [
+      "AC",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0258"
+  },
+  {
+    "id": "HT0259",
+    "name": "Narmada Lodge Kota 17",
+    "city": "Kota",
+    "area": "Talwandi",
+    "stars": 3,
+    "price_per_night_inr": 3300,
+    "rating": 3.4,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 10,
+    "book_url": "https://example.com/hotel/HT0259"
+  },
+  {
+    "id": "HT0260",
+    "name": "Vindhya Lodge Kota 18",
+    "city": "Kota",
+    "area": "Vigyan Nagar",
+    "stars": 3,
+    "price_per_night_inr": 2900,
+    "rating": 3.7,
+    "amenities": [
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0260"
+  },
+  {
+    "id": "HT0261",
+    "name": "Riverview Retreat Ahmedabad 1",
+    "city": "Ahmedabad",
+    "area": "Navrangpura",
+    "stars": 1,
+    "price_per_night_inr": 1900,
+    "rating": 4.3,
+    "amenities": [
+      "parking",
+      "pool"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0261"
+  },
+  {
+    "id": "HT0262",
+    "name": "Lotus Stay Ahmedabad 2",
+    "city": "Ahmedabad",
+    "area": "SG Highway",
+    "stars": 4,
+    "price_per_night_inr": 4100,
+    "rating": 3.9,
+    "amenities": [
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0262"
+  },
+  {
+    "id": "HT0263",
+    "name": "Lotus Haven Ahmedabad 3",
+    "city": "Ahmedabad",
+    "area": "Satellite",
+    "stars": 1,
+    "price_per_night_inr": 1100,
+    "rating": 4.0,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0263"
+  },
+  {
+    "id": "HT0264",
+    "name": "Aravalli Suites Ahmedabad 4",
+    "city": "Ahmedabad",
+    "area": "Maninagar",
+    "stars": 1,
+    "price_per_night_inr": 1100,
+    "rating": 2.6,
+    "amenities": [
+      "AC",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0264"
+  },
+  {
+    "id": "HT0265",
+    "name": "Skyline Haven Ahmedabad 5",
+    "city": "Ahmedabad",
+    "area": "Navrangpura",
+    "stars": 4,
+    "price_per_night_inr": 4700,
+    "rating": 4.8,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0265"
+  },
+  {
+    "id": "HT0266",
+    "name": "Aravalli Residency Ahmedabad 6",
+    "city": "Ahmedabad",
+    "area": "SG Highway",
+    "stars": 1,
+    "price_per_night_inr": 1300,
+    "rating": 4.5,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0266"
+  },
+  {
+    "id": "HT0267",
+    "name": "Aravalli Residency Ahmedabad 7",
+    "city": "Ahmedabad",
+    "area": "Satellite",
+    "stars": 3,
+    "price_per_night_inr": 3200,
+    "rating": 2.6,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0267"
+  },
+  {
+    "id": "HT0268",
+    "name": "Horizon Suites Ahmedabad 8",
+    "city": "Ahmedabad",
+    "area": "Maninagar",
+    "stars": 2,
+    "price_per_night_inr": 2600,
+    "rating": 4.7,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0268"
+  },
+  {
+    "id": "HT0269",
+    "name": "Aravalli Retreat Ahmedabad 9",
+    "city": "Ahmedabad",
+    "area": "Navrangpura",
+    "stars": 3,
+    "price_per_night_inr": 3400,
+    "rating": 4.2,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0269"
+  },
+  {
+    "id": "HT0270",
+    "name": "Skyline Residency Ahmedabad 10",
+    "city": "Ahmedabad",
+    "area": "SG Highway",
+    "stars": 2,
+    "price_per_night_inr": 2200,
+    "rating": 3.1,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0270"
+  },
+  {
+    "id": "HT0271",
+    "name": "Narmada Retreat Ahmedabad 11",
+    "city": "Ahmedabad",
+    "area": "Satellite",
+    "stars": 4,
+    "price_per_night_inr": 4400,
+    "rating": 3.6,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0271"
+  },
+  {
+    "id": "HT0272",
+    "name": "Banyan Retreat Ahmedabad 12",
+    "city": "Ahmedabad",
+    "area": "Maninagar",
+    "stars": 1,
+    "price_per_night_inr": 1400,
+    "rating": 3.0,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0272"
+  },
+  {
+    "id": "HT0273",
+    "name": "Amaltas Haven Ahmedabad 13",
+    "city": "Ahmedabad",
+    "area": "Navrangpura",
+    "stars": 4,
+    "price_per_night_inr": 3800,
+    "rating": 3.3,
+    "amenities": [
+      "AC",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0273"
+  },
+  {
+    "id": "HT0274",
+    "name": "Skyline Stay Ahmedabad 14",
+    "city": "Ahmedabad",
+    "area": "SG Highway",
+    "stars": 5,
+    "price_per_night_inr": 5900,
+    "rating": 4.7,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0274"
+  },
+  {
+    "id": "HT0275",
+    "name": "Crest Residency Ahmedabad 15",
+    "city": "Ahmedabad",
+    "area": "Satellite",
+    "stars": 3,
+    "price_per_night_inr": 4100,
+    "rating": 2.9,
+    "amenities": [
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0275"
+  },
+  {
+    "id": "HT0276",
+    "name": "Narmada Lodge Ahmedabad 16",
+    "city": "Ahmedabad",
+    "area": "Maninagar",
+    "stars": 3,
+    "price_per_night_inr": 3600,
+    "rating": 4.7,
+    "amenities": [
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0276"
+  },
+  {
+    "id": "HT0277",
+    "name": "Palm Suites Ahmedabad 17",
+    "city": "Ahmedabad",
+    "area": "Navrangpura",
+    "stars": 1,
+    "price_per_night_inr": 2200,
+    "rating": 3.7,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0277"
+  },
+  {
+    "id": "HT0278",
+    "name": "Lotus Inn Ahmedabad 18",
+    "city": "Ahmedabad",
+    "area": "SG Highway",
+    "stars": 3,
+    "price_per_night_inr": 3300,
+    "rating": 3.3,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0278"
+  },
+  {
+    "id": "HT0279",
+    "name": "Vindhya Residency Surat 1",
+    "city": "Surat",
+    "area": "Athwa",
+    "stars": 1,
+    "price_per_night_inr": 1200,
+    "rating": 2.8,
+    "amenities": [
+      "AC",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0279"
+  },
+  {
+    "id": "HT0280",
+    "name": "Lotus Retreat Surat 2",
+    "city": "Surat",
+    "area": "Adajan",
+    "stars": 4,
+    "price_per_night_inr": 4300,
+    "rating": 3.7,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 13,
+    "book_url": "https://example.com/hotel/HT0280"
+  },
+  {
+    "id": "HT0281",
+    "name": "Saffron Suites Surat 3",
+    "city": "Surat",
+    "area": "Vesu",
+    "stars": 5,
+    "price_per_night_inr": 5400,
+    "rating": 4.3,
+    "amenities": [
+      "AC",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0281"
+  },
+  {
+    "id": "HT0282",
+    "name": "Lotus Inn Surat 4",
+    "city": "Surat",
+    "area": "Piplod",
+    "stars": 5,
+    "price_per_night_inr": 4800,
+    "rating": 4.5,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0282"
+  },
+  {
+    "id": "HT0283",
+    "name": "Amaltas Stay Surat 5",
+    "city": "Surat",
+    "area": "Athwa",
+    "stars": 1,
+    "price_per_night_inr": 1600,
+    "rating": 3.2,
+    "amenities": [
+      "AC",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0283"
+  },
+  {
+    "id": "HT0284",
+    "name": "Amaltas Lodge Surat 6",
+    "city": "Surat",
+    "area": "Adajan",
+    "stars": 1,
+    "price_per_night_inr": 1600,
+    "rating": 4.1,
+    "amenities": [
+      "AC",
+      "breakfast"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0284"
+  },
+  {
+    "id": "HT0285",
+    "name": "Horizon Stay Surat 7",
+    "city": "Surat",
+    "area": "Vesu",
+    "stars": 2,
+    "price_per_night_inr": 2100,
+    "rating": 4.7,
+    "amenities": [
+      "AC",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 8,
+    "book_url": "https://example.com/hotel/HT0285"
+  },
+  {
+    "id": "HT0286",
+    "name": "Riverview Suites Surat 8",
+    "city": "Surat",
+    "area": "Piplod",
+    "stars": 5,
+    "price_per_night_inr": 5400,
+    "rating": 4.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0286"
+  },
+  {
+    "id": "HT0287",
+    "name": "Vindhya Inn Surat 9",
+    "city": "Surat",
+    "area": "Athwa",
+    "stars": 1,
+    "price_per_night_inr": 1400,
+    "rating": 3.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 10,
+    "book_url": "https://example.com/hotel/HT0287"
+  },
+  {
+    "id": "HT0288",
+    "name": "Narmada Residency Surat 10",
+    "city": "Surat",
+    "area": "Adajan",
+    "stars": 4,
+    "price_per_night_inr": 4900,
+    "rating": 4.2,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0288"
+  },
+  {
+    "id": "HT0289",
+    "name": "Banyan Suites Surat 11",
+    "city": "Surat",
+    "area": "Vesu",
+    "stars": 5,
+    "price_per_night_inr": 5200,
+    "rating": 4.2,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0289"
+  },
+  {
+    "id": "HT0290",
+    "name": "Skyline Lodge Surat 12",
+    "city": "Surat",
+    "area": "Piplod",
+    "stars": 5,
+    "price_per_night_inr": 5800,
+    "rating": 4.6,
+    "amenities": [
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0290"
+  },
+  {
+    "id": "HT0291",
+    "name": "Lotus Inn Surat 13",
+    "city": "Surat",
+    "area": "Athwa",
+    "stars": 4,
+    "price_per_night_inr": 4800,
+    "rating": 4.8,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0291"
+  },
+  {
+    "id": "HT0292",
+    "name": "Vindhya Retreat Surat 14",
+    "city": "Surat",
+    "area": "Adajan",
+    "stars": 4,
+    "price_per_night_inr": 4300,
+    "rating": 4.9,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 10,
+    "book_url": "https://example.com/hotel/HT0292"
+  },
+  {
+    "id": "HT0293",
+    "name": "Aravalli Suites Surat 15",
+    "city": "Surat",
+    "area": "Vesu",
+    "stars": 4,
+    "price_per_night_inr": 4400,
+    "rating": 4.0,
+    "amenities": [
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 14,
+    "book_url": "https://example.com/hotel/HT0293"
+  },
+  {
+    "id": "HT0294",
+    "name": "Skyline Haven Kolkata 1",
+    "city": "Kolkata",
+    "area": "Park Street",
+    "stars": 4,
+    "price_per_night_inr": 4800,
+    "rating": 4.0,
+    "amenities": [
+      "AC",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0294"
+  },
+  {
+    "id": "HT0295",
+    "name": "Amaltas Residency Kolkata 2",
+    "city": "Kolkata",
+    "area": "Salt Lake",
+    "stars": 2,
+    "price_per_night_inr": 3100,
+    "rating": 3.4,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0295"
+  },
+  {
+    "id": "HT0296",
+    "name": "Aravalli Retreat Kolkata 3",
+    "city": "Kolkata",
+    "area": "Esplanade",
+    "stars": 3,
+    "price_per_night_inr": 3400,
+    "rating": 3.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0296"
+  },
+  {
+    "id": "HT0297",
+    "name": "Skyline Residency Kolkata 4",
+    "city": "Kolkata",
+    "area": "New Town",
+    "stars": 2,
+    "price_per_night_inr": 3000,
+    "rating": 4.8,
+    "amenities": [
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0297"
+  },
+  {
+    "id": "HT0298",
+    "name": "Crest Inn Kolkata 5",
+    "city": "Kolkata",
+    "area": "Park Street",
+    "stars": 5,
+    "price_per_night_inr": 4900,
+    "rating": 4.9,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0298"
+  },
+  {
+    "id": "HT0299",
+    "name": "Palm Retreat Kolkata 6",
+    "city": "Kolkata",
+    "area": "Salt Lake",
+    "stars": 5,
+    "price_per_night_inr": 5400,
+    "rating": 4.8,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0299"
+  },
+  {
+    "id": "HT0300",
+    "name": "Aravalli Inn Kolkata 7",
+    "city": "Kolkata",
+    "area": "Esplanade",
+    "stars": 2,
+    "price_per_night_inr": 3100,
+    "rating": 2.7,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0300"
+  },
+  {
+    "id": "HT0301",
+    "name": "Crest Residency Kolkata 8",
+    "city": "Kolkata",
+    "area": "New Town",
+    "stars": 1,
+    "price_per_night_inr": 1500,
+    "rating": 3.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0301"
+  },
+  {
+    "id": "HT0302",
+    "name": "Horizon Suites Kolkata 9",
+    "city": "Kolkata",
+    "area": "Park Street",
+    "stars": 5,
+    "price_per_night_inr": 5200,
+    "rating": 4.8,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0302"
+  },
+  {
+    "id": "HT0303",
+    "name": "Lotus Lodge Kolkata 10",
+    "city": "Kolkata",
+    "area": "Salt Lake",
+    "stars": 3,
+    "price_per_night_inr": 3600,
     "rating": 3.0,
     "amenities": [
       "AC",
       "breakfast",
       "parking",
-      "pool"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0068"
-  },
-  {
-    "id": "HT0069",
-    "name": "Riverview Suites Mumbai 13",
-    "city": "Mumbai",
-    "area": "Andheri West",
-    "stars": 3,
-    "price_per_night_inr": 4100,
-    "rating": 3.6,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
       "pool",
       "wifi"
     ],
     "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0069"
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0303"
   },
   {
-    "id": "HT0070",
-    "name": "Palm Residency Mumbai 14",
-    "city": "Mumbai",
-    "area": "Bandra",
-    "stars": 2,
-    "price_per_night_inr": 2800,
-    "rating": 2.6,
-    "amenities": [
-      "AC",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0070"
-  },
-  {
-    "id": "HT0071",
-    "name": "Lotus Lodge Mumbai 15",
-    "city": "Mumbai",
-    "area": "Colaba",
-    "stars": 3,
-    "price_per_night_inr": 3600,
-    "rating": 4.3,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0071"
-  },
-  {
-    "id": "HT0072",
-    "name": "Banyan Inn Mumbai 16",
-    "city": "Mumbai",
-    "area": "Powai",
-    "stars": 4,
-    "price_per_night_inr": 3800,
-    "rating": 3.3,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0072"
-  },
-  {
-    "id": "HT0073",
-    "name": "Saffron Suites Mumbai 17",
-    "city": "Mumbai",
-    "area": "Andheri West",
-    "stars": 3,
-    "price_per_night_inr": 3400,
-    "rating": 2.9,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0073"
-  },
-  {
-    "id": "HT0074",
-    "name": "Lotus Retreat Mumbai 18",
-    "city": "Mumbai",
-    "area": "Bandra",
-    "stars": 2,
-    "price_per_night_inr": 2800,
-    "rating": 3.8,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0074"
-  },
-  {
-    "id": "HT0075",
-    "name": "Skyline Residency Mumbai 19",
-    "city": "Mumbai",
-    "area": "Colaba",
-    "stars": 5,
-    "price_per_night_inr": 5200,
-    "rating": 4.2,
-    "amenities": [
-      "breakfast",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0075"
-  },
-  {
-    "id": "HT0076",
-    "name": "Narmada Stay Pune 1",
-    "city": "Pune",
-    "area": "Koregaon Park",
-    "stars": 3,
-    "price_per_night_inr": 3000,
-    "rating": 3.1,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0076"
-  },
-  {
-    "id": "HT0077",
-    "name": "Crest Stay Pune 2",
-    "city": "Pune",
-    "area": "Hinjewadi",
-    "stars": 5,
-    "price_per_night_inr": 4700,
-    "rating": 4.7,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0077"
-  },
-  {
-    "id": "HT0078",
-    "name": "Palm Residency Pune 3",
-    "city": "Pune",
-    "area": "Shivajinagar",
-    "stars": 5,
-    "price_per_night_inr": 5000,
-    "rating": 4.3,
-    "amenities": [
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0078"
-  },
-  {
-    "id": "HT0079",
-    "name": "Skyline Inn Pune 4",
-    "city": "Pune",
-    "area": "Viman Nagar",
-    "stars": 1,
-    "price_per_night_inr": 1800,
-    "rating": 3.9,
-    "amenities": [
-      "AC",
-      "parking"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0079"
-  },
-  {
-    "id": "HT0080",
-    "name": "Aravalli Haven Pune 5",
-    "city": "Pune",
-    "area": "Koregaon Park",
-    "stars": 3,
-    "price_per_night_inr": 4000,
-    "rating": 3.2,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0080"
-  },
-  {
-    "id": "HT0081",
-    "name": "Amaltas Haven Pune 6",
-    "city": "Pune",
-    "area": "Hinjewadi",
-    "stars": 3,
-    "price_per_night_inr": 3900,
-    "rating": 2.9,
-    "amenities": [
-      "breakfast",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0081"
-  },
-  {
-    "id": "HT0082",
-    "name": "Vindhya Inn Pune 7",
-    "city": "Pune",
-    "area": "Shivajinagar",
-    "stars": 5,
-    "price_per_night_inr": 5500,
-    "rating": 4.9,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0082"
-  },
-  {
-    "id": "HT0083",
-    "name": "Riverview Residency Pune 8",
-    "city": "Pune",
-    "area": "Viman Nagar",
-    "stars": 3,
-    "price_per_night_inr": 3900,
-    "rating": 3.9,
-    "amenities": [
-      "breakfast",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0083"
-  },
-  {
-    "id": "HT0084",
-    "name": "Lotus Suites Pune 9",
-    "city": "Pune",
-    "area": "Koregaon Park",
-    "stars": 2,
-    "price_per_night_inr": 2700,
-    "rating": 3.9,
-    "amenities": [
-      "AC",
-      "breakfast"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0084"
-  },
-  {
-    "id": "HT0085",
-    "name": "Riverview Residency Pune 10",
-    "city": "Pune",
-    "area": "Hinjewadi",
-    "stars": 2,
-    "price_per_night_inr": 2900,
-    "rating": 3.6,
-    "amenities": [
-      "AC",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0085"
-  },
-  {
-    "id": "HT0086",
-    "name": "Vindhya Haven Pune 11",
-    "city": "Pune",
-    "area": "Shivajinagar",
-    "stars": 5,
-    "price_per_night_inr": 4700,
-    "rating": 4.6,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0086"
-  },
-  {
-    "id": "HT0087",
-    "name": "Vindhya Residency Pune 12",
-    "city": "Pune",
-    "area": "Viman Nagar",
-    "stars": 5,
-    "price_per_night_inr": 5600,
-    "rating": 4.2,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0087"
-  },
-  {
-    "id": "HT0088",
-    "name": "Lotus Residency Pune 13",
-    "city": "Pune",
-    "area": "Koregaon Park",
-    "stars": 2,
-    "price_per_night_inr": 2600,
-    "rating": 4.3,
-    "amenities": [
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0088"
-  },
-  {
-    "id": "HT0089",
-    "name": "Amaltas Suites Pune 14",
-    "city": "Pune",
-    "area": "Hinjewadi",
-    "stars": 4,
-    "price_per_night_inr": 4800,
-    "rating": 4.2,
-    "amenities": [
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0089"
-  },
-  {
-    "id": "HT0090",
-    "name": "Saffron Residency Pune 15",
-    "city": "Pune",
-    "area": "Shivajinagar",
-    "stars": 1,
-    "price_per_night_inr": 1500,
-    "rating": 4.3,
-    "amenities": [
-      "AC",
-      "pool"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0090"
-  },
-  {
-    "id": "HT0091",
-    "name": "Horizon Retreat Pune 16",
-    "city": "Pune",
-    "area": "Viman Nagar",
-    "stars": 2,
-    "price_per_night_inr": 3000,
-    "rating": 4.3,
-    "amenities": [
-      "AC",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0091"
-  },
-  {
-    "id": "HT0092",
-    "name": "Narmada Residency Bangalore 1",
-    "city": "Bangalore",
-    "area": "Indiranagar",
-    "stars": 4,
-    "price_per_night_inr": 3800,
-    "rating": 4.5,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0092"
-  },
-  {
-    "id": "HT0093",
-    "name": "Vindhya Inn Bangalore 2",
-    "city": "Bangalore",
-    "area": "Koramangala",
-    "stars": 3,
-    "price_per_night_inr": 3600,
-    "rating": 2.8,
-    "amenities": [
-      "AC",
-      "parking",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0093"
-  },
-  {
-    "id": "HT0094",
-    "name": "Skyline Stay Bangalore 3",
-    "city": "Bangalore",
-    "area": "MG Road",
-    "stars": 4,
-    "price_per_night_inr": 4600,
-    "rating": 4.1,
-    "amenities": [
-      "breakfast",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0094"
-  },
-  {
-    "id": "HT0095",
-    "name": "Lotus Stay Bangalore 4",
-    "city": "Bangalore",
-    "area": "Whitefield",
-    "stars": 3,
-    "price_per_night_inr": 3900,
-    "rating": 4.1,
-    "amenities": [
-      "breakfast",
-      "parking",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0095"
-  },
-  {
-    "id": "HT0096",
-    "name": "Narmada Residency Bangalore 5",
-    "city": "Bangalore",
-    "area": "Indiranagar",
-    "stars": 5,
-    "price_per_night_inr": 5700,
-    "rating": 4.8,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0096"
-  },
-  {
-    "id": "HT0097",
-    "name": "Crest Retreat Bangalore 6",
-    "city": "Bangalore",
-    "area": "Koramangala",
-    "stars": 5,
-    "price_per_night_inr": 5800,
-    "rating": 4.4,
-    "amenities": [
-      "AC",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0097"
-  },
-  {
-    "id": "HT0098",
-    "name": "Palm Stay Bangalore 7",
-    "city": "Bangalore",
-    "area": "MG Road",
-    "stars": 4,
-    "price_per_night_inr": 5000,
-    "rating": 3.4,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0098"
-  },
-  {
-    "id": "HT0099",
-    "name": "Aravalli Retreat Bangalore 8",
-    "city": "Bangalore",
-    "area": "Whitefield",
-    "stars": 2,
-    "price_per_night_inr": 2600,
-    "rating": 3.7,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0099"
-  },
-  {
-    "id": "HT0100",
-    "name": "Amaltas Stay Bangalore 9",
-    "city": "Bangalore",
-    "area": "Indiranagar",
-    "stars": 3,
-    "price_per_night_inr": 3000,
-    "rating": 4.4,
-    "amenities": [
-      "AC",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0100"
-  },
-  {
-    "id": "HT0101",
-    "name": "Lotus Suites Bangalore 10",
-    "city": "Bangalore",
-    "area": "Koramangala",
-    "stars": 1,
-    "price_per_night_inr": 1100,
-    "rating": 4.7,
-    "amenities": [
-      "breakfast",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0101"
-  },
-  {
-    "id": "HT0102",
-    "name": "Skyline Residency Bangalore 11",
-    "city": "Bangalore",
-    "area": "MG Road",
-    "stars": 2,
-    "price_per_night_inr": 2700,
-    "rating": 2.7,
-    "amenities": [
-      "breakfast",
-      "parking",
-      "pool"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0102"
-  },
-  {
-    "id": "HT0103",
-    "name": "Narmada Stay Bangalore 12",
-    "city": "Bangalore",
-    "area": "Whitefield",
-    "stars": 1,
-    "price_per_night_inr": 1800,
-    "rating": 4.8,
-    "amenities": [
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0103"
-  },
-  {
-    "id": "HT0104",
-    "name": "Palm Residency Bangalore 13",
-    "city": "Bangalore",
-    "area": "Indiranagar",
-    "stars": 3,
-    "price_per_night_inr": 3400,
-    "rating": 4.1,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0104"
-  },
-  {
-    "id": "HT0105",
-    "name": "Narmada Retreat Bangalore 14",
-    "city": "Bangalore",
-    "area": "Koramangala",
-    "stars": 5,
-    "price_per_night_inr": 5200,
-    "rating": 4.4,
-    "amenities": [
-      "AC",
-      "parking",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0105"
-  },
-  {
-    "id": "HT0106",
-    "name": "Lotus Haven Bangalore 15",
-    "city": "Bangalore",
-    "area": "MG Road",
-    "stars": 3,
-    "price_per_night_inr": 3400,
-    "rating": 2.7,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0106"
-  },
-  {
-    "id": "HT0107",
-    "name": "Crest Stay Bangalore 16",
-    "city": "Bangalore",
-    "area": "Whitefield",
-    "stars": 5,
-    "price_per_night_inr": 5900,
-    "rating": 4.7,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0107"
-  },
-  {
-    "id": "HT0108",
-    "name": "Vindhya Suites Bangalore 17",
-    "city": "Bangalore",
-    "area": "Indiranagar",
-    "stars": 3,
-    "price_per_night_inr": 2900,
-    "rating": 4.4,
-    "amenities": [
-      "AC",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0108"
-  },
-  {
-    "id": "HT0109",
-    "name": "Aravalli Haven Bangalore 18",
-    "city": "Bangalore",
-    "area": "Koramangala",
-    "stars": 3,
-    "price_per_night_inr": 4100,
-    "rating": 4.0,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0109"
-  },
-  {
-    "id": "HT0110",
-    "name": "Crest Suites Bangalore 19",
-    "city": "Bangalore",
-    "area": "MG Road",
-    "stars": 5,
-    "price_per_night_inr": 5200,
-    "rating": 4.9,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0110"
-  },
-  {
-    "id": "HT0111",
-    "name": "Riverview Residency Hyderabad 1",
-    "city": "Hyderabad",
-    "area": "Banjara Hills",
-    "stars": 5,
-    "price_per_night_inr": 5600,
-    "rating": 4.3,
-    "amenities": [
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0111"
-  },
-  {
-    "id": "HT0112",
-    "name": "Narmada Suites Hyderabad 2",
-    "city": "Hyderabad",
-    "area": "Hitech City",
-    "stars": 5,
-    "price_per_night_inr": 4800,
-    "rating": 4.5,
-    "amenities": [
-      "AC",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0112"
-  },
-  {
-    "id": "HT0113",
-    "name": "Lotus Retreat Hyderabad 3",
-    "city": "Hyderabad",
-    "area": "Gachibowli",
-    "stars": 3,
-    "price_per_night_inr": 4000,
-    "rating": 2.6,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0113"
-  },
-  {
-    "id": "HT0114",
-    "name": "Saffron Stay Hyderabad 4",
-    "city": "Hyderabad",
-    "area": "Secunderabad",
-    "stars": 1,
-    "price_per_night_inr": 1400,
-    "rating": 3.3,
-    "amenities": [
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0114"
-  },
-  {
-    "id": "HT0115",
-    "name": "Narmada Residency Hyderabad 5",
-    "city": "Hyderabad",
-    "area": "Banjara Hills",
-    "stars": 1,
-    "price_per_night_inr": 1100,
-    "rating": 3.8,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0115"
-  },
-  {
-    "id": "HT0116",
-    "name": "Aravalli Suites Hyderabad 6",
-    "city": "Hyderabad",
-    "area": "Hitech City",
+    "id": "HT0304",
+    "name": "Horizon Inn Kolkata 11",
+    "city": "Kolkata",
+    "area": "Esplanade",
     "stars": 4,
     "price_per_night_inr": 4300,
-    "rating": 3.5,
+    "rating": 3.3,
     "amenities": [
       "AC",
       "breakfast",
@@ -1934,317 +5362,204 @@
       "wifi"
     ],
     "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0116"
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0304"
   },
   {
-    "id": "HT0117",
-    "name": "Banyan Lodge Hyderabad 7",
-    "city": "Hyderabad",
-    "area": "Gachibowli",
-    "stars": 4,
-    "price_per_night_inr": 4000,
-    "rating": 4.0,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0117"
-  },
-  {
-    "id": "HT0118",
-    "name": "Riverview Retreat Hyderabad 8",
-    "city": "Hyderabad",
-    "area": "Secunderabad",
-    "stars": 4,
-    "price_per_night_inr": 4100,
-    "rating": 4.5,
-    "amenities": [
-      "AC",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0118"
-  },
-  {
-    "id": "HT0119",
-    "name": "Horizon Suites Hyderabad 9",
-    "city": "Hyderabad",
-    "area": "Banjara Hills",
-    "stars": 1,
-    "price_per_night_inr": 1600,
-    "rating": 3.8,
-    "amenities": [
-      "breakfast",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0119"
-  },
-  {
-    "id": "HT0120",
-    "name": "Crest Residency Hyderabad 10",
-    "city": "Hyderabad",
-    "area": "Hitech City",
-    "stars": 5,
-    "price_per_night_inr": 5500,
-    "rating": 4.2,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0120"
-  },
-  {
-    "id": "HT0121",
-    "name": "Saffron Stay Hyderabad 11",
-    "city": "Hyderabad",
-    "area": "Gachibowli",
+    "id": "HT0305",
+    "name": "Lotus Lodge Kolkata 12",
+    "city": "Kolkata",
+    "area": "New Town",
     "stars": 2,
-    "price_per_night_inr": 2100,
-    "rating": 3.5,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0121"
-  },
-  {
-    "id": "HT0122",
-    "name": "Saffron Haven Hyderabad 12",
-    "city": "Hyderabad",
-    "area": "Secunderabad",
-    "stars": 3,
-    "price_per_night_inr": 4000,
-    "rating": 4.2,
-    "amenities": [
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0122"
-  },
-  {
-    "id": "HT0123",
-    "name": "Amaltas Suites Hyderabad 13",
-    "city": "Hyderabad",
-    "area": "Banjara Hills",
-    "stars": 5,
-    "price_per_night_inr": 5900,
-    "rating": 4.4,
-    "amenities": [
-      "AC",
-      "parking",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0123"
-  },
-  {
-    "id": "HT0124",
-    "name": "Narmada Retreat Hyderabad 14",
-    "city": "Hyderabad",
-    "area": "Hitech City",
-    "stars": 5,
-    "price_per_night_inr": 5200,
-    "rating": 4.9,
-    "amenities": [
-      "AC",
-      "parking",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0124"
-  },
-  {
-    "id": "HT0125",
-    "name": "Crest Suites Hyderabad 15",
-    "city": "Hyderabad",
-    "area": "Gachibowli",
-    "stars": 3,
-    "price_per_night_inr": 3900,
+    "price_per_night_inr": 2200,
     "rating": 3.8,
     "amenities": [
       "AC",
       "breakfast",
       "parking",
-      "pool",
-      "wifi"
+      "pool"
     ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0125"
+    "free_cancellation": true,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0305"
   },
   {
-    "id": "HT0126",
-    "name": "Aravalli Stay Hyderabad 16",
-    "city": "Hyderabad",
-    "area": "Secunderabad",
-    "stars": 5,
-    "price_per_night_inr": 5800,
-    "rating": 4.7,
-    "amenities": [
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0126"
-  },
-  {
-    "id": "HT0127",
-    "name": "Lotus Suites Hyderabad 17",
-    "city": "Hyderabad",
-    "area": "Banjara Hills",
+    "id": "HT0306",
+    "name": "Aravalli Residency Kolkata 13",
+    "city": "Kolkata",
+    "area": "Park Street",
     "stars": 3,
-    "price_per_night_inr": 3100,
-    "rating": 2.9,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0127"
-  },
-  {
-    "id": "HT0128",
-    "name": "Riverview Suites Hyderabad 18",
-    "city": "Hyderabad",
-    "area": "Hitech City",
-    "stars": 5,
-    "price_per_night_inr": 5900,
+    "price_per_night_inr": 3700,
     "rating": 4.3,
     "amenities": [
       "AC",
-      "breakfast",
       "parking",
-      "pool",
       "wifi"
     ],
     "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0128"
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0306"
   },
   {
-    "id": "HT0129",
-    "name": "Aravalli Inn Hyderabad 19",
-    "city": "Hyderabad",
-    "area": "Gachibowli",
-    "stars": 4,
-    "price_per_night_inr": 5000,
-    "rating": 3.9,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0129"
-  },
-  {
-    "id": "HT0130",
-    "name": "Vindhya Inn Jaipur 1",
-    "city": "Jaipur",
-    "area": "MI Road",
+    "id": "HT0307",
+    "name": "Amaltas Inn Kolkata 14",
+    "city": "Kolkata",
+    "area": "Salt Lake",
     "stars": 4,
     "price_per_night_inr": 4500,
     "rating": 3.6,
     "amenities": [
       "breakfast",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0130"
-  },
-  {
-    "id": "HT0131",
-    "name": "Banyan Lodge Jaipur 2",
-    "city": "Jaipur",
-    "area": "Bani Park",
-    "stars": 1,
-    "price_per_night_inr": 1400,
-    "rating": 3.5,
-    "amenities": [
-      "breakfast",
       "parking",
       "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0131"
-  },
-  {
-    "id": "HT0132",
-    "name": "Amaltas Stay Jaipur 3",
-    "city": "Jaipur",
-    "area": "Malviya Nagar",
-    "stars": 2,
-    "price_per_night_inr": 2000,
-    "rating": 4.7,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0132"
-  },
-  {
-    "id": "HT0133",
-    "name": "Lotus Suites Jaipur 4",
-    "city": "Jaipur",
-    "area": "C-Scheme",
-    "stars": 3,
-    "price_per_night_inr": 3500,
-    "rating": 4.2,
-    "amenities": [
-      "AC",
-      "parking",
       "wifi"
     ],
     "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0133"
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0307"
   },
   {
-    "id": "HT0134",
-    "name": "Riverview Retreat Jaipur 5",
-    "city": "Jaipur",
-    "area": "MI Road",
+    "id": "HT0308",
+    "name": "Amaltas Retreat Kolkata 15",
+    "city": "Kolkata",
+    "area": "Esplanade",
     "stars": 4,
-    "price_per_night_inr": 4600,
+    "price_per_night_inr": 4100,
+    "rating": 3.2,
+    "amenities": [
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 14,
+    "book_url": "https://example.com/hotel/HT0308"
+  },
+  {
+    "id": "HT0309",
+    "name": "Saffron Lodge Kolkata 16",
+    "city": "Kolkata",
+    "area": "New Town",
+    "stars": 4,
+    "price_per_night_inr": 5000,
+    "rating": 4.5,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 8,
+    "book_url": "https://example.com/hotel/HT0309"
+  },
+  {
+    "id": "HT0310",
+    "name": "Saffron Stay Chennai 1",
+    "city": "Chennai",
+    "area": "T Nagar",
+    "stars": 3,
+    "price_per_night_inr": 3400,
     "rating": 4.8,
     "amenities": [
       "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0310"
+  },
+  {
+    "id": "HT0311",
+    "name": "Saffron Suites Chennai 2",
+    "city": "Chennai",
+    "area": "Adyar",
+    "stars": 4,
+    "price_per_night_inr": 4500,
+    "rating": 4.4,
+    "amenities": [
+      "AC",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0311"
+  },
+  {
+    "id": "HT0312",
+    "name": "Horizon Suites Chennai 3",
+    "city": "Chennai",
+    "area": "Anna Nagar",
+    "stars": 5,
+    "price_per_night_inr": 5800,
+    "rating": 4.5,
+    "amenities": [
       "parking",
       "pool",
       "wifi"
     ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0134"
+    "free_cancellation": true,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0312"
   },
   {
-    "id": "HT0135",
-    "name": "Narmada Haven Jaipur 6",
-    "city": "Jaipur",
-    "area": "Bani Park",
+    "id": "HT0313",
+    "name": "Horizon Residency Chennai 4",
+    "city": "Chennai",
+    "area": "Mylapore",
+    "stars": 3,
+    "price_per_night_inr": 3200,
+    "rating": 4.0,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0313"
+  },
+  {
+    "id": "HT0314",
+    "name": "Narmada Suites Chennai 5",
+    "city": "Chennai",
+    "area": "T Nagar",
+    "stars": 1,
+    "price_per_night_inr": 1600,
+    "rating": 2.7,
+    "amenities": [
+      "parking",
+      "pool"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0314"
+  },
+  {
+    "id": "HT0315",
+    "name": "Horizon Stay Chennai 6",
+    "city": "Chennai",
+    "area": "Adyar",
+    "stars": 1,
+    "price_per_night_inr": 1900,
+    "rating": 3.8,
+    "amenities": [
+      "AC",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0315"
+  },
+  {
+    "id": "HT0316",
+    "name": "Narmada Stay Chennai 7",
+    "city": "Chennai",
+    "area": "Anna Nagar",
     "stars": 2,
-    "price_per_night_inr": 2400,
-    "rating": 3.1,
+    "price_per_night_inr": 2100,
+    "rating": 3.0,
     "amenities": [
       "AC",
       "breakfast",
@@ -2253,632 +5568,51 @@
       "wifi"
     ],
     "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0135"
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0316"
   },
   {
-    "id": "HT0136",
-    "name": "Lotus Inn Jaipur 7",
-    "city": "Jaipur",
-    "area": "Malviya Nagar",
+    "id": "HT0317",
+    "name": "Skyline Stay Chennai 8",
+    "city": "Chennai",
+    "area": "Mylapore",
+    "stars": 1,
+    "price_per_night_inr": 1900,
+    "rating": 4.6,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 1,
+    "book_url": "https://example.com/hotel/HT0317"
+  },
+  {
+    "id": "HT0318",
+    "name": "Skyline Suites Chennai 9",
+    "city": "Chennai",
+    "area": "T Nagar",
     "stars": 2,
     "price_per_night_inr": 3000,
     "rating": 2.6,
     "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0136"
-  },
-  {
-    "id": "HT0137",
-    "name": "Crest Inn Jaipur 8",
-    "city": "Jaipur",
-    "area": "C-Scheme",
-    "stars": 4,
-    "price_per_night_inr": 5000,
-    "rating": 3.2,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0137"
-  },
-  {
-    "id": "HT0138",
-    "name": "Aravalli Stay Jaipur 9",
-    "city": "Jaipur",
-    "area": "MI Road",
-    "stars": 5,
-    "price_per_night_inr": 4700,
-    "rating": 4.3,
-    "amenities": [
-      "AC",
-      "breakfast",
       "parking",
       "pool",
       "wifi"
     ],
     "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0138"
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0318"
   },
   {
-    "id": "HT0139",
-    "name": "Amaltas Lodge Jaipur 10",
-    "city": "Jaipur",
-    "area": "Bani Park",
-    "stars": 4,
-    "price_per_night_inr": 4700,
-    "rating": 3.7,
-    "amenities": [
-      "AC",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0139"
-  },
-  {
-    "id": "HT0140",
-    "name": "Vindhya Stay Jaipur 11",
-    "city": "Jaipur",
-    "area": "Malviya Nagar",
-    "stars": 2,
-    "price_per_night_inr": 3100,
-    "rating": 4.7,
-    "amenities": [
-      "breakfast",
-      "parking",
-      "pool"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0140"
-  },
-  {
-    "id": "HT0141",
-    "name": "Saffron Stay Jaipur 12",
-    "city": "Jaipur",
-    "area": "C-Scheme",
+    "id": "HT0319",
+    "name": "Lotus Residency Chennai 10",
+    "city": "Chennai",
+    "area": "Adyar",
     "stars": 3,
-    "price_per_night_inr": 2900,
-    "rating": 3.6,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0141"
-  },
-  {
-    "id": "HT0142",
-    "name": "Amaltas Inn Jaipur 13",
-    "city": "Jaipur",
-    "area": "MI Road",
-    "stars": 3,
-    "price_per_night_inr": 2900,
-    "rating": 4.5,
-    "amenities": [
-      "AC",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0142"
-  },
-  {
-    "id": "HT0143",
-    "name": "Riverview Retreat Jaipur 14",
-    "city": "Jaipur",
-    "area": "Bani Park",
-    "stars": 5,
-    "price_per_night_inr": 5400,
-    "rating": 4.4,
-    "amenities": [
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0143"
-  },
-  {
-    "id": "HT0144",
-    "name": "Amaltas Inn Jaipur 15",
-    "city": "Jaipur",
-    "area": "Malviya Nagar",
-    "stars": 4,
-    "price_per_night_inr": 3900,
-    "rating": 4.5,
-    "amenities": [
-      "breakfast",
-      "parking",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0144"
-  },
-  {
-    "id": "HT0145",
-    "name": "Palm Lodge Lucknow 1",
-    "city": "Lucknow",
-    "area": "Hazratganj",
-    "stars": 3,
-    "price_per_night_inr": 3500,
-    "rating": 3.6,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0145"
-  },
-  {
-    "id": "HT0146",
-    "name": "Skyline Lodge Lucknow 2",
-    "city": "Lucknow",
-    "area": "Gomti Nagar",
-    "stars": 3,
-    "price_per_night_inr": 3500,
-    "rating": 4.2,
-    "amenities": [
-      "breakfast",
-      "parking",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0146"
-  },
-  {
-    "id": "HT0147",
-    "name": "Crest Suites Lucknow 3",
-    "city": "Lucknow",
-    "area": "Alambagh",
-    "stars": 1,
-    "price_per_night_inr": 2000,
-    "rating": 2.7,
-    "amenities": [
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0147"
-  },
-  {
-    "id": "HT0148",
-    "name": "Amaltas Haven Lucknow 4",
-    "city": "Lucknow",
-    "area": "Charbagh",
-    "stars": 2,
-    "price_per_night_inr": 3100,
-    "rating": 4.2,
-    "amenities": [
-      "parking",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0148"
-  },
-  {
-    "id": "HT0149",
-    "name": "Narmada Retreat Lucknow 5",
-    "city": "Lucknow",
-    "area": "Hazratganj",
-    "stars": 1,
-    "price_per_night_inr": 1500,
-    "rating": 4.5,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0149"
-  },
-  {
-    "id": "HT0150",
-    "name": "Lotus Haven Lucknow 6",
-    "city": "Lucknow",
-    "area": "Gomti Nagar",
-    "stars": 4,
-    "price_per_night_inr": 4800,
-    "rating": 4.7,
-    "amenities": [
-      "breakfast",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0150"
-  },
-  {
-    "id": "HT0151",
-    "name": "Aravalli Retreat Lucknow 7",
-    "city": "Lucknow",
-    "area": "Alambagh",
-    "stars": 2,
-    "price_per_night_inr": 2300,
-    "rating": 4.7,
-    "amenities": [
-      "AC",
-      "breakfast"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0151"
-  },
-  {
-    "id": "HT0152",
-    "name": "Lotus Inn Lucknow 8",
-    "city": "Lucknow",
-    "area": "Charbagh",
-    "stars": 4,
-    "price_per_night_inr": 4900,
-    "rating": 3.8,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0152"
-  },
-  {
-    "id": "HT0153",
-    "name": "Vindhya Retreat Lucknow 9",
-    "city": "Lucknow",
-    "area": "Hazratganj",
-    "stars": 3,
-    "price_per_night_inr": 3800,
-    "rating": 3.1,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0153"
-  },
-  {
-    "id": "HT0154",
-    "name": "Vindhya Stay Lucknow 10",
-    "city": "Lucknow",
-    "area": "Gomti Nagar",
-    "stars": 1,
-    "price_per_night_inr": 1900,
-    "rating": 2.9,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0154"
-  },
-  {
-    "id": "HT0155",
-    "name": "Banyan Suites Lucknow 11",
-    "city": "Lucknow",
-    "area": "Alambagh",
-    "stars": 5,
-    "price_per_night_inr": 5000,
-    "rating": 4.5,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0155"
-  },
-  {
-    "id": "HT0156",
-    "name": "Saffron Haven Lucknow 12",
-    "city": "Lucknow",
-    "area": "Charbagh",
-    "stars": 1,
-    "price_per_night_inr": 2300,
-    "rating": 2.9,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0156"
-  },
-  {
-    "id": "HT0157",
-    "name": "Crest Suites Lucknow 13",
-    "city": "Lucknow",
-    "area": "Hazratganj",
-    "stars": 2,
-    "price_per_night_inr": 2900,
-    "rating": 2.5,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0157"
-  },
-  {
-    "id": "HT0158",
-    "name": "Aravalli Stay Lucknow 14",
-    "city": "Lucknow",
-    "area": "Gomti Nagar",
-    "stars": 3,
-    "price_per_night_inr": 2900,
-    "rating": 4.7,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0158"
-  },
-  {
-    "id": "HT0159",
-    "name": "Aravalli Haven Lucknow 15",
-    "city": "Lucknow",
-    "area": "Alambagh",
-    "stars": 4,
-    "price_per_night_inr": 4500,
-    "rating": 4.4,
-    "amenities": [
-      "breakfast",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0159"
-  },
-  {
-    "id": "HT0160",
-    "name": "Riverview Retreat Nagpur 1",
-    "city": "Nagpur",
-    "area": "Sitabuldi",
-    "stars": 2,
-    "price_per_night_inr": 2600,
-    "rating": 3.1,
-    "amenities": [
-      "breakfast",
-      "parking"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0160"
-  },
-  {
-    "id": "HT0161",
-    "name": "Amaltas Suites Nagpur 2",
-    "city": "Nagpur",
-    "area": "Dharampeth",
-    "stars": 2,
-    "price_per_night_inr": 2900,
-    "rating": 3.9,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0161"
-  },
-  {
-    "id": "HT0162",
-    "name": "Palm Inn Nagpur 3",
-    "city": "Nagpur",
-    "area": "Civil Lines",
-    "stars": 5,
-    "price_per_night_inr": 5800,
-    "rating": 4.3,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0162"
-  },
-  {
-    "id": "HT0163",
-    "name": "Lotus Lodge Nagpur 4",
-    "city": "Nagpur",
-    "area": "Sadar",
-    "stars": 2,
-    "price_per_night_inr": 2600,
-    "rating": 2.6,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0163"
-  },
-  {
-    "id": "HT0164",
-    "name": "Palm Suites Nagpur 5",
-    "city": "Nagpur",
-    "area": "Sitabuldi",
-    "stars": 2,
-    "price_per_night_inr": 2700,
-    "rating": 4.3,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0164"
-  },
-  {
-    "id": "HT0165",
-    "name": "Skyline Inn Nagpur 6",
-    "city": "Nagpur",
-    "area": "Dharampeth",
-    "stars": 5,
-    "price_per_night_inr": 5300,
-    "rating": 4.5,
-    "amenities": [
-      "AC",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0165"
-  },
-  {
-    "id": "HT0166",
-    "name": "Crest Residency Nagpur 7",
-    "city": "Nagpur",
-    "area": "Civil Lines",
-    "stars": 2,
-    "price_per_night_inr": 2900,
-    "rating": 4.0,
-    "amenities": [
-      "AC",
-      "breakfast"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0166"
-  },
-  {
-    "id": "HT0167",
-    "name": "Horizon Suites Nagpur 8",
-    "city": "Nagpur",
-    "area": "Sadar",
-    "stars": 1,
-    "price_per_night_inr": 1500,
-    "rating": 2.8,
-    "amenities": [
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0167"
-  },
-  {
-    "id": "HT0168",
-    "name": "Riverview Retreat Nagpur 9",
-    "city": "Nagpur",
-    "area": "Sitabuldi",
-    "stars": 1,
-    "price_per_night_inr": 2000,
-    "rating": 3.1,
-    "amenities": [
-      "AC",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0168"
-  },
-  {
-    "id": "HT0169",
-    "name": "Narmada Stay Nagpur 10",
-    "city": "Nagpur",
-    "area": "Dharampeth",
-    "stars": 5,
-    "price_per_night_inr": 4900,
-    "rating": 4.3,
-    "amenities": [
-      "breakfast",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0169"
-  },
-  {
-    "id": "HT0170",
-    "name": "Amaltas Retreat Nagpur 11",
-    "city": "Nagpur",
-    "area": "Civil Lines",
-    "stars": 2,
-    "price_per_night_inr": 2700,
-    "rating": 3.1,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0170"
-  },
-  {
-    "id": "HT0171",
-    "name": "Crest Retreat Nagpur 12",
-    "city": "Nagpur",
-    "area": "Sadar",
-    "stars": 5,
-    "price_per_night_inr": 5700,
-    "rating": 4.3,
-    "amenities": [
-      "AC",
-      "wifi"
-    ],
-    "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0171"
-  },
-  {
-    "id": "HT0172",
-    "name": "Crest Inn Nagpur 13",
-    "city": "Nagpur",
-    "area": "Sitabuldi",
-    "stars": 4,
-    "price_per_night_inr": 4900,
-    "rating": 4.8,
-    "amenities": [
-      "AC",
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0172"
-  },
-  {
-    "id": "HT0173",
-    "name": "Vindhya Retreat Nagpur 14",
-    "city": "Nagpur",
-    "area": "Dharampeth",
-    "stars": 5,
-    "price_per_night_inr": 5500,
+    "price_per_night_inr": 4100,
     "rating": 4.6,
     "amenities": [
       "AC",
@@ -2888,65 +5622,36 @@
       "wifi"
     ],
     "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0173"
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0319"
   },
   {
-    "id": "HT0174",
-    "name": "Aravalli Haven Nagpur 15",
-    "city": "Nagpur",
-    "area": "Civil Lines",
-    "stars": 5,
-    "price_per_night_inr": 4800,
-    "rating": 4.8,
+    "id": "HT0320",
+    "name": "Banyan Residency Chennai 11",
+    "city": "Chennai",
+    "area": "Anna Nagar",
+    "stars": 1,
+    "price_per_night_inr": 2000,
+    "rating": 3.0,
     "amenities": [
-      "breakfast",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0174"
-  },
-  {
-    "id": "HT0175",
-    "name": "Amaltas Lodge Nagpur 16",
-    "city": "Nagpur",
-    "area": "Sadar",
-    "stars": 2,
-    "price_per_night_inr": 2800,
-    "rating": 4.0,
-    "amenities": [
+      "AC",
       "breakfast",
       "parking",
       "pool",
       "wifi"
     ],
     "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0175"
+    "rooms_left": 7,
+    "book_url": "https://example.com/hotel/HT0320"
   },
   {
-    "id": "HT0176",
-    "name": "Skyline Lodge Nagpur 17",
-    "city": "Nagpur",
-    "area": "Sitabuldi",
-    "stars": 1,
-    "price_per_night_inr": 1100,
-    "rating": 3.9,
-    "amenities": [
-      "breakfast",
-      "parking",
-      "pool",
-      "wifi"
-    ],
-    "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0176"
-  },
-  {
-    "id": "HT0177",
-    "name": "Riverview Residency Nagpur 18",
-    "city": "Nagpur",
-    "area": "Dharampeth",
-    "stars": 3,
-    "price_per_night_inr": 3800,
-    "rating": 3.3,
+    "id": "HT0321",
+    "name": "Riverview Inn Chennai 12",
+    "city": "Chennai",
+    "area": "Mylapore",
+    "stars": 5,
+    "price_per_night_inr": 4700,
+    "rating": 4.8,
     "amenities": [
       "AC",
       "breakfast",
@@ -2955,22 +5660,406 @@
       "wifi"
     ],
     "free_cancellation": false,
-    "book_url": "https://example.com/hotel/HT0177"
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0321"
   },
   {
-    "id": "HT0178",
-    "name": "Horizon Lodge Nagpur 19",
-    "city": "Nagpur",
-    "area": "Civil Lines",
-    "stars": 1,
-    "price_per_night_inr": 1500,
-    "rating": 4.8,
+    "id": "HT0322",
+    "name": "Palm Suites Chennai 13",
+    "city": "Chennai",
+    "area": "T Nagar",
+    "stars": 5,
+    "price_per_night_inr": 5100,
+    "rating": 4.9,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0322"
+  },
+  {
+    "id": "HT0323",
+    "name": "Horizon Haven Chennai 14",
+    "city": "Chennai",
+    "area": "Adyar",
+    "stars": 4,
+    "price_per_night_inr": 3800,
+    "rating": 3.5,
     "amenities": [
       "parking",
       "pool",
       "wifi"
     ],
     "free_cancellation": true,
-    "book_url": "https://example.com/hotel/HT0178"
+    "rooms_left": 13,
+    "book_url": "https://example.com/hotel/HT0323"
+  },
+  {
+    "id": "HT0324",
+    "name": "Crest Stay Chennai 15",
+    "city": "Chennai",
+    "area": "Anna Nagar",
+    "stars": 5,
+    "price_per_night_inr": 5300,
+    "rating": 4.3,
+    "amenities": [
+      "AC",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 0,
+    "book_url": "https://example.com/hotel/HT0324"
+  },
+  {
+    "id": "HT0325",
+    "name": "Narmada Suites Chandigarh 1",
+    "city": "Chandigarh",
+    "area": "Sector 17",
+    "stars": 5,
+    "price_per_night_inr": 5300,
+    "rating": 4.3,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 14,
+    "book_url": "https://example.com/hotel/HT0325"
+  },
+  {
+    "id": "HT0326",
+    "name": "Banyan Retreat Chandigarh 2",
+    "city": "Chandigarh",
+    "area": "Sector 22",
+    "stars": 1,
+    "price_per_night_inr": 1300,
+    "rating": 3.1,
+    "amenities": [
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0326"
+  },
+  {
+    "id": "HT0327",
+    "name": "Saffron Retreat Chandigarh 3",
+    "city": "Chandigarh",
+    "area": "Sector 35",
+    "stars": 4,
+    "price_per_night_inr": 4600,
+    "rating": 3.5,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0327"
+  },
+  {
+    "id": "HT0328",
+    "name": "Horizon Lodge Chandigarh 4",
+    "city": "Chandigarh",
+    "area": "Industrial Area",
+    "stars": 1,
+    "price_per_night_inr": 2200,
+    "rating": 3.8,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0328"
+  },
+  {
+    "id": "HT0329",
+    "name": "Horizon Stay Chandigarh 5",
+    "city": "Chandigarh",
+    "area": "Sector 17",
+    "stars": 3,
+    "price_per_night_inr": 3000,
+    "rating": 3.1,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0329"
+  },
+  {
+    "id": "HT0330",
+    "name": "Vindhya Retreat Chandigarh 6",
+    "city": "Chandigarh",
+    "area": "Sector 22",
+    "stars": 4,
+    "price_per_night_inr": 4600,
+    "rating": 4.1,
+    "amenities": [
+      "AC",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0330"
+  },
+  {
+    "id": "HT0331",
+    "name": "Vindhya Haven Chandigarh 7",
+    "city": "Chandigarh",
+    "area": "Sector 35",
+    "stars": 3,
+    "price_per_night_inr": 3300,
+    "rating": 2.8,
+    "amenities": [
+      "AC",
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 12,
+    "book_url": "https://example.com/hotel/HT0331"
+  },
+  {
+    "id": "HT0332",
+    "name": "Banyan Residency Chandigarh 8",
+    "city": "Chandigarh",
+    "area": "Industrial Area",
+    "stars": 2,
+    "price_per_night_inr": 2400,
+    "rating": 2.9,
+    "amenities": [
+      "breakfast",
+      "parking",
+      "pool"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0332"
+  },
+  {
+    "id": "HT0333",
+    "name": "Amaltas Suites Chandigarh 9",
+    "city": "Chandigarh",
+    "area": "Sector 17",
+    "stars": 1,
+    "price_per_night_inr": 1200,
+    "rating": 4.4,
+    "amenities": [
+      "breakfast",
+      "pool"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 10,
+    "book_url": "https://example.com/hotel/HT0333"
+  },
+  {
+    "id": "HT0334",
+    "name": "Horizon Inn Chandigarh 10",
+    "city": "Chandigarh",
+    "area": "Sector 22",
+    "stars": 2,
+    "price_per_night_inr": 2700,
+    "rating": 3.1,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 5,
+    "book_url": "https://example.com/hotel/HT0334"
+  },
+  {
+    "id": "HT0335",
+    "name": "Aravalli Retreat Chandigarh 11",
+    "city": "Chandigarh",
+    "area": "Sector 35",
+    "stars": 4,
+    "price_per_night_inr": 4800,
+    "rating": 3.5,
+    "amenities": [
+      "AC",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0335"
+  },
+  {
+    "id": "HT0336",
+    "name": "Skyline Stay Chandigarh 12",
+    "city": "Chandigarh",
+    "area": "Industrial Area",
+    "stars": 5,
+    "price_per_night_inr": 4700,
+    "rating": 4.8,
+    "amenities": [
+      "AC",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 3,
+    "book_url": "https://example.com/hotel/HT0336"
+  },
+  {
+    "id": "HT0337",
+    "name": "Narmada Inn Chandigarh 13",
+    "city": "Chandigarh",
+    "area": "Sector 17",
+    "stars": 5,
+    "price_per_night_inr": 4900,
+    "rating": 4.8,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 2,
+    "book_url": "https://example.com/hotel/HT0337"
+  },
+  {
+    "id": "HT0338",
+    "name": "Riverview Haven Chandigarh 14",
+    "city": "Chandigarh",
+    "area": "Sector 22",
+    "stars": 2,
+    "price_per_night_inr": 2400,
+    "rating": 4.1,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 9,
+    "book_url": "https://example.com/hotel/HT0338"
+  },
+  {
+    "id": "HT0339",
+    "name": "Riverview Residency Chandigarh 15",
+    "city": "Chandigarh",
+    "area": "Sector 35",
+    "stars": 2,
+    "price_per_night_inr": 2900,
+    "rating": 3.4,
+    "amenities": [
+      "parking",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0339"
+  },
+  {
+    "id": "HT0340",
+    "name": "Aravalli Retreat Chandigarh 16",
+    "city": "Chandigarh",
+    "area": "Industrial Area",
+    "stars": 3,
+    "price_per_night_inr": 2900,
+    "rating": 2.6,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 4,
+    "book_url": "https://example.com/hotel/HT0340"
+  },
+  {
+    "id": "HT0341",
+    "name": "Riverview Retreat Chandigarh 17",
+    "city": "Chandigarh",
+    "area": "Sector 17",
+    "stars": 2,
+    "price_per_night_inr": 2900,
+    "rating": 3.3,
+    "amenities": [
+      "breakfast",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": false,
+    "rooms_left": 13,
+    "book_url": "https://example.com/hotel/HT0341"
+  },
+  {
+    "id": "HT0342",
+    "name": "Riverview Haven Chandigarh 18",
+    "city": "Chandigarh",
+    "area": "Sector 22",
+    "stars": 5,
+    "price_per_night_inr": 5000,
+    "rating": 4.7,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "parking",
+      "pool",
+      "wifi"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0342"
+  },
+  {
+    "id": "HT0343",
+    "name": "Palm Lodge Chandigarh 19",
+    "city": "Chandigarh",
+    "area": "Sector 35",
+    "stars": 2,
+    "price_per_night_inr": 3200,
+    "rating": 4.4,
+    "amenities": [
+      "AC",
+      "pool"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 11,
+    "book_url": "https://example.com/hotel/HT0343"
+  },
+  {
+    "id": "HT0344",
+    "name": "Amaltas Retreat Chandigarh 20",
+    "city": "Chandigarh",
+    "area": "Industrial Area",
+    "stars": 2,
+    "price_per_night_inr": 2100,
+    "rating": 4.5,
+    "amenities": [
+      "AC",
+      "breakfast",
+      "pool"
+    ],
+    "free_cancellation": true,
+    "rooms_left": 6,
+    "book_url": "https://example.com/hotel/HT0344"
   }
 ]

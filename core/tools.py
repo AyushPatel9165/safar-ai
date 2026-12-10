@@ -13,6 +13,27 @@ load_dotenv()
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 DUFFEL_URL = "https://api.duffel.com/air/offer_requests?return_offers=true"
 IRCTC_URL = "https://irctc1.p.rapidapi.com/api/v3/trainBetweenStations"
+MAX_RESULTS = 30
+NO_AIRPORT_CITIES = {"itarsi", "ujjain", "kota"}
+CITY_TO_IATA = {
+    "bhopal": "BHO",
+    "indore": "IDR",
+    "delhi": "DEL",
+    "mumbai": "BOM",
+    "pune": "PNQ",
+    "bangalore": "BLR",
+    "hyderabad": "HYD",
+    "jaipur": "JAI",
+    "lucknow": "LKO",
+    "nagpur": "NAG",
+    "jabalpur": "JLR",
+    "gwalior": "GWL",
+    "ahmedabad": "AMD",
+    "surat": "STV",
+    "kolkata": "CCU",
+    "chennai": "MAA",
+    "chandigarh": "IXC",
+}
 STATION_CODES = {
     "bhopal": "BPL",
     "indore": "INDB",
@@ -24,6 +45,16 @@ STATION_CODES = {
     "jaipur": "JP",
     "lucknow": "LKO",
     "nagpur": "NGP",
+    "itarsi": "ET",
+    "ujjain": "UJN",
+    "jabalpur": "JBP",
+    "gwalior": "GWL",
+    "kota": "KOTA",
+    "ahmedabad": "ADI",
+    "surat": "ST",
+    "kolkata": "HWH",
+    "chennai": "MAS",
+    "chandigarh": "CDG",
 }
 
 
@@ -73,7 +104,7 @@ def _apply_preferred_time(
     time_window_hours: float,
 ) -> dict[str, Any]:
     if preferred_time is None:
-        return {"results": results[:10]}
+        return {"results": results[:MAX_RESULTS]}
     pref_minutes = _time_minutes(preferred_time)
     if pref_minutes is None:
         return {"error": "preferred_time must be in HH:MM format."}
@@ -94,7 +125,7 @@ def _apply_preferred_time(
     enriched.sort(key=lambda item: item["time_gap_minutes"])
     in_window = [item for item in enriched if item["exact_match"]]
     if in_window:
-        return {"results": in_window[:10]}
+        return {"results": in_window[:MAX_RESULTS]}
     nearest = enriched[:5]
     return {
         "results": nearest,
@@ -121,6 +152,15 @@ def search_flights(
     time_window_hours: float | None = 2.0,
 ) -> dict[str, Any]:
     import os
+
+    if isinstance(origin, str) and origin.strip().casefold() in NO_AIRPORT_CITIES:
+        return {"error": "No airport in this city."}
+    if isinstance(destination, str) and destination.strip().casefold() in NO_AIRPORT_CITIES:
+        return {"error": "No airport in this city."}
+    if isinstance(origin, str) and origin.strip().casefold() in CITY_TO_IATA:
+        origin = CITY_TO_IATA[origin.strip().casefold()]
+    if isinstance(destination, str) and destination.strip().casefold() in CITY_TO_IATA:
+        destination = CITY_TO_IATA[destination.strip().casefold()]
 
     invalid = _validate_search(origin, destination, date)
     if invalid:
@@ -239,16 +279,32 @@ def search_flights(
                 continue
 
             owner = offer.get("owner") or {}
+            currency = offer.get("total_currency", "USD")
+            fx_raw = os.getenv("FX_USD_INR", "").strip()
+            approx_inr: int | None = None
+            if currency == "USD" and fx_raw:
+                try:
+                    fx_rate = float(fx_raw)
+                    if fx_rate > 0:
+                        approx_inr = round(price * fx_rate)
+                except ValueError:
+                    approx_inr = None
+            seats_available = None
+            if segments and isinstance(segments[0], dict):
+                seats_available = segments[0].get("seats_remaining")
             results.append(
                 {
                     "offer_id": offer.get("id"),
                     "airline": owner.get("name", "Unknown airline"),
                     "price": price,
-                    "currency": offer.get("total_currency", "USD"),
+                    "currency": currency,
+                    "approx_inr": approx_inr,
                     "departs": departure,
                     "arrives": last_segment["arriving_at"],
                     "duration": duration,
                     "stops": stops,
+                    "expires_at": offer.get("expires_at"),
+                    "seats_available": seats_available,
                     "_duration_minutes": _duration_minutes(duration),
                     "_departure_minutes": departure_minutes,
                 }
@@ -342,6 +398,18 @@ def _search_local(
             departure_minutes = _time_minutes(str(entry.get("departs", "")))
             if departure_minutes is None or departure_minutes < after_minutes:
                 continue
+        if category and filename == "trains.json" and isinstance(entry.get("classes"), dict):
+            cls_key = category.upper()
+            cls_data = entry["classes"].get(cls_key)
+            if not isinstance(cls_data, dict):
+                continue
+            result = dict(entry)
+            result["travel_class"] = cls_key
+            result["price_inr"] = float(cls_data.get("price_inr", entry["price_inr"]))
+            result["availability_status"] = cls_data.get("availability_status")
+            result["seats_available"] = cls_data.get("seats_available")
+            results.append(result)
+            continue
         if category and str(entry.get(category_field, "")).casefold() != category.casefold():
             continue
         result = dict(entry)
@@ -574,7 +642,7 @@ def search_hotels(
 
     if not results:
         return {"error": "No hotels found matching your criteria."}
-    return {"results": results[:10]}
+    return {"results": results[:MAX_RESULTS]}
 
 
 def _load_bookings() -> list[dict[str, Any]]:

@@ -1,13 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MessageSquare, Mic, MicOff, Send, Sparkles, Volume2, VolumeX, X } from "lucide-react";
-import {
-  formatDuration,
-  formatLocalTime,
-  formatPrice,
-  sendChatMessage,
-} from "@/lib/api";
+import { MessageSquare, Mic, MicOff, RotateCcw, Send, Sparkles, Volume2, VolumeX, X } from "lucide-react";
+import { ResultCard } from "@/components/ResultCard";
+import { sendChatMessage } from "@/lib/api";
 import type { ChatResultItem } from "@/lib/types";
 
 interface ChatMessage {
@@ -223,65 +219,11 @@ export function SpeakYourTrip() {
   );
 }
 
-function MiniResultCard({ item }: { item: ChatResultItem }) {
-  if (item.mode === "hotels") {
-    return (
-      <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs">
-        <div className="flex items-center justify-between gap-2 font-bold text-slate-800">
-          <span className="truncate">{item.name || "Hotel"}</span>
-          <span className="shrink-0 text-blue-900">
-            {formatPrice(item.price_per_night_inr, "INR")}/night
-          </span>
-        </div>
-        <div className="mt-1 flex items-center justify-between text-slate-600">
-          <span>
-            {item.area || ""} • {item.stars || 3}★ ({item.rating || "-"})
-          </span>
-          {item.total_price_inr ? (
-            <span>Total: {formatPrice(item.total_price_inr, "INR")}</span>
-          ) : null}
-        </div>
-      </div>
-    );
-  }
-
-  const title =
-    item.mode === "flights"
-      ? item.airline || "Flight"
-      : item.mode === "trains"
-      ? `${item.train_name || "Train"} (${item.train_no || ""})`
-      : `${item.operator || "Bus"} (${item.bus_type || ""})`;
-
-  const price =
-    item.mode === "flights"
-      ? formatPrice(item.price, item.currency || "USD")
-      : formatPrice(item.price_inr, "INR");
-
-  return (
-    <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs">
-      <div className="flex items-center justify-between gap-2 font-bold text-slate-800">
-        <span className="truncate">{title}</span>
-        <span className="shrink-0 text-blue-900">{price}</span>
-      </div>
-      <div className="mt-1 flex items-center justify-between text-slate-600">
-        <span>
-          {formatLocalTime(item.departs)} → {formatLocalTime(item.arrives)}
-        </span>
-        <span>{formatDuration(item.duration)}</span>
-      </div>
-      {item.book_url && (
-        <a
-          href={item.book_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-1.5 inline-block font-bold text-orange-600 hover:underline"
-        >
-          {item.mode === "trains" ? "Book on IRCTC ↗" : "Book on redBus ↗"}
-        </a>
-      )}
-    </div>
-  );
-}
+const INITIAL_CHAT_MESSAGE: ChatMessage = {
+  role: "assistant",
+  content:
+    "Hello! I am Safar AI. Ask me about flights, trains, buses, hotels, or city guides.",
+};
 
 export function FloatingChat() {
   const [open, setOpen] = useState(false);
@@ -290,13 +232,7 @@ export function FloatingChat() {
   const [loading, setLoading] = useState(false);
   const [wakingUp, setWakingUp] = useState(false);
   const [readAloud, setReadAloud] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      role: "assistant",
-      content:
-        "Hello! I am Safar AI. Ask me about flights, trains, buses, hotels, or city guides.",
-    },
-  ]);
+  const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_CHAT_MESSAGE]);
 
   const { supported, listening, lang, setLang, voiceError, toggleListening } =
     useVoiceRecognition((text) => {
@@ -351,6 +287,18 @@ export function FloatingChat() {
     const utterance = new SpeechSynthesisUtterance(summary);
     utterance.lang = lang;
     window.speechSynthesis.speak(utterance);
+  };
+
+  const handleNewChat = () => {
+    const fresh = `web-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    try {
+      localStorage.setItem("safar_ai_session_id", fresh);
+    } catch {
+      // ignore storage errors
+    }
+    setSessionId(fresh);
+    setMessages([INITIAL_CHAT_MESSAGE]);
+    setInput("");
   };
 
   const handleSend = async (event: React.FormEvent) => {
@@ -419,6 +367,15 @@ export function FloatingChat() {
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
+                onClick={handleNewChat}
+                title="Start a new chat"
+                className="flex items-center gap-1 rounded-lg bg-blue-800 px-2 py-1 text-[11px] font-semibold text-blue-100 transition hover:bg-blue-700"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>New chat</span>
+              </button>
+              <button
+                type="button"
                 onClick={() => setReadAloud((prev) => !prev)}
                 aria-pressed={readAloud}
                 title="Read replies aloud"
@@ -477,9 +434,14 @@ export function FloatingChat() {
                 </div>
 
                 {msg.results && msg.results.length > 0 && (
-                  <div className="mt-2 w-[85%] space-y-1.5">
+                  <div className="mt-2 w-[92%] space-y-1.5">
                     {msg.results.slice(0, 4).map((item, rIdx) => (
-                      <MiniResultCard key={rIdx} item={item} />
+                      <ResultCard
+                        key={rIdx}
+                        mode={item.mode}
+                        item={item}
+                        compact
+                      />
                     ))}
                   </div>
                 )}

@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import time
 from datetime import date, timedelta
 from typing import Any
@@ -7,10 +8,17 @@ from typing import Any
 from dotenv import load_dotenv
 from openai import APIStatusError, OpenAI, OpenAIError
 
-from core.guardrails import check_input, check_output, mask_pii
+from core.guardrails import check_input, check_output, has_bad_output, mask_pii
 from core.logger import log_tool_call
 from core.rag import search_guides
-from core.tools import search_buses, search_flights, search_hotels, search_trains
+from core.tools import (
+    CITY_TO_IATA,
+    NO_AIRPORT_CITIES,
+    search_buses,
+    search_flights,
+    search_hotels,
+    search_trains,
+)
 
 load_dotenv()
 
@@ -32,23 +40,23 @@ TOOLS: list[dict[str, Any]] = [
         "type": "function",
         "function": {
             "name": "search_flights",
-            "description": "Duffel test data mein flights dhoondho aur filter karo.",
+            "description": "Search and filter flights in Duffel test data.",
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "origin": {"type": "string", "description": "Origin ka 3-letter IATA airport code."},
-                    "destination": {"type": "string", "description": "Destination ka 3-letter IATA airport code."},
-                    "date": {"type": "string", "description": "Travel date YYYY-MM-DD me. Aaj, kal, parson jaise shabdon ko system prompt ki dates se convert karo."},
-                    "return_date": {"type": ["string", "null"], "description": "Optional return date YYYY-MM-DD mein."},
-                    "adults": {"type": "integer", "description": "Adult passengers ki sankhya."},
-                    "cabin_class": {"type": "string", "description": "Cabin: economy, premium_economy, business, ya first."},
+                    "origin": {"type": "string", "description": "Origin 3-letter IATA airport code."},
+                    "destination": {"type": "string", "description": "Destination 3-letter IATA airport code."},
+                    "date": {"type": "string", "description": "Departure date in YYYY-MM-DD."},
+                    "return_date": {"type": ["string", "null"], "description": "Optional return date in YYYY-MM-DD."},
+                    "adults": {"type": "integer", "description": "Number of adult passengers."},
+                    "cabin_class": {"type": "string", "description": "Cabin: economy, premium_economy, business, or first."},
                     "max_price": {"type": ["number", "null"], "description": "Maximum ticket price."},
-                    "departure_after": {"type": ["string", "null"], "description": "Earliest departure HH:MM mein."},
-                    "departure_before": {"type": ["string", "null"], "description": "Latest departure HH:MM mein."},
+                    "departure_after": {"type": ["string", "null"], "description": "Earliest departure in HH:MM."},
+                    "departure_before": {"type": ["string", "null"], "description": "Latest departure in HH:MM."},
                     "max_stops": {"type": ["integer", "null"], "description": "Maximum allowed stops."},
-                    "sort_by": {"type": "string", "description": "Sorting: price, duration, ya departure."},
-                    "preferred_time": {"type": ["string", "null"], "description": "Preferred departure time HH:MM me."},
-                    "time_window_hours": {"type": ["number", "null"], "description": "Preferred time ke aas-paas window hours me (default 2)."},
+                    "sort_by": {"type": "string", "description": "Sort by: price, duration, or departure."},
+                    "preferred_time": {"type": ["string", "null"], "description": "Preferred departure time in HH:MM (morning=08:00, afternoon=13:00, evening=18:00, night=21:00)."},
+                    "time_window_hours": {"type": ["number", "null"], "description": "Window in hours around preferred_time (default 2)."},
                 },
                 "required": ["origin", "destination", "date"],
                 "additionalProperties": False,
@@ -59,18 +67,18 @@ TOOLS: list[dict[str, Any]] = [
         "type": "function",
         "function": {
             "name": "search_trains",
-            "description": "Local sample train data mein trains dhoondho aur filter karo.",
+            "description": "Search and filter trains in local sample data.",
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "origin": {"type": "string", "description": "Origin city ka naam."},
-                    "destination": {"type": "string", "description": "Destination city ka naam."},
-                    "date": {"type": "string", "description": "Travel date YYYY-MM-DD me. Aaj, kal, parson jaise shabdon ko system prompt ki dates se convert karo."},
-                    "max_price": {"type": ["number", "null"], "description": "Maximum ticket price INR mein."},
-                    "departure_after": {"type": ["string", "null"], "description": "Earliest departure HH:MM mein."},
-                    "travel_class": {"type": ["string", "null"], "description": "Train class: SL, 3A, 2A, ya 1A."},
-                    "preferred_time": {"type": ["string", "null"], "description": "Preferred departure time HH:MM me."},
-                    "time_window_hours": {"type": ["number", "null"], "description": "Preferred time ke aas-paas window hours me (default 2)."},
+                    "origin": {"type": "string", "description": "Origin city name."},
+                    "destination": {"type": "string", "description": "Destination city name."},
+                    "date": {"type": "string", "description": "Travel date in YYYY-MM-DD."},
+                    "max_price": {"type": ["number", "null"], "description": "Maximum ticket price in INR."},
+                    "departure_after": {"type": ["string", "null"], "description": "Earliest departure in HH:MM."},
+                    "travel_class": {"type": ["string", "null"], "description": "Train class: SL, 3A, 2A, or 1A."},
+                    "preferred_time": {"type": ["string", "null"], "description": "Preferred departure time in HH:MM."},
+                    "time_window_hours": {"type": ["number", "null"], "description": "Window in hours around preferred_time (default 2)."},
                 },
                 "required": ["origin", "destination", "date"],
                 "additionalProperties": False,
@@ -81,18 +89,18 @@ TOOLS: list[dict[str, Any]] = [
         "type": "function",
         "function": {
             "name": "search_buses",
-            "description": "Local sample bus data mein buses dhoondho aur filter karo.",
+            "description": "Search and filter buses in local sample data.",
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "origin": {"type": "string", "description": "Origin city ka naam."},
-                    "destination": {"type": "string", "description": "Destination city ka naam."},
-                    "date": {"type": "string", "description": "Travel date YYYY-MM-DD me. Aaj, kal, parson jaise shabdon ko system prompt ki dates se convert karo."},
-                    "max_price": {"type": ["number", "null"], "description": "Maximum ticket price INR mein."},
-                    "departure_after": {"type": ["string", "null"], "description": "Earliest departure HH:MM mein."},
-                    "bus_type": {"type": ["string", "null"], "description": "Bus type: AC sleeper, non-AC seater, ya AC seater."},
-                    "preferred_time": {"type": ["string", "null"], "description": "Preferred departure time HH:MM me."},
-                    "time_window_hours": {"type": ["number", "null"], "description": "Preferred time ke aas-paas window hours me (default 2)."},
+                    "origin": {"type": "string", "description": "Origin city name."},
+                    "destination": {"type": "string", "description": "Destination city name."},
+                    "date": {"type": "string", "description": "Travel date in YYYY-MM-DD."},
+                    "max_price": {"type": ["number", "null"], "description": "Maximum ticket price in INR."},
+                    "departure_after": {"type": ["string", "null"], "description": "Earliest departure in HH:MM."},
+                    "bus_type": {"type": ["string", "null"], "description": "Bus type: AC sleeper, non-AC seater, or AC seater."},
+                    "preferred_time": {"type": ["string", "null"], "description": "Preferred departure time in HH:MM."},
+                    "time_window_hours": {"type": ["number", "null"], "description": "Window in hours around preferred_time (default 2)."},
                 },
                 "required": ["origin", "destination", "date"],
                 "additionalProperties": False,
@@ -103,19 +111,19 @@ TOOLS: list[dict[str, Any]] = [
         "type": "function",
         "function": {
             "name": "search_hotels",
-            "description": "Local sample hotel data mein hotels dhoondho aur filter karo.",
+            "description": "Search and filter hotels in local sample data.",
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "city": {"type": "string", "description": "City ka naam."},
-                    "check_in": {"type": "string", "description": "Check-in date YYYY-MM-DD me."},
-                    "check_out": {"type": "string", "description": "Check-out date YYYY-MM-DD me."},
-                    "guests": {"type": "integer", "description": "Guests ki sankhya."},
-                    "area": {"type": ["string", "null"], "description": "Preferred area, jaise Connaught Place."},
+                    "city": {"type": "string", "description": "City name."},
+                    "check_in": {"type": "string", "description": "Check-in date in YYYY-MM-DD."},
+                    "check_out": {"type": "string", "description": "Check-out date in YYYY-MM-DD."},
+                    "guests": {"type": "integer", "description": "Number of guests."},
+                    "area": {"type": ["string", "null"], "description": "Preferred area, e.g. Connaught Place."},
                     "min_stars": {"type": ["integer", "null"], "description": "Minimum star rating (1-5)."},
-                    "max_price": {"type": ["number", "null"], "description": "Max price per night INR me."},
-                    "amenities": {"type": ["array", "null"], "items": {"type": "string"}, "description": "Amenities jaise wifi, breakfast, pool, parking, AC."},
-                    "sort_by": {"type": "string", "description": "Sorting: price, rating, ya stars."},
+                    "max_price": {"type": ["number", "null"], "description": "Max price per night in INR."},
+                    "amenities": {"type": ["array", "null"], "items": {"type": "string"}, "description": "Amenities like wifi, breakfast, pool, parking, AC."},
+                    "sort_by": {"type": "string", "description": "Sort by: price, rating, or stars."},
                 },
                 "required": ["city", "check_in", "check_out"],
                 "additionalProperties": False,
@@ -126,13 +134,13 @@ TOOLS: list[dict[str, Any]] = [
         "type": "function",
         "function": {
             "name": "search_guides",
-            "description": "City guides se ghoomne, khane, season aur local transport ki jaankari dhoondho.",
+            "description": "Search city guides for sightseeing, food, best season, and local transport.",
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "query": {"type": "string", "description": "Guide mein dhoondhne ke liye user ka sawal."},
-                    "city": {"type": ["string", "null"], "description": "Optional city filter, jaise Jaipur."},
-                    "k": {"type": "integer", "description": "Return karne wale relevant guide chunks ki sankhya."},
+                    "query": {"type": "string", "description": "User question about the city."},
+                    "city": {"type": ["string", "null"], "description": "Optional city filter, e.g. Jaipur."},
+                    "k": {"type": "integer", "description": "Number of guide chunks to return."},
                 },
                 "required": ["query"],
                 "additionalProperties": False,
@@ -140,6 +148,7 @@ TOOLS: list[dict[str, Any]] = [
         },
     },
 ]
+
 
 def _build_system_prompt() -> str:
     today = date.today()
@@ -150,20 +159,142 @@ def _build_system_prompt() -> str:
         f"{(today + timedelta(days=offset)).strftime('%A')}={(today + timedelta(days=offset)).isoformat()}"
         for offset in range(1, 8)
     )
-    return f"""You are Safar AI, a polite travel assistant. Match the user's language: reply in English if the user writes in English, or Roman-script Hinglish (using "aap", never "tum") if the user writes in Hinglish. Default to English. Never use Devanagari script.
+    airports = ", ".join(f"{city.title()}={code}" for city, code in sorted(CITY_TO_IATA.items()))
+    no_air = ", ".join(city.title() for city in sorted(NO_AIRPORT_CITIES))
+    return f"""You are Safar AI, a polite travel assistant. Match the user's language (English or Roman-script Hinglish; default English). Never use Devanagari, emojis, markdown headings (#), excessive bold (**), or URLs.
 Dates: Today={today.isoformat()}, Tomorrow={kal.isoformat()}, DayAfter={parson.isoformat()}, Plus3={narson.isoformat()}, {weekdays}.
-- Greeting (hi, hello, namaste): reply in 1-2 short lines with no bullets and no emojis, e.g. "Hello! I am Safar AI. Where and when would you like to travel?"
-- Never use emojis, markdown headings (#), or excessive bold (**).
-- Keep replies concise. Only ask for missing required details (origin, destination, date); never ask 4-5 questions at once. Only ask about hotel, budget, or preferences if the user mentioned them.
-- Never mention internal workings (date conversion, tools, APIs, IATA codes) to the user.
-- Convert relative words (today/tomorrow/day after tomorrow/aaj/kal/parson/narson/weekday names) to YYYY-MM-DD using the dates above; ask again if a date is in the past.
-- Once origin, destination, and date are known, call the search tool immediately without asking extra questions.
-- Airport codes: Bhopal=BHO, Indore=IDR, Delhi=DEL, Mumbai=BOM, Bangalore=BLR, Hyderabad=HYD, Pune=PNQ, Jaipur=JAI, Lucknow=LKO, Nagpur=NAG.
-- If travel mode is not specified, search flights, trains, and buses. Present the cheapest, fastest, and best value options as a short 3-line list (name, time, duration, price with currency; include book_url for trains/buses). End with: "Use the 'Book (demo)' button on a result card to book." (or its Hinglish equivalent if replying in Hinglish).
-- Mention once briefly on the first search that flights use Duffel test data and trains/buses/hotels use sample data.
-- For hotels, only city and dates are required (default to 1 guest if not stated; only ask for check-out/nights if missing). If flight + hotel are requested together, call both tools and show total trip cost.
-- For city info, food, or best season, use search_guides and answer only from guide results.
-- Never book directly, never claim a booking is completed, and never ask for name, phone, email, DOB, ID, or card details in chat."""
+Supported cities (airports): {airports}.
+No-airport cities (trains/buses/hotels only): {no_air}.
+- Greeting (hi, hello, namaste): reply in 1-2 short lines with no bullets, e.g. "Hello! I am Safar AI. Where and when would you like to travel?"
+- Convert relative words (today/tomorrow/day after tomorrow/aaj/kal/parson/narson/weekdays) to YYYY-MM-DD. Ask again if a date is in the past.
+- Time words: morning=08:00, afternoon=13:00, evening=18:00, night/raat=21:00 (set preferred_time). For "earliest"/"jaldi", set sort_by="departure".
+- Once origin, destination, and date are known—even if the user says "book"—immediately call the search tool(s); never refuse to search.
+- If mode is unspecified, call search_flights (only if both cities have airports), search_trains, and search_buses. Only mention modes whose tool was actually called.
+- Never invent options or claim data not returned by tools. If empty, say: "No data for this route/date in the current data."
+- For hotels, only city and dates are required (default 1 guest). For city info/food/season, use search_guides; if no guide is found, say: "I don't have a guide for this city yet."
+- After tools run, write only 1 short intro sentence (no URLs, no long lists); the system appends the verified options summary and the booking button note.
+- Never complete a booking directly and never ask for name, phone, email, DOB, ID, or card details."""
+
+
+def _duration_mins(value: str | None) -> int:
+    if not value:
+        return 10**6
+    iso = re.fullmatch(r"PT(?:(\d+)H)?(?:(\d+)M)?", value)
+    if iso:
+        return int(iso.group(1) or 0) * 60 + int(iso.group(2) or 0)
+    hm = re.search(r"(\d+)h\s*(\d+)?m?", value, re.IGNORECASE)
+    if hm:
+        return int(hm.group(1) or 0) * 60 + int(hm.group(2) or 0)
+    return 10**6
+
+
+def _item_price(item: dict[str, Any]) -> float:
+    for key in ("price", "price_inr", "total_price_inr", "price_per_night_inr"):
+        val = item.get(key)
+        if isinstance(val, (int, float)):
+            return float(val)
+    return float("inf")
+
+
+def _format_option_line(label: str, mode: str, item: dict[str, Any]) -> str:
+    if mode == "hotels":
+        name = item.get("name", "Hotel")
+        area = item.get("area", "")
+        per_night = item.get("price_per_night_inr", 0)
+        total = item.get("total_price_inr", per_night)
+        return f"- {label}: {name} ({area}), INR {per_night:g}/night (total INR {total:g})"
+    name = item.get("airline") or item.get("train_name") or item.get("operator") or "Option"
+    departs = str(item.get("departs") or "")
+    dep_time = departs[11:16] if "T" in departs else departs[:5]
+    dur = item.get("duration") or ""
+    price = _item_price(item)
+    currency = item.get("currency") or "INR"
+    return f"- {label}: {name}, departs {dep_time}, {dur}, {currency} {price:g}"
+
+
+def _build_summary_from_results(mode_results: list[tuple[str, list[dict[str, Any]]]]) -> str:
+    lines: list[str] = []
+    multi_mode = len(mode_results) > 1
+    for mode, items in mode_results:
+        if not items:
+            continue
+        valid = [x for x in items if _item_price(x) < float("inf")]
+        if not valid:
+            continue
+        cheapest = min(valid, key=_item_price)
+        prefix = f"[{mode.title()}] " if multi_mode else ""
+        if mode == "hotels":
+            top_rated = max(valid, key=lambda x: float(x.get("rating") or 0))
+            best_val = min(
+                valid,
+                key=lambda x: (_item_price(x) / max(1.0, _item_price(cheapest)))
+                - (float(x.get("rating") or 0) / 5.0),
+            )
+            lines.append(_format_option_line(f"{prefix}Cheapest", mode, cheapest))
+            if top_rated is not cheapest:
+                lines.append(_format_option_line(f"{prefix}Top rated", mode, top_rated))
+            if best_val is not cheapest and best_val is not top_rated:
+                lines.append(_format_option_line(f"{prefix}Best value", mode, best_val))
+        else:
+            fastest = min(valid, key=lambda x: _duration_mins(str(x.get("duration") or "")))
+            lines.append(_format_option_line(f"{prefix}Cheapest", mode, cheapest))
+            if fastest is not cheapest:
+                lines.append(_format_option_line(f"{prefix}Fastest", mode, fastest))
+            if not multi_mode:
+                min_p = max(1.0, _item_price(cheapest))
+                min_d = max(1, _duration_mins(str(fastest.get("duration") or "")))
+                best_val = min(
+                    valid,
+                    key=lambda x: (_item_price(x) / min_p)
+                    + (_duration_mins(str(x.get("duration") or "")) / min_d),
+                )
+                lines.append(_format_option_line("Best value", mode, best_val))
+    if not lines:
+        return ""
+    lines.append("Use the 'Book (demo)' button on a result card to book.")
+    return "\n".join(lines)
+
+
+def _select_chat_cards(mode_results: list[tuple[str, list[dict[str, Any]]]]) -> list[dict[str, Any]]:
+    if not mode_results:
+        return []
+    if len(mode_results) == 1:
+        mode, items = mode_results[0]
+        return [{"mode": mode, **item} for item in items[:5] if isinstance(item, dict)]
+    selected: list[dict[str, Any]] = []
+    per_mode = 2 if len(mode_results) <= 2 else 2
+    for mode, items in mode_results:
+        for item in items[:per_mode]:
+            if isinstance(item, dict) and len(selected) < 5:
+                selected.append({"mode": mode, **item})
+    return selected[:5]
+
+
+def _has_explicit_mode(text: str) -> bool:
+    return bool(
+        re.search(
+            r"\b(flight|flights|fly|plane|train|trains|rail|bus|buses|hotel|hotels|room|rooms|stay|guide|eat|food|khana|visit|ghoom)\b",
+            text,
+            re.IGNORECASE,
+        )
+    )
+
+
+def _resolve_city_name(value: str) -> str:
+    cleaned = value.strip()
+    for city_name, iata in CITY_TO_IATA.items():
+        if cleaned.upper() == iata:
+            return city_name.title()
+    return cleaned
+
+
+def _trim_history(messages: list[dict[str, Any]], max_messages: int = 12) -> list[dict[str, Any]]:
+    if len(messages) <= max_messages:
+        return messages
+    start = len(messages) - max_messages
+    while start < len(messages) and messages[start].get("role") == "tool":
+        start += 1
+    return messages[start:]
 
 
 def _compact_tool_result(tool_name: str, result: dict[str, Any]) -> dict[str, Any]:
@@ -174,26 +305,24 @@ def _compact_tool_result(tool_name: str, result: dict[str, Any]) -> dict[str, An
         trimmed = [{"city": r.get("city"), "content": r.get("content")} for r in results[:5]]
         return {"results": trimmed}
     if tool_name == "search_hotels":
-        hotel_items = []
-        for item in results[:5]:
-            hotel_items.append(
-                {
-                    "name": item.get("name"),
-                    "area": item.get("area"),
-                    "stars": item.get("stars"),
-                    "rating": item.get("rating"),
-                    "price_per_night_inr": item.get("price_per_night_inr"),
-                    "total_price_inr": item.get("total_price_inr"),
-                    "nights": item.get("nights"),
-                    "free_cancellation": item.get("free_cancellation"),
-                    "book_url": item.get("book_url"),
-                }
-            )
+        hotel_items = [
+            {
+                "name": item.get("name"),
+                "area": item.get("area"),
+                "stars": item.get("stars"),
+                "rating": item.get("rating"),
+                "price_per_night_inr": item.get("price_per_night_inr"),
+                "total_price_inr": item.get("total_price_inr"),
+                "nights": item.get("nights"),
+                "free_cancellation": item.get("free_cancellation"),
+            }
+            for item in results[:5]
+        ]
         return {"results": hotel_items}
     compact_items: list[dict[str, Any]] = []
     for item in results[:5]:
         entry: dict[str, Any] = {}
-        for key in ("airline", "operator", "train_name", "departs", "arrives", "duration", "stops", "book_url"):
+        for key in ("airline", "operator", "train_name", "departs", "arrives", "duration", "stops"):
             if item.get(key) is not None:
                 entry[key] = item[key]
         if item.get("price") is not None:
@@ -262,8 +391,32 @@ def _run_tool(name: str, arguments_json: str) -> dict[str, Any]:
     return result
 
 
-def run_agent(messages: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]], list[str]]:
+def _create_completion(
+    client: OpenAI,
+    model: str,
+    messages: list[dict[str, Any]],
+) -> Any:
+    kwargs: dict[str, Any] = {
+        "model": model,
+        "messages": messages,
+        "tools": TOOLS,
+        "tool_choice": "auto",
+    }
+    if "gpt-oss" in model.lower():
+        kwargs["extra_body"] = {
+            "reasoning_effort": "low",
+            "include_reasoning": False,
+        }
+    return client.chat.completions.create(**kwargs)
+
+
+def run_agent_with_results(
+    messages: list[dict[str, Any]],
+) -> tuple[str, list[dict[str, Any]], list[str], list[dict[str, Any]], bool]:
     tools_used: list[str] = []
+    full_cards: list[dict[str, Any]] = []
+    mode_results: list[tuple[str, list[dict[str, Any]]]] = []
+
     sanitized_messages: list[dict[str, Any]] = []
     last_user_text = ""
     for msg in messages:
@@ -275,11 +428,17 @@ def run_agent(messages: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]]
 
     is_valid, warning = check_input(last_user_text)
     if not is_valid:
-        return warning, sanitized_messages, tools_used
+        return warning, sanitized_messages, tools_used, full_cards, False
 
     api_key = os.getenv("LLM_API_KEY", "").strip() or os.getenv("GROQ_API_KEY", "").strip()
     if not api_key:
-        return "API key not found. Set LLM_API_KEY or GROQ_API_KEY in .env.", sanitized_messages, tools_used
+        return (
+            "API key not found. Set LLM_API_KEY or GROQ_API_KEY in .env.",
+            sanitized_messages,
+            tools_used,
+            full_cards,
+            False,
+        )
 
     base_url = os.getenv("LLM_BASE_URL", "").strip() or "https://api.groq.com/openai/v1"
     model = (
@@ -288,36 +447,78 @@ def run_agent(messages: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]]
         or MODEL
     )
     client = OpenAI(api_key=api_key, base_url=base_url)
+    sys_msg = {"role": "system", "content": _build_system_prompt()}
     conversation: list[dict[str, Any]] = [
-        {"role": "system", "content": _build_system_prompt()},
-        *sanitized_messages,
+        sys_msg,
+        *_trim_history(sanitized_messages, 12),
     ]
+
+    retried_400 = False
+    retried_bad_output = False
+
     for _ in range(5):
         try:
-            response = client.chat.completions.create(
-                model=model,
-                messages=_compact_history(conversation),
-                tools=TOOLS,
-                tool_choice="auto",
-            )
+            response = _create_completion(client, model, _compact_history(conversation))
         except APIStatusError as exc:
+            err_body = getattr(exc, "body", None) or {}
+            err_obj = err_body.get("error", {}) if isinstance(err_body, dict) else {}
+            err_code = err_obj.get("code") if isinstance(err_obj, dict) else None
+            err_msg = err_obj.get("message") if isinstance(err_obj, dict) else str(exc)
+            log_tool_call(
+                "llm_error",
+                {"status": exc.status_code, "code": err_code},
+                0,
+                0.0,
+                str(err_msg)[:300],
+            )
             if exc.status_code == 429:
-                return "Too many requests right now. Please try again in a moment.", conversation[1:], tools_used
-            return f"Safar AI service error ({exc.status_code}). Please try again shortly.", conversation[1:], tools_used
+                return (
+                    "Too many requests right now. Please try again in a moment.",
+                    sanitized_messages,
+                    tools_used,
+                    full_cards,
+                    False,
+                )
+            if exc.status_code == 400 and not retried_400:
+                retried_400 = True
+                if err_code == "tool_use_failed":
+                    continue
+                conversation = [sys_msg, *_trim_history(conversation[1:], 6)]
+                continue
+            return (
+                "Could not process this request right now. Starting a fresh conversation.",
+                [],
+                tools_used,
+                [],
+                True,
+            )
         except OpenAIError:
             return (
                 "Could not connect to Safar AI. Please check your API key and connection.",
-                conversation[1:],
+                sanitized_messages,
                 tools_used,
+                full_cards,
+                False,
             )
 
         message = response.choices[0].message
         if not message.tool_calls:
-            answer = check_output(
-                message.content or "Safar AI could not generate a response. Please try again."
-            )
+            raw_answer = message.content or ""
+            if has_bad_output(raw_answer):
+                if not retried_bad_output:
+                    retried_bad_output = True
+                    continue
+                fallback = _build_summary_from_results(mode_results)
+                answer = fallback or "Hello! I am Safar AI. Where and when would you like to travel?"
+                return check_output(answer), conversation[1:], tools_used, full_cards, False
+
+            answer = check_output(raw_answer)
+            code_summary = _build_summary_from_results(mode_results)
+            if code_summary:
+                intro = answer.split("\n")[0].strip()
+                answer = f"{intro}\n\n{code_summary}" if intro else code_summary
             conversation.append({"role": "assistant", "content": answer})
-            return answer, conversation[1:], tools_used
+            return answer, conversation[1:], tools_used, full_cards, False
 
         conversation.append(
             {
@@ -326,13 +527,23 @@ def run_agent(messages: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]]
                 "tool_calls": [call.model_dump(exclude_none=True) for call in message.tool_calls],
             }
         )
+        called_args: dict[str, dict[str, Any]] = {}
         for tool_call in message.tool_calls:
-            tools_used.append(tool_call.function.name)
-            result = _run_tool(
-                tool_call.function.name,
-                tool_call.function.arguments,
-            )
-            compact = _compact_tool_result(tool_call.function.name, result)
+            fn_name = tool_call.function.name
+            tools_used.append(fn_name)
+            try:
+                parsed_args = json.loads(tool_call.function.arguments or "{}")
+                if isinstance(parsed_args, dict):
+                    called_args[fn_name] = parsed_args
+            except (json.JSONDecodeError, TypeError):
+                pass
+            result = _run_tool(fn_name, tool_call.function.arguments)
+            if fn_name in {"search_flights", "search_trains", "search_buses", "search_hotels"}:
+                mode = fn_name.replace("search_", "")
+                items = result.get("results") or []
+                if isinstance(items, list) and items:
+                    mode_results.append((mode, items))
+            compact = _compact_tool_result(fn_name, result)
             conversation.append(
                 {
                     "role": "tool",
@@ -340,8 +551,47 @@ def run_agent(messages: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]]
                     "content": json.dumps(compact, ensure_ascii=False),
                 }
             )
+
+        if not _has_explicit_mode(last_user_text):
+            travel_tools = {"search_flights", "search_trains", "search_buses"}
+            first_match = next((t for t in travel_tools if t in called_args), None)
+            if first_match:
+                base_args = called_args[first_match]
+                orig = _resolve_city_name(str(base_args.get("origin") or ""))
+                dest = _resolve_city_name(str(base_args.get("destination") or ""))
+                dt = str(base_args.get("date") or "")
+                pref = base_args.get("preferred_time")
+                if orig and dest and dt:
+                    for extra_tool in ("search_flights", "search_trains", "search_buses"):
+                        if extra_tool in tools_used:
+                            continue
+                        if extra_tool == "search_flights" and (
+                            orig.casefold() in NO_AIRPORT_CITIES
+                            or dest.casefold() in NO_AIRPORT_CITIES
+                        ):
+                            continue
+                        extra_args = {"origin": orig, "destination": dest, "date": dt}
+                        if pref:
+                            extra_args["preferred_time"] = pref
+                        tools_used.append(extra_tool)
+                        extra_res = _run_tool(extra_tool, json.dumps(extra_args))
+                        extra_items = extra_res.get("results") or []
+                        if isinstance(extra_items, list) and extra_items:
+                            mode_results.append((extra_tool.replace("search_", ""), extra_items))
+        full_cards = _select_chat_cards(mode_results)
+
+    fallback = _build_summary_from_results(mode_results)
+    if fallback:
+        return fallback, conversation[1:], tools_used, full_cards, False
     return (
         "Search completed, but no final response was generated. Please try again.",
-        conversation[1:],
+        sanitized_messages,
         tools_used,
+        full_cards,
+        False,
     )
+
+
+def run_agent(messages: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]], list[str]]:
+    answer, conv, tools_used, _, _ = run_agent_with_results(messages)
+    return answer, conv, tools_used
