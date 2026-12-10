@@ -18,7 +18,7 @@ from playwright.async_api import (
     async_playwright,
 )
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 EVIDENCE_DIR = ROOT / "verification"
 TRAVEL_DATE_DD_MM_YYYY = "11/12/2026"
 TRAVEL_DATE_MM_DD_YYYY = "12/11/2026"
