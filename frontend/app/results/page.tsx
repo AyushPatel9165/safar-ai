@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { BookingModal } from "@/components/BookingModal";
 import { ResultCard } from "@/components/ResultCard";
 import { SearchCard } from "@/components/SearchCard";
+import { TravelSearchActions } from "@/components/TravelSearchActions";
 import {
   DEFAULT_CITIES,
   durationToMinutes,
@@ -20,6 +21,7 @@ import type {
   City,
   FlightResult,
   HotelResult,
+  ProviderSearchLink,
   TrainResult,
   TravelMode,
 } from "@/lib/types";
@@ -74,6 +76,7 @@ function ResultsContent() {
   const [trains, setTrains] = useState<TrainResult[]>([]);
   const [buses, setBuses] = useState<BusResult[]>([]);
   const [hotels, setHotels] = useState<HotelResult[]>([]);
+  const [searchLinks, setSearchLinks] = useState<ProviderSearchLink[]>([]);
   const [loading, setLoading] = useState(true);
   const [wakingUp, setWakingUp] = useState(false);
   const [error, setError] = useState("");
@@ -129,6 +132,7 @@ function ResultsContent() {
       setWakingUp(false);
       setError("");
       setEmptyMessage("");
+      setSearchLinks([]);
       const onSlow = () => {
         if (!cancelled) setWakingUp(true);
       };
@@ -166,6 +170,9 @@ function ResultsContent() {
           const res = await searchTrains(params, onSlow);
           if (!cancelled) {
             setTrains(res.results || []);
+            setSearchLinks(
+              res.search_links || res.results?.[0]?.search_links || []
+            );
             setEmptyMessage(res.message || "");
           }
         } else if (mode === "buses") {
@@ -178,6 +185,9 @@ function ResultsContent() {
           const res = await searchBuses(params, onSlow);
           if (!cancelled) {
             setBuses(res.results || []);
+            setSearchLinks(
+              res.search_links || res.results?.[0]?.search_links || []
+            );
             setEmptyMessage(res.message || "");
           }
         } else {
@@ -613,6 +623,19 @@ function ResultsContent() {
               </span>
               <span>{resultCount} options found</span>
             </div>
+
+            {(mode === "buses" || mode === "trains") && searchLinks.length > 0 && (
+              <TravelSearchActions
+                search={{
+                  origin: fromCity,
+                  destination: toCity,
+                  date: effectiveDate,
+                  mode,
+                  providers: searchLinks,
+                  copy_text: `${fromCity} → ${toCity} | ${effectiveDate}`,
+                }}
+              />
+            )}
 
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-bold uppercase text-slate-500">

@@ -4,6 +4,7 @@ import {
   formatLocalTime,
   formatPrice,
 } from "@/lib/api";
+import { TravelSearchActions } from "@/components/TravelSearchActions";
 import type {
   BusResult,
   ChatResultItem,
@@ -153,15 +154,18 @@ export function ResultCard({
           <p className={`${compact ? "text-sm" : "text-xl"} font-black text-blue-900`}>
             {formatPrice(train.price_inr, "INR")}
           </p>
-          {train.book_url && (
-            <a
-              href={train.book_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white transition hover:bg-orange-600"
-            >
-              Book on IRCTC ↗
-            </a>
+          {train.search_links && train.search_links.length > 0 && (
+            <TravelSearchActions
+              compact
+              search={{
+                origin: train.origin,
+                destination: train.destination,
+                date: train.date,
+                mode: "trains",
+                providers: train.search_links,
+                copy_text: `${train.origin} → ${train.destination} | ${train.date}`,
+              }}
+            />
           )}
         </div>
       </article>
@@ -212,25 +216,18 @@ export function ResultCard({
           <p className={`${compact ? "text-sm" : "text-xl"} font-black text-blue-900`}>
             {formatPrice(bus.price_inr, "INR")}
           </p>
-          {soldOut ? (
-            <button
-              type="button"
-              disabled
-              className="cursor-not-allowed rounded-xl bg-slate-200 px-4 py-2 text-xs font-bold text-slate-500"
-            >
-              Sold out
-            </button>
-          ) : (
-            bus.book_url && (
-              <a
-                href={bus.book_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white transition hover:bg-orange-600"
-              >
-                Book on redBus ↗
-              </a>
-            )
+          {bus.search_links && bus.search_links.length > 0 && (
+            <TravelSearchActions
+              compact
+              search={{
+                origin: bus.origin,
+                destination: bus.destination,
+                date: bus.date,
+                mode: "buses",
+                providers: bus.search_links,
+                copy_text: `${bus.origin} → ${bus.destination} | ${bus.date}`,
+              }}
+            />
           )}
         </div>
       </article>

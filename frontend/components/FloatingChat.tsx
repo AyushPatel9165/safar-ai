@@ -3,14 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageSquare, Mic, MicOff, RotateCcw, Send, Sparkles, Volume2, VolumeX, X } from "lucide-react";
 import { ResultCard } from "@/components/ResultCard";
+import { TravelSearchActions } from "@/components/TravelSearchActions";
 import { sendChatMessage } from "@/lib/api";
-import type { ChatResultItem } from "@/lib/types";
+import type { ChatResultItem, TravelSearchDetails } from "@/lib/types";
 
 interface ChatMessage {
   role: "user" | "assistant";
   content: string;
   toolsUsed?: string[];
   results?: ChatResultItem[];
+  travelSearch?: TravelSearchDetails | null;
 }
 
 type VoiceLang = "en-IN" | "hi-IN";
@@ -348,6 +350,7 @@ export function FloatingChat() {
           content: response.answer,
           toolsUsed: response.tools_used,
           results: response.results,
+          travelSearch: response.travel_search,
         },
       ]);
       speakReply(response.answer);
@@ -470,6 +473,12 @@ export function FloatingChat() {
                         compact
                       />
                     ))}
+                  </div>
+                )}
+
+                {msg.travelSearch && (
+                  <div className="mt-2 w-[92%]">
+                    <TravelSearchActions search={msg.travelSearch} compact />
                   </div>
                 )}
 

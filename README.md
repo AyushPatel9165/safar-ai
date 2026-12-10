@@ -63,6 +63,13 @@ Deploy in this order:
 - **HTTPS / localhost:** Microphone access requires `http://localhost` or `HTTPS`.
 - **Privacy:** Voice is processed by your browser's speech service.
 
+## Official Travel Provider Links
+
+- Bus/train chat requests keep missing trip details in the active chat session and ask only for the missing fields.
+- AbhiBus and redBus have verified route/date deep links for Bhopal → Indore only. Other routes and IRCTC open official pages without pre-filled details; the UI discloses this and offers a copy-trip-details action.
+- Scraped bus listing URLs are stored as `search_url`, not as individual-ticket `book_url` values.
+- redBus uses `doj=DD-Mon-YYYY` for date prefill. Do NOT use `onward=` alone — it resets to the current date. `busType=Any` is intentionally omitted; `doj` + city IDs are sufficient as observed.
+
 ## Limitations
 
 - Flights use Duffel test mode data and test orders (no real tickets or payments).

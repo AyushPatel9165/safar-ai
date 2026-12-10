@@ -237,6 +237,7 @@ frontend/.env.local
 data/*.json
 data/bookings.json
 bookings.json
+verification/
 
 # IDE
 .vscode/

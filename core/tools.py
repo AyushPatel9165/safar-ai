@@ -8,6 +8,8 @@ from typing import Any
 import requests
 from dotenv import load_dotenv
 
+from core.deep_links import build_provider_search_links
+
 load_dotenv()
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -485,7 +487,6 @@ def _search_trains_rapidapi(
                 "duration": train.get("duration", ""),
                 "travel_class": travel_class or (classes[0] if classes else "SL"),
                 "price_inr": None,
-                "book_url": "https://www.irctc.co.in",
             }
         )
     if max_price is not None and not results:
@@ -512,8 +513,9 @@ def search_trains(
         )
         if real_results:
             window_hours = 2.0 if time_window_hours is None else float(time_window_hours)
-            return _apply_preferred_time(real_results, preferred_time, window_hours)
-    return _search_local(
+            result = _apply_preferred_time(real_results, preferred_time, window_hours)
+            return _attach_provider_search_links(result, origin, destination, date, "trains")
+    result = _search_local(
         "trains.json",
         origin,
         destination,
@@ -525,6 +527,34 @@ def search_trains(
         preferred_time,
         time_window_hours,
     )
+    return _attach_provider_search_links(result, origin, destination, date, "trains")
+
+
+def _attach_provider_search_links(
+    result: dict[str, Any],
+    origin: str,
+    destination: str,
+    travel_date: str,
+    mode: str,
+) -> dict[str, Any]:
+    error = str(result.get("error") or "")
+    if error and not error.casefold().startswith(f"no {mode[:-1]}s found"):
+        return result
+    links = build_provider_search_links(origin, destination, travel_date, mode)
+    items = result.get("results")
+    if isinstance(items, list):
+        result["results"] = [
+            {
+                **item,
+                "search_links": links,
+            }
+            for item in items
+            if isinstance(item, dict)
+        ]
+        for item in result["results"]:
+            item.pop("book_url", None)
+    result["search_links"] = links
+    return result
 
 
 # TODO: real API se replace karna hai
@@ -538,7 +568,7 @@ def search_buses(
     preferred_time: str | None = None,
     time_window_hours: float | None = 2.0,
 ) -> dict[str, Any]:
-    return _search_local(
+    result = _search_local(
         "buses.json",
         origin,
         destination,
@@ -550,6 +580,7 @@ def search_buses(
         preferred_time,
         time_window_hours,
     )
+    return _attach_provider_search_links(result, origin, destination, date, "buses")
 
 
 # TODO: real API se replace karna hai

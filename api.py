@@ -20,6 +20,7 @@ from core.tools import (
     search_hotels,
     search_trains,
 )
+from core.travel_intent import build_travel_search_response, update_travel_request
 
 CITIES = [
     {"name": "Bhopal", "code": "BHO"},
@@ -63,6 +64,7 @@ app.add_middleware(
 )
 
 sessions: dict[str, list[dict[str, Any]]] = {}
+pending_travel_requests: dict[str, dict[str, Any]] = {}
 _rate_buckets: dict[str, deque[float]] = defaultdict(deque)
 
 
@@ -98,6 +100,7 @@ class ChatResponse(BaseModel):
     answer: str
     tools_used: list[str]
     results: list[dict[str, Any]]
+    travel_search: dict[str, Any] | None = None
 
 
 class FlightBookRequest(BaseModel):
@@ -133,9 +136,37 @@ def _tool_response(result: dict[str, Any]) -> JSONResponse:
             "no airport in this city",
         )
         if any(phrase in error_msg.casefold() for phrase in empty_phrases):
-            return JSONResponse(status_code=200, content={"results": [], "message": error_msg})
-        return JSONResponse(status_code=400, content={"error": error_msg, "results": []})
-    return JSONResponse(status_code=200, content={"results": result.get("results", [])})
+            return JSONResponse(
+                status_code=200,
+                content={
+                    "results": [],
+                    "message": error_msg,
+                    **(
+                        {"search_links": result["search_links"]}
+                        if result.get("search_links")
+                        else {}
+                    ),
+                },
+            )
+        return JSONResponse(
+            status_code=400,
+            content={
+                "error": error_msg,
+                "results": [],
+                **(
+                    {"search_links": result["search_links"]}
+                    if result.get("search_links")
+                    else {}
+                ),
+            },
+        )
+    return JSONResponse(
+        status_code=200,
+        content={
+            "results": result.get("results", []),
+            **({"search_links": result["search_links"]} if result.get("search_links") else {}),
+        },
+    )
 
 
 def _extract_chat_results(messages: list[dict[str, Any]], start_index: int) -> list[dict[str, Any]]:
@@ -289,10 +320,33 @@ def chat(request: ChatRequest, http_request: Request) -> JSONResponse | ChatResp
             content={"error": "Too many requests. Please try again later."},
         )
     history = sessions.setdefault(request.session_id, [])
+    travel_request = update_travel_request(
+        pending_travel_requests.get(request.session_id), request.message
+    )
+    if travel_request is not None:
+        response = build_travel_search_response(travel_request)
+        history.extend(
+            (
+                {"role": "user", "content": request.message},
+                {"role": "assistant", "content": response["answer"]},
+            )
+        )
+        if response["travel_search"]["status"] == "ready":
+            pending_travel_requests.pop(request.session_id, None)
+        else:
+            pending_travel_requests[request.session_id] = travel_request
+        return ChatResponse(
+            answer=response["answer"],
+            tools_used=[],
+            results=[],
+            travel_search=response["travel_search"],
+        )
+
     pending_messages = [*history, {"role": "user", "content": request.message}]
     answer, _, tools_used, results, reset_session = run_agent_with_results(pending_messages)
     if reset_session:
         sessions[request.session_id] = []
+        pending_travel_requests.pop(request.session_id, None)
         return ChatResponse(answer=answer, tools_used=tools_used, results=[])
     history.append({"role": "user", "content": request.message})
     history.append({"role": "assistant", "content": answer})
