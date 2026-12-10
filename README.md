@@ -41,6 +41,7 @@ npm run dev
 
 Open `http://localhost:3000` in your browser (Flights, Trains, Buses, and Hotels tabs). Port `8000` serves only the API and `/docs`.
 
+- **Local CORS:** `.env.example` includes the supported localhost origins in `ALLOWED_ORIGINS`. If you change this value in `.env`, restart the backend.
 - **Streamlit UI (optional):** `streamlit run app.py`
 - **Evals:** `python evals/run_evals.py`
 - **Docker:** `docker build -t safar-ai .` then `docker run --env-file .env -p 8000:8000 safar-ai`
