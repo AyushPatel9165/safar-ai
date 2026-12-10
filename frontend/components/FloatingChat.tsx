@@ -25,6 +25,7 @@ interface SpeechRecognitionResultLike {
 }
 
 interface SpeechRecognitionEventLike {
+  resultIndex?: number;
   results: ArrayLike<SpeechRecognitionResultLike>;
 }
 
@@ -34,6 +35,7 @@ interface SpeechRecognitionErrorEventLike {
 
 interface SpeechRecognitionInstance {
   lang: string;
+  continuous: boolean;
   interimResults: boolean;
   maxAlternatives: number;
   onresult: ((event: SpeechRecognitionEventLike) => void) | null;
@@ -82,6 +84,7 @@ function useVoiceRecognition(onTranscript: (text: string) => void) {
   const [lang, setLang] = useState<VoiceLang>("en-IN");
   const [voiceError, setVoiceError] = useState("");
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
+  const manualStopRef = useRef(false);
 
   useEffect(() => {
     const id = setTimeout(() => {
@@ -89,6 +92,7 @@ function useVoiceRecognition(onTranscript: (text: string) => void) {
     }, 0);
     return () => {
       clearTimeout(id);
+      manualStopRef.current = true;
       recognitionRef.current?.stop();
     };
   }, []);
@@ -100,30 +104,51 @@ function useVoiceRecognition(onTranscript: (text: string) => void) {
       return;
     }
     if (listening) {
+      manualStopRef.current = true;
       recognitionRef.current?.stop();
       setListening(false);
       return;
     }
 
     setVoiceError("");
+    manualStopRef.current = false;
     const recognition = new Ctor();
     recognition.lang = lang;
+    recognition.continuous = true;
     recognition.interimResults = false;
     recognition.maxAlternatives = 1;
 
     recognition.onresult = (event) => {
-      const first = event.results?.[0]?.[0]?.transcript?.trim();
-      if (first) {
-        onTranscript(first);
-      } else {
-        setVoiceError("I didn't catch that. Please try again.");
+      const startIdx = event.resultIndex ?? 0;
+      const parts: string[] = [];
+      for (let i = startIdx; i < event.results.length; i += 1) {
+        const res = event.results[i];
+        if (res?.isFinal && res[0]?.transcript) {
+          parts.push(res[0].transcript.trim());
+        }
+      }
+      const combined = parts.join(" ").trim();
+      if (combined) {
+        onTranscript(combined);
       }
     };
     recognition.onerror = (event) => {
+      if (event.error === "no-speech" && !manualStopRef.current) {
+        return;
+      }
+      manualStopRef.current = true;
       setVoiceError(mapSpeechError(event.error));
       setListening(false);
     };
     recognition.onend = () => {
+      if (!manualStopRef.current) {
+        try {
+          recognition.start();
+          return;
+        } catch {
+          // fall through to stop if restart fails
+        }
+      }
       setListening(false);
     };
 
@@ -132,6 +157,7 @@ function useVoiceRecognition(onTranscript: (text: string) => void) {
       recognition.start();
       setListening(true);
     } catch {
+      manualStopRef.current = true;
       setVoiceError("Could not start microphone. Please try again.");
       setListening(false);
     }
@@ -264,7 +290,8 @@ export function FloatingChat() {
         setOpen(true);
       }
       if (custom.detail?.text) {
-        setInput(custom.detail.text);
+        const spoken = custom.detail.text;
+        setInput((prev) => (prev ? `${prev} ${spoken}` : spoken));
       }
     };
     window.addEventListener("safar-voice-transcript", handler);
