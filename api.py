@@ -1,8 +1,10 @@
 import json
+import os
 import time
+from collections import defaultdict, deque
 from typing import Any
 
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, Header, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -32,17 +34,49 @@ CITIES = [
     {"name": "Nagpur", "code": "NAG"},
 ]
 
+_raw_origins = os.getenv(
+    "ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
+)
+ALLOWED_ORIGINS = [
+    origin.strip().rstrip("/")
+    for origin in _raw_origins.split(",")
+    if origin.strip() and origin.strip() != "*"
+]
+
 app = FastAPI(title="Safar AI")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
-    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 sessions: dict[str, list[dict[str, Any]]] = {}
+_rate_buckets: dict[str, deque[float]] = defaultdict(deque)
+
+
+def _get_client_ip(request: Request) -> str:
+    xff = request.headers.get("x-forwarded-for", "")
+    if xff.strip():
+        return xff.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
+def _is_rate_limited(bucket_key: str, max_calls: int, window_seconds: int) -> bool:
+    now = time.time()
+    q = _rate_buckets[bucket_key]
+    while q and now - q[0] >= window_seconds:
+        q.popleft()
+    if len(q) >= max_calls:
+        return True
+    q.append(now)
+    return False
+
+
+@app.exception_handler(Exception)
+def _unhandled_exception_handler(_request: Request, _exc: Exception) -> JSONResponse:
+    return JSONResponse(status_code=500, content={"error": "Internal server error."})
 
 
 class ChatRequest(BaseModel):
@@ -229,7 +263,15 @@ def api_search_hotels(
 
 
 @app.post("/chat", response_model=ChatResponse)
-def chat(request: ChatRequest) -> ChatResponse:
+def chat(request: ChatRequest, http_request: Request) -> JSONResponse | ChatResponse:
+    ip = _get_client_ip(http_request)
+    if _is_rate_limited(f"chat:min:{ip}", 10, 60) or _is_rate_limited(
+        f"chat:day:{ip}", 100, 86400
+    ):
+        return JSONResponse(
+            status_code=429,
+            content={"error": "Too many requests. Please try again later."},
+        )
     history = sessions.setdefault(request.session_id, [])
     start_index = len(history)
     history.append({"role": "user", "content": request.message})
@@ -240,7 +282,17 @@ def chat(request: ChatRequest) -> ChatResponse:
 
 
 @app.post("/book/flight")
-def api_book_flight(request: FlightBookRequest) -> JSONResponse:
+def api_book_flight(
+    request: FlightBookRequest,
+    http_request: Request,
+    x_client_id: str | None = Header(default=None, alias="X-Client-Id"),
+) -> JSONResponse:
+    ip = _get_client_ip(http_request)
+    if _is_rate_limited(f"book:{ip}", 20, 3600):
+        return JSONResponse(
+            status_code=429,
+            content={"error": "Too many requests. Please try again later."},
+        )
     if not request.confirmed or not request.pay_demo:
         return JSONResponse(
             status_code=400,
@@ -259,6 +311,7 @@ def api_book_flight(request: FlightBookRequest) -> JSONResponse:
             "gender": request.gender,
         },
         confirmed=request.confirmed,
+        client_id=x_client_id,
     )
     latency_ms = (time.perf_counter() - start) * 1000
     log_tool_call(
@@ -274,7 +327,17 @@ def api_book_flight(request: FlightBookRequest) -> JSONResponse:
 
 
 @app.post("/book/hotel")
-def api_book_hotel(request: HotelBookRequest) -> JSONResponse:
+def api_book_hotel(
+    request: HotelBookRequest,
+    http_request: Request,
+    x_client_id: str | None = Header(default=None, alias="X-Client-Id"),
+) -> JSONResponse:
+    ip = _get_client_ip(http_request)
+    if _is_rate_limited(f"book:{ip}", 20, 3600):
+        return JSONResponse(
+            status_code=429,
+            content={"error": "Too many requests. Please try again later."},
+        )
     if not request.confirmed or not request.pay_demo:
         return JSONResponse(
             status_code=400,
@@ -287,6 +350,7 @@ def api_book_hotel(request: HotelBookRequest) -> JSONResponse:
         check_out=request.check_out,
         guests=request.guests,
         confirmed=request.confirmed,
+        client_id=x_client_id,
     )
     latency_ms = (time.perf_counter() - start) * 1000
     log_tool_call(
@@ -307,5 +371,7 @@ def api_book_hotel(request: HotelBookRequest) -> JSONResponse:
 
 
 @app.get("/bookings")
-def api_list_bookings() -> dict[str, list[dict[str, Any]]]:
-    return {"bookings": list_bookings()}
+def api_list_bookings(
+    x_client_id: str | None = Header(default=None, alias="X-Client-Id"),
+) -> dict[str, list[dict[str, Any]]]:
+    return {"bookings": list_bookings(x_client_id)}

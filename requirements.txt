@@ -1,7 +1,7 @@
-openai
-requests
-streamlit
-python-dotenv
-chromadb
-fastapi
-uvicorn
+openai==3.66.0
+requests==2.34.2
+streamlit==1.65.0
+python-dotenv==1.2.4
+chromadb==1.5.9
+fastapi==0.162.5
+uvicorn==0.54.0

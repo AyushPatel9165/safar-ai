@@ -77,6 +77,7 @@ function ResultsContent() {
   const [buses, setBuses] = useState<BusResult[]>([]);
   const [hotels, setHotels] = useState<HotelResult[]>([]);
   const [loading, setLoading] = useState(true);
+  const [wakingUp, setWakingUp] = useState(false);
   const [error, setError] = useState("");
   const [emptyMessage, setEmptyMessage] = useState("");
 
@@ -123,8 +124,12 @@ function ResultsContent() {
     let cancelled = false;
     async function load() {
       setLoading(true);
+      setWakingUp(false);
       setError("");
       setEmptyMessage("");
+      const onSlow = () => {
+        if (!cancelled) setWakingUp(true);
+      };
       try {
         if (mode === "flights") {
           const codeFor = (name: string) =>
@@ -142,7 +147,7 @@ function ResultsContent() {
             cabin_class: cabinClass,
           };
           if (returnDate) params.return_date = returnDate;
-          const res = await searchFlights(params);
+          const res = await searchFlights(params, onSlow);
           if (!cancelled) {
             setFlights(res.results || []);
             setEmptyMessage(res.message || "");
@@ -154,7 +159,7 @@ function ResultsContent() {
             date: effectiveDate,
           };
           if (travelClassParam) params.travel_class = travelClassParam;
-          const res = await searchTrains(params);
+          const res = await searchTrains(params, onSlow);
           if (!cancelled) {
             setTrains(res.results || []);
             setEmptyMessage(res.message || "");
@@ -166,19 +171,22 @@ function ResultsContent() {
             date: effectiveDate,
           };
           if (busTypeParam) params.bus_type = busTypeParam;
-          const res = await searchBuses(params);
+          const res = await searchBuses(params, onSlow);
           if (!cancelled) {
             setBuses(res.results || []);
             setEmptyMessage(res.message || "");
           }
         } else {
           if (!effectiveCheckIn || !effectiveCheckOut) return;
-          const res = await searchHotels({
-            city: hotelCity,
-            check_in: effectiveCheckIn,
-            check_out: effectiveCheckOut,
-            guests: guestsParam,
-          });
+          const res = await searchHotels(
+            {
+              city: hotelCity,
+              check_in: effectiveCheckIn,
+              check_out: effectiveCheckOut,
+              guests: guestsParam,
+            },
+            onSlow
+          );
           if (!cancelled) {
             setHotels(res.results || []);
             setEmptyMessage(res.message || "");
@@ -189,7 +197,10 @@ function ResultsContent() {
           setError(err instanceof Error ? err.message : "Could not load results.");
         }
       } finally {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+          setWakingUp(false);
+        }
       }
     }
     load();
@@ -609,6 +620,11 @@ function ResultsContent() {
 
             {loading && (
               <div className="space-y-3" aria-label="Loading results">
+                {wakingUp && (
+                  <p className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs font-semibold text-blue-900">
+                    Waking up the server, this can take up to a minute...
+                  </p>
+                )}
                 {[1, 2, 3].map((n) => (
                   <div
                     key={n}

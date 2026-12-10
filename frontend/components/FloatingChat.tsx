@@ -288,6 +288,7 @@ export function FloatingChat() {
   const [sessionId, setSessionId] = useState("");
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [wakingUp, setWakingUp] = useState(false);
   const [readAloud, setReadAloud] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -360,8 +361,11 @@ export function FloatingChat() {
     setMessages((prev) => [...prev, { role: "user", content: trimmed }]);
     setInput("");
     setLoading(true);
+    setWakingUp(false);
     try {
-      const response = await sendChatMessage(sessionId, trimmed);
+      const response = await sendChatMessage(sessionId, trimmed, () =>
+        setWakingUp(true)
+      );
       setMessages((prev) => [
         ...prev,
         {
@@ -373,19 +377,24 @@ export function FloatingChat() {
       ]);
       speakReply(response.answer);
     } catch (err) {
-      const detail =
-        process.env.NODE_ENV === "development" && err instanceof Error
-          ? ` (${err.message})`
-          : "";
+      const msg =
+        err instanceof Error && err.message.includes("Too many requests")
+          ? err.message
+          : `Could not connect to the backend. Please check if FastAPI is running.${
+              process.env.NODE_ENV === "development" && err instanceof Error
+                ? ` (${err.message})`
+                : ""
+            }`;
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
-          content: `Could not connect to the backend. Please check if FastAPI is running.${detail}`,
+          content: msg,
         },
       ]);
     } finally {
       setLoading(false);
+      setWakingUp(false);
     }
   };
 
@@ -483,7 +492,11 @@ export function FloatingChat() {
               </div>
             ))}
             {loading && (
-              <div className="text-xs text-slate-500">Searching options...</div>
+              <div className="text-xs text-slate-500">
+                {wakingUp
+                  ? "Waking up the server, this can take up to a minute..."
+                  : "Searching options..."}
+              </div>
             )}
           </div>
 

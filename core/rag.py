@@ -60,18 +60,24 @@ def search_guides(
     if not isinstance(k, int) or k < 1:
         return {"error": "k must be a positive integer."}
 
-    client = chromadb.PersistentClient(path=str(CHROMA_DIR))
-    collection = client.get_or_create_collection(name=COLLECTION_NAME)
-    if collection.count() == 0:
-        return {"error": "Guide index is empty. Run python build_index.py first."}
+    try:
+        client = chromadb.PersistentClient(path=str(CHROMA_DIR))
+        collection = client.get_or_create_collection(name=COLLECTION_NAME)
+        if collection.count() == 0:
+            build_index()
+            collection = client.get_or_create_collection(name=COLLECTION_NAME)
+        if collection.count() == 0:
+            return {"error": "City guides are temporarily unavailable."}
 
-    where = {"city": city.strip().title()} if city and city.strip() else None
-    matches = collection.query(
-        query_texts=[query],
-        n_results=k,
-        where=where,
-        include=["documents", "metadatas", "distances"],
-    )
+        where = {"city": city.strip().title()} if city and city.strip() else None
+        matches = collection.query(
+            query_texts=[query],
+            n_results=k,
+            where=where,
+            include=["documents", "metadatas", "distances"],
+        )
+    except Exception:
+        return {"error": "City guides are temporarily unavailable."}
     documents = matches.get("documents", [[]])[0] or []
     metadatas = matches.get("metadatas", [[]])[0] or []
     distances = matches.get("distances", [[]])[0] or []

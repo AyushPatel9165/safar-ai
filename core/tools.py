@@ -597,14 +597,18 @@ def _save_booking(record: dict[str, Any]) -> None:
     )
 
 
-def list_bookings() -> list[dict[str, Any]]:
-    return _load_bookings()
+def list_bookings(client_id: str | None = None) -> list[dict[str, Any]]:
+    if not isinstance(client_id, str) or not client_id.strip():
+        return []
+    cid = client_id.strip()
+    return [b for b in _load_bookings() if b.get("client_id") == cid]
 
 
 def book_flight(
     offer_id: str,
     passenger: dict[str, Any],
     confirmed: bool = False,
+    client_id: str | None = None,
 ) -> dict[str, Any]:
     if not confirmed:
         return {"error": "User confirmation is required for booking."}
@@ -691,6 +695,7 @@ def book_flight(
     record = {
         "booking_id": order_data.get("booking_reference") or order_data.get("id") or "TEST-FLT",
         "order_id": order_data.get("id"),
+        "client_id": client_id.strip() if isinstance(client_id, str) and client_id.strip() else None,
         "type": "flight",
         "offer_id": offer_id.strip(),
         "total_amount": total_amount,
@@ -708,6 +713,7 @@ def book_hotel(
     check_out: str,
     guests: int = 1,
     confirmed: bool = False,
+    client_id: str | None = None,
 ) -> dict[str, Any]:
     if not confirmed:
         return {"error": "User confirmation is required for booking."}
@@ -740,6 +746,7 @@ def book_hotel(
     booking_id = f"BK{len(existing) + 1:04d}"
     record = {
         "booking_id": booking_id,
+        "client_id": client_id.strip() if isinstance(client_id, str) and client_id.strip() else None,
         "type": "hotel",
         "hotel_id": hotel["id"],
         "hotel_name": hotel["name"],
