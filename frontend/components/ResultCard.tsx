@@ -72,13 +72,8 @@ export function ResultCard({
         <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-end">
           <div className="text-right">
             <p className={`${compact ? "text-sm" : "text-xl"} font-black text-blue-900`}>
-              {formatPrice(flight.price, flight.currency)}
+              {formatPrice(flight.price, flight.currency || "INR")}
             </p>
-            {flight.approx_inr ? (
-              <p className="text-[11px] font-semibold text-slate-500">
-                ≈ {formatPrice(flight.approx_inr, "INR")} (approx.)
-              </p>
-            ) : null}
           </div>
           {onBookFlight && (
             <button
