@@ -14,7 +14,7 @@ export default function MyBookingsPage() {
     fetchBookings()
       .then(setBookings)
       .catch((err) =>
-        setError(err instanceof Error ? err.message : "Bookings load nahi ho payi.")
+        setError(err instanceof Error ? err.message : "Could not load bookings.")
       )
       .finally(() => setLoading(false));
   }, []);
@@ -25,7 +25,7 @@ export default function MyBookingsPage() {
         <div>
           <h1 className="text-2xl font-black text-slate-900">My Bookings</h1>
           <p className="text-xs text-slate-500">
-            Sirf test/demo bookings dikhayi ja rahi hain (koi personal data store nahi hota).
+            Only test/demo bookings are shown (no personal data is stored).
           </p>
         </div>
         <Link
@@ -38,7 +38,7 @@ export default function MyBookingsPage() {
 
       {loading && (
         <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500">
-          Bookings load ho rahi hain...
+          Loading bookings...
         </div>
       )}
 
@@ -54,10 +54,10 @@ export default function MyBookingsPage() {
       {!loading && !error && bookings.length === 0 && (
         <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
           <p className="text-base font-bold text-slate-800">
-            Abhi koi demo/test booking nahi hai.
+            No demo/test bookings yet.
           </p>
           <p className="mt-1 text-sm text-slate-500">
-            Flight ya Hotel search karke &quot;Book (demo)&quot; try karein.
+            Search for a flight or hotel and try &quot;Book (demo)&quot;.
           </p>
         </div>
       )}

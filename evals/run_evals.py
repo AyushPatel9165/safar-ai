@@ -90,7 +90,11 @@ def main() -> None:
         expected_args = case.get("expected_args") or {}
 
         answer, messages, tools_used = run_agent([{"role": "user", "content": prompt}])
-        is_rate_limit = "429" in answer or "Abhi requests zyada hain" in answer
+        is_rate_limit = (
+            "429" in answer
+            or "Too many requests" in answer
+            or "Abhi requests zyada hain" in answer
+        )
 
         if is_rate_limit:
             consecutive_rate_limits += 1

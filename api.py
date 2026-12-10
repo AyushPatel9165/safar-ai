@@ -81,7 +81,7 @@ class HotelBookRequest(BaseModel):
 def _tool_response(result: dict[str, Any]) -> JSONResponse:
     if "error" in result:
         error_msg = str(result["error"])
-        empty_phrases = ("koi flight nahi mili", "option nahi mila", "koi hotel nahi mila")
+        empty_phrases = ("no flights found", "no trains found", "no buses found", "no hotels found")
         if any(phrase in error_msg for phrase in empty_phrases):
             return JSONResponse(status_code=200, content={"results": [], "message": error_msg})
         return JSONResponse(status_code=400, content={"error": error_msg, "results": []})
@@ -244,7 +244,7 @@ def api_book_flight(request: FlightBookRequest) -> JSONResponse:
     if not request.confirmed or not request.pay_demo:
         return JSONResponse(
             status_code=400,
-            content={"error": "Confirmation aur Pay (demo) dono zaroori hain."},
+            content={"error": "Confirmation and demo payment are both required."},
         )
     start = time.perf_counter()
     result = book_flight(
@@ -278,7 +278,7 @@ def api_book_hotel(request: HotelBookRequest) -> JSONResponse:
     if not request.confirmed or not request.pay_demo:
         return JSONResponse(
             status_code=400,
-            content={"error": "Confirmation aur Pay (demo) dono zaroori hain."},
+            content={"error": "Confirmation and demo payment are both required."},
         )
     start = time.perf_counter()
     result = book_hotel(

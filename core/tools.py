@@ -31,22 +31,22 @@ def _validate_search(
     origin: str, destination: str, travel_date: str, airport_codes: bool = True
 ) -> dict[str, str] | None:
     if not isinstance(origin, str) or not isinstance(destination, str):
-        return {"error": "Origin aur destination text hone chahiye."}
+        return {"error": "Origin and destination must be text."}
     if not origin.strip() or not destination.strip():
-        return {"error": "Origin aur destination khaali nahi ho sakte."}
+        return {"error": "Origin and destination cannot be empty."}
     if airport_codes and (
         not re.fullmatch(r"[A-Za-z]{3}", origin)
         or not re.fullmatch(r"[A-Za-z]{3}", destination)
     ):
-        return {"error": "Origin aur destination valid 3-letter airport codes hone chahiye."}
+        return {"error": "Origin and destination must be valid 3-letter airport codes."}
     if not isinstance(travel_date, str) or not re.fullmatch(
         r"\d{4}-\d{2}-\d{2}", travel_date
     ):
-        return {"error": "Date YYYY-MM-DD format mein honi chahiye."}
+        return {"error": "Date must be in YYYY-MM-DD format."}
     try:
         date_type.fromisoformat(travel_date)
     except (TypeError, ValueError):
-        return {"error": "Date YYYY-MM-DD format mein honi chahiye."}
+        return {"error": "Date must be in YYYY-MM-DD format."}
     return None
 
 
@@ -76,7 +76,7 @@ def _apply_preferred_time(
         return {"results": results[:10]}
     pref_minutes = _time_minutes(preferred_time)
     if pref_minutes is None:
-        return {"error": "preferred_time HH:MM format mein hona chahiye."}
+        return {"error": "preferred_time must be in HH:MM format."}
     window_minutes = int(time_window_hours * 60)
     enriched: list[dict[str, Any]] = []
     for item in results:
@@ -99,8 +99,8 @@ def _apply_preferred_time(
     return {
         "results": nearest,
         "note": (
-            f"{preferred_time} ke {time_window_hours:g} ghante ke andar koi option nahi mila; "
-            f"sabse kareeb ke {len(nearest)} options dikhaye gaye hain."
+            f"No options found within {time_window_hours:g} hours of {preferred_time}; "
+            f"showing the {len(nearest)} closest options."
         ),
     }
 
@@ -129,38 +129,38 @@ def search_flights(
         if not isinstance(return_date, str) or not re.fullmatch(
             r"\d{4}-\d{2}-\d{2}", return_date
         ):
-            return {"error": "Return date YYYY-MM-DD format mein honi chahiye."}
+            return {"error": "Return date must be in YYYY-MM-DD format."}
         try:
             date_type.fromisoformat(return_date)
         except (TypeError, ValueError):
-            return {"error": "Return date YYYY-MM-DD format mein honi chahiye."}
+            return {"error": "Return date must be in YYYY-MM-DD format."}
     if not isinstance(adults, int) or adults < 1:
-        return {"error": "Kam se kam ek adult passenger zaroori hai."}
+        return {"error": "At least 1 adult passenger is required."}
     if sort_by not in {"price", "duration", "departure"}:
-        return {"error": "sort_by price, duration, ya departure hona chahiye."}
+        return {"error": "sort_by must be price, duration, or departure."}
     if max_price is not None:
         try:
             max_price = float(max_price)
         except (TypeError, ValueError):
-            return {"error": "max_price number hona chahiye."}
+            return {"error": "max_price must be a number."}
     for label, value in (
         ("departure_after", departure_after),
         ("departure_before", departure_before),
         ("preferred_time", preferred_time),
     ):
         if value is not None and _time_minutes(value) is None:
-            return {"error": f"{label} HH:MM format mein hona chahiye."}
+            return {"error": f"{label} must be in HH:MM format."}
     window_hours = 2.0 if time_window_hours is None else float(time_window_hours)
     if window_hours < 0:
-        return {"error": "time_window_hours zero ya positive hona chahiye."}
+        return {"error": "time_window_hours must be zero or positive."}
     if max_stops is not None and (
         not isinstance(max_stops, int) or max_stops < 0
     ):
-        return {"error": "max_stops zero ya positive integer hona chahiye."}
+        return {"error": "max_stops must be zero or a positive integer."}
 
     api_key = os.getenv("DUFFEL_API_KEY")
     if not api_key:
-        return {"error": "DUFFEL_API_KEY .env mein set nahi hai."}
+        return {"error": "DUFFEL_API_KEY is not set in .env."}
 
     slices = [{"origin": origin.upper(), "destination": destination.upper(), "departure_date": date}]
     if return_date:
@@ -199,11 +199,11 @@ def search_flights(
             return {"error": f"Duffel API error ({response.status_code}): {details}"}
         offers = response.json().get("data", {}).get("offers", [])
     except requests.Timeout:
-        return {"error": "Duffel request timeout ho gaya. Thodi der baad try karo."}
+        return {"error": "Duffel request timed out. Please try again shortly."}
     except requests.RequestException as exc:
-        return {"error": f"Duffel request fail hua: {exc}"}
+        return {"error": f"Duffel request failed: {exc}"}
     except (ValueError, AttributeError):
-        return {"error": "Duffel se invalid response mila."}
+        return {"error": "Invalid response from Duffel."}
 
     after_minutes = _time_minutes(departure_after) if departure_after else None
     before_minutes = _time_minutes(departure_before) if departure_before else None
@@ -278,7 +278,7 @@ def search_flights(
         item.pop("_duration_minutes")
         item.pop("_departure_minutes")
     if not results:
-        return {"error": "Is route aur date ke liye koi flight nahi mili."}
+        return {"error": "No flights found for this route and date."}
     return _apply_preferred_time(results, preferred_time, window_hours)
 
 
@@ -301,25 +301,25 @@ def _search_local(
         try:
             max_price = float(max_price)
         except (TypeError, ValueError):
-            return {"error": "max_price number hona chahiye."}
+            return {"error": "max_price must be a number."}
     if departure_after is not None and _time_minutes(departure_after) is None:
-        return {"error": "departure_after HH:MM format mein hona chahiye."}
+        return {"error": "departure_after must be in HH:MM format."}
     if preferred_time is not None and _time_minutes(preferred_time) is None:
-        return {"error": "preferred_time HH:MM format mein hona chahiye."}
+        return {"error": "preferred_time must be in HH:MM format."}
     window_hours = 2.0 if time_window_hours is None else float(time_window_hours)
     if window_hours < 0:
-        return {"error": "time_window_hours zero ya positive hona chahiye."}
+        return {"error": "time_window_hours must be zero or positive."}
     if category is not None and not isinstance(category, str):
-        return {"error": f"{category_field} string hona chahiye."}
+        return {"error": f"{category_field} must be a string."}
     try:
         with (DATA_DIR / filename).open(encoding="utf-8") as data_file:
             entries = json.load(data_file)
     except FileNotFoundError:
-        return {"error": f"Data file nahi mili: data/{filename}. Pehle python generate_data.py chalao."}
+        return {"error": f"Data file not found: data/{filename}. Run python generate_data.py first."}
     except (OSError, json.JSONDecodeError):
-        return {"error": f"data/{filename} ko read nahi kar paye."}
+        return {"error": f"Could not read data/{filename}."}
     if not isinstance(entries, list):
-        return {"error": f"data/{filename} ka format valid nahi hai."}
+        return {"error": f"Invalid format in data/{filename}."}
 
     after_minutes = _time_minutes(departure_after) if departure_after else None
     results: list[dict[str, Any]] = []
@@ -350,7 +350,7 @@ def _search_local(
 
     results.sort(key=lambda item: float(item.get("price_inr", float("inf"))))
     if not results:
-        return {"error": f"Is route aur date ke liye koi {filename[:-5]} option nahi mila."}
+        return {"error": f"No {filename[:-5]} found for this route and date."}
     return _apply_preferred_time(results, preferred_time, window_hours)
 
 
@@ -495,29 +495,29 @@ def search_hotels(
     sort_by: str = "price",
 ) -> dict[str, Any]:
     if not isinstance(city, str) or not city.strip():
-        return {"error": "City ka naam zaroori hai."}
+        return {"error": "City name is required."}
     for label, val in (("check_in", check_in), ("check_out", check_out)):
         if not isinstance(val, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", val):
-            return {"error": f"{label} YYYY-MM-DD format mein hona chahiye."}
+            return {"error": f"{label} must be in YYYY-MM-DD format."}
     try:
         in_date = date_type.fromisoformat(check_in)
         out_date = date_type.fromisoformat(check_out)
     except ValueError:
-        return {"error": "check_in aur check_out valid dates hone chahiye."}
+        return {"error": "check_in and check_out must be valid dates."}
     nights = (out_date - in_date).days
     if nights < 1:
-        return {"error": "check_out date check_in ke baad ki honi chahiye."}
+        return {"error": "check_out must be after check_in."}
     if not isinstance(guests, int) or guests < 1:
-        return {"error": "Kam se kam 1 guest zaroori hai."}
+        return {"error": "At least 1 guest is required."}
     if min_stars is not None and (not isinstance(min_stars, int) or min_stars < 1 or min_stars > 5):
-        return {"error": "min_stars 1 se 5 ke beech hona chahiye."}
+        return {"error": "min_stars must be between 1 and 5."}
     if max_price is not None:
         try:
             max_price = float(max_price)
         except (TypeError, ValueError):
-            return {"error": "max_price number hona chahiye."}
+            return {"error": "max_price must be a number."}
     if sort_by not in {"price", "rating", "stars"}:
-        return {"error": "sort_by price, rating, ya stars hona chahiye."}
+        return {"error": "sort_by must be price, rating, or stars."}
 
     required_amenities: list[str] = []
     if isinstance(amenities, str) and amenities.strip():
@@ -529,11 +529,11 @@ def search_hotels(
         with (DATA_DIR / "hotels.json").open(encoding="utf-8") as data_file:
             entries = json.load(data_file)
     except FileNotFoundError:
-        return {"error": "Data file nahi mili: data/hotels.json. Pehle python generate_data.py chalao."}
+        return {"error": "Data file not found: data/hotels.json. Run python generate_data.py first."}
     except (OSError, json.JSONDecodeError):
-        return {"error": "data/hotels.json ko read nahi kar paye."}
+        return {"error": "Could not read data/hotels.json."}
     if not isinstance(entries, list):
-        return {"error": "data/hotels.json ka format valid nahi hai."}
+        return {"error": "Invalid format in data/hotels.json."}
 
     results: list[dict[str, Any]] = []
     city_folded = city.strip().casefold()
@@ -573,7 +573,7 @@ def search_hotels(
         results.sort(key=lambda x: float(x.get("price_per_night_inr", float("inf"))))
 
     if not results:
-        return {"error": "Is city aur criteria ke liye koi hotel nahi mila."}
+        return {"error": "No hotels found matching your criteria."}
     return {"results": results[:10]}
 
 
@@ -607,17 +607,17 @@ def book_flight(
     confirmed: bool = False,
 ) -> dict[str, Any]:
     if not confirmed:
-        return {"error": "Booking ke liye user ki saaf confirmation zaroori hai."}
+        return {"error": "User confirmation is required for booking."}
     if not isinstance(offer_id, str) or not offer_id.strip():
-        return {"error": "Valid offer_id zaroori hai."}
+        return {"error": "Valid offer_id is required."}
     required_fields = ("given_name", "family_name", "email", "phone_number", "born_on")
     for field in required_fields:
         if not str(passenger.get(field) or "").strip():
-            return {"error": f"Passenger {field} zaroori hai."}
+            return {"error": f"Passenger {field} is required."}
 
     api_key = os.getenv("DUFFEL_API_KEY", "").strip()
     if not api_key:
-        return {"error": "DUFFEL_API_KEY .env mein set nahi hai."}
+        return {"error": "DUFFEL_API_KEY is not set in .env."}
 
     headers = {
         "Authorization": f"Bearer {api_key}",
@@ -638,10 +638,10 @@ def book_flight(
         total_currency = offer_data.get("total_currency", "USD")
         offer_passengers = offer_data.get("passengers") or []
         if not total_amount or not offer_passengers:
-            return {"error": "Offer details incomplete hain."}
+            return {"error": "Offer details are incomplete."}
         passenger_id = offer_passengers[0].get("id")
         if not passenger_id:
-            return {"error": "Offer passenger ID nahi mila."}
+            return {"error": "Offer passenger ID not found."}
 
         order_payload = {
             "data": {
@@ -682,11 +682,11 @@ def book_flight(
             return {"error": f"Duffel order error ({order_resp.status_code}): {details}"}
         order_data = order_resp.json().get("data") or {}
     except requests.Timeout:
-        return {"error": "Duffel order request timeout ho gaya."}
+        return {"error": "Duffel order request timed out."}
     except requests.RequestException as exc:
-        return {"error": f"Duffel order request fail hua: {exc}"}
+        return {"error": f"Duffel order request failed: {exc}"}
     except (ValueError, AttributeError):
-        return {"error": "Duffel se invalid order response mila."}
+        return {"error": "Invalid order response from Duffel."}
 
     record = {
         "booking_id": order_data.get("booking_reference") or order_data.get("id") or "TEST-FLT",
@@ -710,29 +710,29 @@ def book_hotel(
     confirmed: bool = False,
 ) -> dict[str, Any]:
     if not confirmed:
-        return {"error": "Booking ke liye user ki saaf confirmation zaroori hai."}
+        return {"error": "User confirmation is required for booking."}
     if not isinstance(hotel_id, str) or not hotel_id.strip():
-        return {"error": "Valid hotel_id zaroori hai."}
+        return {"error": "Valid hotel_id is required."}
     for label, val in (("check_in", check_in), ("check_out", check_out)):
         if not isinstance(val, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", val):
-            return {"error": f"{label} YYYY-MM-DD format mein hona chahiye."}
+            return {"error": f"{label} must be in YYYY-MM-DD format."}
     try:
         nights = (date_type.fromisoformat(check_out) - date_type.fromisoformat(check_in)).days
     except ValueError:
-        return {"error": "check_in aur check_out valid dates hone chahiye."}
+        return {"error": "check_in and check_out must be valid dates."}
     if nights < 1:
-        return {"error": "check_out date check_in ke baad ki honi chahiye."}
+        return {"error": "check_out must be after check_in."}
     if not isinstance(guests, int) or guests < 1:
-        return {"error": "Kam se kam 1 guest zaroori hai."}
+        return {"error": "At least 1 guest is required."}
 
     try:
         hotels = json.loads((DATA_DIR / "hotels.json").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
-        return {"error": "data/hotels.json read nahi ho paya."}
+        return {"error": "Could not read data/hotels.json."}
 
     hotel = next((h for h in hotels if isinstance(h, dict) and h.get("id") == hotel_id.strip()), None)
     if not hotel:
-        return {"error": f"Hotel nahi mila: {hotel_id}"}
+        return {"error": f"Hotel not found: {hotel_id}"}
 
     per_night = float(hotel["price_per_night_inr"])
     total = round(per_night * nights, 2)

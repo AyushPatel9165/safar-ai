@@ -29,7 +29,7 @@ export default function RootLayout({
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <p className="font-semibold text-slate-700">Safar AI</p>
             <p className="mt-1">
-              Flights Duffel test mode se aur trains/buses sample data se dikhaye jaate hain.
+              Flights use Duffel test mode and trains/buses/hotels use sample data.
             </p>
           </div>
         </footer>

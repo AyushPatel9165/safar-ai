@@ -67,20 +67,13 @@ export function SearchCard({
 
   useEffect(() => {
     fetchCities().then(setCities);
-    if (!initialDate) {
-      setDate(defaultOffsetDate(1));
-    }
-    if (!initialCheckIn) {
-      setCheckIn(defaultOffsetDate(1));
-    }
-    if (!initialCheckOut) {
-      setCheckOut(defaultOffsetDate(3));
-    }
+    const id = setTimeout(() => {
+      if (!initialDate) setDate(defaultOffsetDate(1));
+      if (!initialCheckIn) setCheckIn(defaultOffsetDate(1));
+      if (!initialCheckOut) setCheckOut(defaultOffsetDate(3));
+    }, 0);
+    return () => clearTimeout(id);
   }, [initialDate, initialCheckIn, initialCheckOut]);
-
-  useEffect(() => {
-    setMode(initialMode);
-  }, [initialMode]);
 
   const handleSwap = () => {
     setFromCity(toCity);
@@ -103,11 +96,11 @@ export function SearchCard({
     if (mode === "hotels") {
       const cleanCity = resolveCityName(hotelCity);
       if (!cleanCity || !checkIn || !checkOut) {
-        setError("City, Check-in aur Check-out dates zaroori hain.");
+        setError("City, Check-in, and Check-out dates are required.");
         return;
       }
       if (checkOut <= checkIn) {
-        setError("Check-out date Check-in ke baad ki honi chahiye.");
+        setError("Check-out date must be after Check-in.");
         return;
       }
       setError("");
@@ -125,11 +118,11 @@ export function SearchCard({
     const cleanFrom = resolveCityName(fromCity);
     const cleanTo = resolveCityName(toCity);
     if (!cleanFrom || !cleanTo || !date) {
-      setError("From, To aur Date zaroori hain.");
+      setError("From, To, and Date are required.");
       return;
     }
     if (cleanFrom.toLowerCase() === cleanTo.toLowerCase()) {
-      setError("Origin aur Destination alag hone chahiye.");
+      setError("Origin and Destination must be different.");
       return;
     }
     setError("");

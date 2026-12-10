@@ -63,3 +63,10 @@ npm run dev
 ```
 
 Website `http://localhost:3000` par khulegi (Flights, Trains, Buses aur Hotels tabs ke saath). Backend ke `8000` port par website nahi dikhegi, sirf API aur `/docs` chalega.
+
+## Voice Input
+
+- Home page par **Speak your trip** mic button ya chat panel ke mic button ko dabakar apna travel query bolein, phir transcript ko edit karke **Send** karein.
+- **Browser requirement:** Google Chrome ya Microsoft Edge par best chalta hai (Web Speech API).
+- **HTTPS / localhost:** Microphone access sirf `http://localhost` ya `HTTPS` par kaam karta hai.
+- **Privacy:** Voice is processed by your browser's speech service.

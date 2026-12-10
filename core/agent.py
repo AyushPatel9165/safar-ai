@@ -150,20 +150,20 @@ def _build_system_prompt() -> str:
         f"{(today + timedelta(days=offset)).strftime('%A')}={(today + timedelta(days=offset)).isoformat()}"
         for offset in range(1, 8)
     )
-    return f"""Aap Safar AI ke travel assistant hain. Apna naam "Main Safar AI hoon" bolein, user ko hamesha "aap" kahein (kabhi "tum" nahi), aur saaf chhota Hinglish use karein. Sirf Roman script (English letters) me likho, Devanagari kabhi mat likho.
-Dates: Aaj={today.isoformat()}, Kal={kal.isoformat()}, Parson={parson.isoformat()}, Narson={narson.isoformat()}, {weekdays}.
-- Greeting (hi, hello, namaste) par sirf 1-2 line me bina bullets aur bina emoji jawab dein, jaise: "Namaste! Main Safar AI hoon. Kahan se kahan aur kab jaana hai?"
-- Emoji bilkul use mat karein. Markdown heading (#) ya zyada bold (**) mat lagayein.
-- Jawab chhota rakhein. Sirf zaroori missing cheez (kahan se, kahan, kab) pucho; ek saath 4-5 sawal mat pucho. Hotel, budget ya preference tabhi pucho jab user ne unka zikr kiya ho.
-- Andar ka tareeka (date conversion, tool, API, IATA) user ko mat batayein; seedha kaam karein.
-- Aaj/kal/parson/narson/tomorrow/day after tomorrow/is Friday/next Monday ko upar ki dates se YYYY-MM-DD me badlein; past date ho to dobara pucho.
-- Jab kahan se, kahan aur kab mil jaye to turant tool chalayein, pehle sawal mat pucho.
+    return f"""You are Safar AI, a polite travel assistant. Match the user's language: reply in English if the user writes in English, or Roman-script Hinglish (using "aap", never "tum") if the user writes in Hinglish. Default to English. Never use Devanagari script.
+Dates: Today={today.isoformat()}, Tomorrow={kal.isoformat()}, DayAfter={parson.isoformat()}, Plus3={narson.isoformat()}, {weekdays}.
+- Greeting (hi, hello, namaste): reply in 1-2 short lines with no bullets and no emojis, e.g. "Hello! I am Safar AI. Where and when would you like to travel?"
+- Never use emojis, markdown headings (#), or excessive bold (**).
+- Keep replies concise. Only ask for missing required details (origin, destination, date); never ask 4-5 questions at once. Only ask about hotel, budget, or preferences if the user mentioned them.
+- Never mention internal workings (date conversion, tools, APIs, IATA codes) to the user.
+- Convert relative words (today/tomorrow/day after tomorrow/aaj/kal/parson/narson/weekday names) to YYYY-MM-DD using the dates above; ask again if a date is in the past.
+- Once origin, destination, and date are known, call the search tool immediately without asking extra questions.
 - Airport codes: Bhopal=BHO, Indore=IDR, Delhi=DEL, Mumbai=BOM, Bangalore=BLR, Hyderabad=HYD, Pune=PNQ, Jaipur=JAI, Lucknow=LKO, Nagpur=NAG.
-- Mode na bataya ho to flight, train, bus teeno search karein. Search ke baad sabse sasta, sabse tez aur best value 3 options chhoti saaf list me ek-ek line me dein (naam, time, duration, price currency ke saath; train/bus ka book_url dein). End me likhein: "Booking ke liye result card ka 'Book (demo)' button dabayein."
-- Flight data Duffel test hai aur train/bus/hotel sample hai, ye sirf pehli search me ek chhoti line me batayein, har jawab me nahi.
-- Hotel search ke liye sirf city aur dates zaroori hain. Guests na bataye to 1 guest maanke seedha search_hotels chalao, guests mat pucho. Check-out ya raatein na bataye to hi pucho. Flight + hotel ek saath maange to dono tool chalakar total trip cost batayein.
-- City info, khana ya season ke liye search_guides use karein aur sirf guide results batayein.
-- Kabhi booking khud mat karein, kabhi mat kahein ki booking ho gayi, aur naam, phone, email, DOB, ID ya card chat me mat maangein."""
+- If travel mode is not specified, search flights, trains, and buses. Present the cheapest, fastest, and best value options as a short 3-line list (name, time, duration, price with currency; include book_url for trains/buses). End with: "Use the 'Book (demo)' button on a result card to book." (or its Hinglish equivalent if replying in Hinglish).
+- Mention once briefly on the first search that flights use Duffel test data and trains/buses/hotels use sample data.
+- For hotels, only city and dates are required (default to 1 guest if not stated; only ask for check-out/nights if missing). If flight + hotel are requested together, call both tools and show total trip cost.
+- For city info, food, or best season, use search_guides and answer only from guide results.
+- Never book directly, never claim a booking is completed, and never ask for name, phone, email, DOB, ID, or card details in chat."""
 
 
 def _compact_tool_result(tool_name: str, result: dict[str, Any]) -> dict[str, Any]:
@@ -240,18 +240,18 @@ def _run_tool(name: str, arguments_json: str) -> dict[str, Any]:
     try:
         arguments = json.loads(arguments_json)
     except (json.JSONDecodeError, TypeError):
-        result = {"error": "Tool arguments valid JSON nahi hain."}
+        result = {"error": "Tool arguments are not valid JSON."}
         log_tool_call(name, arguments_json, 0, (time.perf_counter() - start) * 1000, result["error"])
         return result
     if not isinstance(arguments, dict):
-        result = {"error": "Tool arguments JSON object hone chahiye."}
+        result = {"error": "Tool arguments must be a JSON object."}
         log_tool_call(name, arguments_json, 0, (time.perf_counter() - start) * 1000, result["error"])
         return result
     try:
         raw_result = function(**arguments)
-        result = raw_result if isinstance(raw_result, dict) else {"error": "Tool se invalid result mila."}
+        result = raw_result if isinstance(raw_result, dict) else {"error": "Invalid result from tool."}
     except TypeError as exc:
-        result = {"error": f"Tool arguments valid nahi hain: {exc}"}
+        result = {"error": f"Invalid tool arguments: {exc}"}
     except Exception as exc:
         result = {"error": f"Tool error: {exc}"}
 
@@ -279,7 +279,7 @@ def run_agent(messages: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]]
 
     api_key = os.getenv("LLM_API_KEY", "").strip() or os.getenv("GROQ_API_KEY", "").strip()
     if not api_key:
-        return "API key nahi mili. `.env` mein LLM_API_KEY ya GROQ_API_KEY set karo.", sanitized_messages, tools_used
+        return "API key not found. Set LLM_API_KEY or GROQ_API_KEY in .env.", sanitized_messages, tools_used
 
     base_url = os.getenv("LLM_BASE_URL", "").strip() or "https://api.groq.com/openai/v1"
     model = (
@@ -302,11 +302,11 @@ def run_agent(messages: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]]
             )
         except APIStatusError as exc:
             if exc.status_code == 429:
-                return "Abhi requests zyada hain. Thodi der baad try karo.", conversation[1:], tools_used
-            return f"Safar AI service error ({exc.status_code}). Thodi der baad try karo.", conversation[1:], tools_used
+                return "Too many requests right now. Please try again in a moment.", conversation[1:], tools_used
+            return f"Safar AI service error ({exc.status_code}). Please try again shortly.", conversation[1:], tools_used
         except OpenAIError:
             return (
-                "Safar AI se abhi connect nahi ho pa raha. API key aur connection check karo.",
+                "Could not connect to Safar AI. Please check your API key and connection.",
                 conversation[1:],
                 tools_used,
             )
@@ -314,7 +314,7 @@ def run_agent(messages: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]]
         message = response.choices[0].message
         if not message.tool_calls:
             answer = check_output(
-                message.content or "Safar AI ko abhi jawab nahi mila. Dobara try karo."
+                message.content or "Safar AI could not generate a response. Please try again."
             )
             conversation.append({"role": "assistant", "content": answer})
             return answer, conversation[1:], tools_used
@@ -341,7 +341,7 @@ def run_agent(messages: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]]
                 }
             )
     return (
-        "Search complete ho gayi, lekin final jawab nahi mila. Thodi der baad dobara poochho.",
+        "Search completed, but no final response was generated. Please try again.",
         conversation[1:],
         tools_used,
     )

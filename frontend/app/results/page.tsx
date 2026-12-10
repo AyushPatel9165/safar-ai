@@ -26,7 +26,7 @@ import type {
   TravelMode,
 } from "@/lib/types";
 
-type TimeSlot = "subah" | "dopahar" | "shaam" | "raat";
+type TimeSlot = "morning" | "afternoon" | "evening" | "night";
 type SortBy = "cheapest" | "fastest" | "earliest" | "rating" | "stars";
 
 function offsetIso(days: number): string {
@@ -40,9 +40,9 @@ function matchesTimeSlot(timeStr: string | undefined, slots: TimeSlot[]): boolea
   const mins = extractMinutes(timeStr);
   const hour = Math.floor(mins / 60);
   return slots.some((slot) => {
-    if (slot === "subah") return hour >= 5 && hour < 12;
-    if (slot === "dopahar") return hour >= 12 && hour < 17;
-    if (slot === "shaam") return hour >= 17 && hour < 21;
+    if (slot === "morning") return hour >= 5 && hour < 12;
+    if (slot === "afternoon") return hour >= 12 && hour < 17;
+    if (slot === "evening") return hour >= 17 && hour < 21;
     return hour >= 21 || hour < 5;
   });
 }
@@ -96,20 +96,26 @@ function ResultsContent() {
   }, []);
 
   useEffect(() => {
-    setEffectiveDate(dateParam || offsetIso(1));
-    setEffectiveCheckIn(checkInParam || offsetIso(1));
-    setEffectiveCheckOut(checkOutParam || offsetIso(3));
+    const id = setTimeout(() => {
+      setEffectiveDate(dateParam || offsetIso(1));
+      setEffectiveCheckIn(checkInParam || offsetIso(1));
+      setEffectiveCheckOut(checkOutParam || offsetIso(3));
+    }, 0);
+    return () => clearTimeout(id);
   }, [dateParam, checkInParam, checkOutParam]);
 
   useEffect(() => {
-    setSelectedCategories([]);
-    setStopsFilter("all");
-    setTimeSlots([]);
-    setMinStars(0);
-    setSelectedAmenities([]);
-    setFreeCancelOnly(false);
-    setSortBy("cheapest");
-    setMaxPrice(mode === "flights" ? 25000 : mode === "hotels" ? 8000 : 3500);
+    const id = setTimeout(() => {
+      setSelectedCategories([]);
+      setStopsFilter("all");
+      setTimeSlots([]);
+      setMinStars(0);
+      setSelectedAmenities([]);
+      setFreeCancelOnly(false);
+      setSortBy("cheapest");
+      setMaxPrice(mode === "flights" ? 25000 : mode === "hotels" ? 8000 : 3500);
+    }, 0);
+    return () => clearTimeout(id);
   }, [mode]);
 
   useEffect(() => {
@@ -180,7 +186,7 @@ function ResultsContent() {
         }
       } catch (err) {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Data load nahi ho paya.");
+          setError(err instanceof Error ? err.message : "Could not load results.");
         }
       } finally {
         if (!cancelled) setLoading(false);
@@ -359,6 +365,7 @@ function ResultsContent() {
       <div className="bg-blue-950 py-5">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SearchCard
+            key={mode}
             compact
             initialMode={mode}
             initialFrom={fromCity}
@@ -476,10 +483,10 @@ function ResultsContent() {
                   <div className="mt-2 grid grid-cols-2 gap-2">
                     {(
                       [
-                        ["subah", "Subah (5-12)"],
-                        ["dopahar", "Dopahar (12-5)"],
-                        ["shaam", "Shaam (5-9)"],
-                        ["raat", "Raat (9-5)"],
+                        ["morning", "Morning (5 AM - 12 PM)"],
+                        ["afternoon", "Afternoon (12 - 5 PM)"],
+                        ["evening", "Evening (5 - 9 PM)"],
+                        ["night", "Night (9 PM - 5 AM)"],
                       ] as [TimeSlot, string][]
                     ).map(([slot, label]) => {
                       const active = timeSlots.includes(slot);
@@ -562,10 +569,10 @@ function ResultsContent() {
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-bold text-amber-900">
               <span>
                 {mode === "flights"
-                  ? "Flight data Duffel test mode ka hai"
+                  ? "Flight data is from Duffel test mode"
                   : "Sample data"}
               </span>
-              <span>{resultCount} options mile</span>
+              <span>{resultCount} options found</span>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -626,10 +633,10 @@ function ResultsContent() {
             {!loading && !error && resultCount === 0 && (
               <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
                 <p className="text-base font-bold text-slate-800">
-                  {emptyMessage || "Koi option nahi mila."}
+                  {emptyMessage || "No options found."}
                 </p>
                 <p className="mt-1 text-sm text-slate-500">
-                  Filters reset karke ya dusri date try karke dekho.
+                  Try resetting filters or picking a different date.
                 </p>
               </div>
             )}
@@ -832,7 +839,7 @@ export default function ResultsPage() {
     <Suspense
       fallback={
         <div className="mx-auto max-w-6xl p-8 text-sm text-slate-500">
-          Results load ho rahe hain...
+          Loading results...
         </div>
       }
     >

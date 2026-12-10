@@ -13,25 +13,25 @@ def submit_prompt(prompt: str) -> None:
     st.session_state.messages.append({"role": "user", "content": prompt})
     tools_used: list[str] = []
     try:
-        with st.spinner("Safar AI options dhoondh raha hai..."):
+        with st.spinner("Safar AI is searching options..."):
             clean_history = [
                 {"role": m["role"], "content": m["content"]}
                 for m in st.session_state.messages
             ]
             answer, _, tools_used = run_agent(clean_history)
     except Exception:
-        answer = "Kuch gadbad ho gayi. Thodi der baad dobara try karo."
+        answer = "Something went wrong. Please try again shortly."
     st.session_state.messages.append(
         {"role": "assistant", "content": answer, "tools_used": tools_used}
     )
 
 
 with st.sidebar:
-    st.header("Try karke dekho")
+    st.header("Try asking")
     examples = [
-        "Kal Bhopal se Delhi ki flight dhoondo",
-        "Parson Indore se Mumbai train options dikhao",
-        "Bhopal se Pune ka sabse sasta option dhoondo",
+        "Find flights from Bhopal to Delhi tomorrow",
+        "Show trains from Indore to Mumbai day after tomorrow",
+        "Find the cheapest option from Bhopal to Pune",
     ]
     for index, example in enumerate(examples):
         if st.button(example, key=f"example_{index}", use_container_width=True):
@@ -45,7 +45,7 @@ for message in st.session_state.messages:
                 st.write(", ".join(message["tools_used"]))
 
 pending_prompt = st.session_state.pop("pending_prompt", None)
-prompt = pending_prompt or st.chat_input("Kahan aur kab jaana hai?")
+prompt = pending_prompt or st.chat_input("Where and when would you like to travel?")
 if prompt:
     submit_prompt(prompt)
     st.rerun()

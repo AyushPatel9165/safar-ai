@@ -35,12 +35,12 @@ def mask_pii(text: str) -> str:
 
 def check_input(text: str) -> tuple[bool, str]:
     if not isinstance(text, str) or not text.strip():
-        return False, "Kripya apna travel sawal likho."
+        return False, "Please enter your travel question."
     if len(text) > MAX_INPUT_LENGTH:
-        return False, "Message bahut lamba hai. 2000 characters ke andar likho."
+        return False, "Message is too long. Please keep it under 2000 characters."
     for pattern in INJECTION_PATTERNS:
         if pattern.search(text):
-            return False, "Ye request allowed nahi hai. Sirf travel se jude sawal poochho."
+            return False, "This request is not allowed. Please ask travel-related questions only."
     return True, ""
 
 

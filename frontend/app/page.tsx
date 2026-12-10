@@ -1,27 +1,28 @@
 import Link from "next/link";
 import { Compass, ExternalLink, SlidersHorizontal, Sparkles } from "lucide-react";
+import { SpeakYourTrip } from "@/components/FloatingChat";
 import { SearchCard } from "@/components/SearchCard";
 
 export default function HomePage() {
   const features = [
     {
-      title: "AI se smart search",
-      desc: "Ek Hinglish prompt likho aur flights, trains, buses ek saath compare karo.",
+      title: "Smart AI search",
+      desc: "Type one prompt and compare flights, trains, and buses together.",
       Icon: Sparkles,
     },
     {
-      title: "Filters bina jhanjhat",
-      desc: "Price slider, time slots aur class filters se seconds me sahi option pao.",
+      title: "Effortless filters",
+      desc: "Find the right option in seconds with price, time, and class filters.",
       Icon: SlidersHorizontal,
     },
     {
-      title: "City guides built-in",
-      desc: "Ghoomne ki jagah, khana aur local transport tips AI Assistant se poochho.",
+      title: "Built-in city guides",
+      desc: "Ask the AI Assistant for sightseeing, food, and local transport tips.",
       Icon: Compass,
     },
     {
       title: "Direct booking links",
-      desc: "Trains ke liye IRCTC aur buses ke liye redBus ke direct redirect links.",
+      desc: "Direct redirect links to IRCTC for trains and redBus for buses.",
       Icon: ExternalLink,
     },
   ];
@@ -38,16 +39,17 @@ export default function HomePage() {
       <section className="bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 pb-24 pt-12 text-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
-            Safar AI ke saath apna agla safar plan karo
+            Plan your next trip with Safar AI
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-blue-100 sm:text-base">
-            Flights, trains aur buses ek hi jagah compare karo — ya neeche right
-            me AI Assistant se seedhe baat karo.
+            Compare flights, trains, buses, and hotels in one place — or talk to
+            the AI Assistant in the bottom right.
           </p>
         </div>
       </section>
 
       <section className="mx-auto -mt-16 max-w-6xl px-4 sm:px-6">
+        <SpeakYourTrip />
         <SearchCard />
       </section>
 
@@ -81,7 +83,7 @@ export default function HomePage() {
                 {route.tag}
               </span>
               <p className="mt-2 font-bold text-slate-900">{route.label}</p>
-              <p className="mt-1 text-xs text-slate-500">Options dekho →</p>
+              <p className="mt-1 text-xs text-slate-500">View options →</p>
             </Link>
           ))}
         </div>

@@ -47,11 +47,11 @@ export function BookingModal({
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!confirmed) {
-      setError("Kripya test/demo booking confirm karein.");
+      setError("Please confirm the test/demo booking.");
       return;
     }
     if (isFlight && (!givenName.trim() || !familyName.trim() || !email.trim())) {
-      setError("First name, Last name aur Email zaroori hain.");
+      setError("First name, Last name, and Email are required.");
       return;
     }
     setError("");
@@ -88,7 +88,7 @@ export function BookingModal({
       onClose();
       router.push(`/booking/confirmed?${params.toString()}`);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Booking fail ho gayi.");
+      setError(err instanceof Error ? err.message : "Booking failed.");
     } finally {
       setSubmitting(false);
     }
@@ -211,7 +211,7 @@ export function BookingModal({
               className="accent-blue-900"
             />
             <span>
-              Main confirm karta hoon (sirf test/demo booking, koi asli payment nahi)
+              I confirm this is a test/demo booking (no real payment).
             </span>
           </label>
 

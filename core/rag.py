@@ -56,14 +56,14 @@ def search_guides(
     query: str, city: str | None = None, k: int = 3
 ) -> dict[str, Any]:
     if not isinstance(query, str) or not query.strip():
-        return {"error": "Guide search ke liye query likho."}
+        return {"error": "Please enter a search query for city guides."}
     if not isinstance(k, int) or k < 1:
-        return {"error": "k positive integer hona chahiye."}
+        return {"error": "k must be a positive integer."}
 
     client = chromadb.PersistentClient(path=str(CHROMA_DIR))
     collection = client.get_or_create_collection(name=COLLECTION_NAME)
     if collection.count() == 0:
-        return {"error": "Guide index khaali hai. Pehle python build_index.py chalao."}
+        return {"error": "Guide index is empty. Run python build_index.py first."}
 
     where = {"city": city.strip().title()} if city and city.strip() else None
     matches = collection.query(
