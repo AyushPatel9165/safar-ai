@@ -236,11 +236,19 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
             else "Please tell me the " + ", ".join(missing_labels) + "."
         )
     else:
-        answer = (
-            "Aapke trip ki summary neeche hai. Provider page ke liye pre-filled link verify nahi hua, isliye wahan details bharni pad sakti hain."
-            if hinglish
-            else "Here is your trip summary. The provider page does not have a verified pre-filled search link, so you may need to enter the trip details there."
-        )
+        prefilled = bool(links) and all(link["prefilled"] for link in links)
+        if hinglish:
+            answer = (
+                "Aapke trip ki summary neeche hai. Route aur date provider page par pre-filled hain."
+                if prefilled
+                else "Aapke trip ki summary neeche hai. Provider page ke liye pre-filled link verify nahi hua, isliye wahan details bharni pad sakti hain."
+            )
+        else:
+            answer = (
+                "Here is your trip summary. The route and date are pre-filled on the provider page."
+                if prefilled
+                else "Here is your trip summary. The provider page does not have a verified pre-filled search link, so you may need to enter the trip details there."
+            )
 
     date_text = request.get("date")
     copy_text = " → ".join(

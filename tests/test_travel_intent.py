@@ -158,6 +158,11 @@ class TravelIntentSessionTests(unittest.TestCase):
             [link["provider"] for link in response["travel_search"]["providers"]],
             ["redbus"],
         )
+        self.assertTrue(response["travel_search"]["providers"][0]["prefilled"])
+        self.assertIn(
+            "Route aur date provider page par pre-filled hain.",
+            response["answer"],
+        )
         self.assertNotIn("Which bus provider", response["answer"])
 
     def test_irctc_implies_train_provider(self) -> None:
@@ -175,6 +180,8 @@ class TravelIntentSessionTests(unittest.TestCase):
             [link["provider"] for link in response["travel_search"]["providers"]],
             ["irctc"],
         )
+        self.assertFalse(response["travel_search"]["providers"][0]["prefilled"])
+        self.assertIn("pre-filled link verify nahi hua", response["answer"])
         self.assertIn(
             "11-12-2026 | BPL → INDB",
             response["travel_search"]["providers"][0]["copy_text"],
