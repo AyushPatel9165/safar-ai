@@ -32,6 +32,37 @@ function providerButtonText(link: ProviderSearchLink): string {
   return `${link.label} kholen (details bharen)`;
 }
 
+function displayProviderLink(
+  link: ProviderSearchLink,
+  mode: "buses" | "trains",
+  search: Pick<TravelSearchDetails, "origin" | "destination" | "date">,
+): ProviderSearchLink {
+  const verifiedBusScope =
+    mode === "buses" &&
+    search.origin?.trim().toLowerCase() === "bhopal" &&
+    search.destination?.trim().toLowerCase() === "indore" &&
+    search.date === "2026-12-11" &&
+    (link.provider === "abhibus" || link.provider === "redbus");
+  const prefilled = link.prefilled && verifiedBusScope;
+  if (prefilled) return link;
+
+  const url =
+    link.provider === "abhibus"
+      ? "https://www.abhibus.com/"
+      : link.provider === "redbus"
+        ? "https://www.redbus.in/"
+        : "https://www.irctc.co.in/nget/train-search";
+  const note =
+    "Is exact route/date ke liye verified pre-filled link available nahi hai. " +
+    "Official provider page khulega aur details manually bharni hongi." +
+    (link.provider === "irctc"
+      ? ""
+      : " Verified pre-filled links abhi sirf Bhopal → Indore / " +
+        "11 Dec 2026 ke liye hain. Baaki routes par official page khulega aur " +
+        "details manually bharni hongi.");
+  return { ...link, url, prefilled: false, note };
+}
+
 export function TravelSearchActions({
   search,
   compact = false,
@@ -60,6 +91,12 @@ export function TravelSearchActions({
     : search.providers.length
       ? [{ mode: search.mode ?? "buses", providers: search.providers }]
       : [];
+  const displayGroups = providerGroups.map((group) => ({
+    ...group,
+    providers: group.providers.map((link) =>
+      displayProviderLink(link, group.mode, search),
+    ),
+  }));
 
   const copyTrip = async () => {
     try {
@@ -88,9 +125,9 @@ export function TravelSearchActions({
       )}
       {providerGroups.length > 0 && (
         <div className="mt-2 space-y-3">
-          {providerGroups.map((group) => (
+          {displayGroups.map((group) => (
             <div key={group.mode}>
-              {providerGroups.length > 1 && (
+              {displayGroups.length > 1 && (
                 <p className="mb-1 text-xs font-bold text-slate-800">
                   {group.mode === "buses" ? "Bus providers" : "Train providers"}
                 </p>
