@@ -193,6 +193,20 @@ class TravelIntentSessionTests(unittest.TestCase):
                 self.assertEqual(response["travel_search"]["missing_fields"], ["date"])
                 self.assertIn("date", response["answer"])
 
+    def test_free_form_routes_accept_unlisted_cities_and_from_to_syntax(self) -> None:
+        cases = (
+            ("Nashik se Mysuru bus 12 Dec 2026", "Nashik", "Mysuru"),
+            ("Bhopal se Mumbai bus 12 Dec 2026", "Bhopal", "Mumbai"),
+            ("Indore se Pune train 14/12/2026", "Indore", "Pune"),
+            ("from Nashik to Mysuru bus 12 Dec 2026", "Nashik", "Mysuru"),
+        )
+        for message, origin, destination in cases:
+            with self.subTest(message=message):
+                request = update_travel_request(None, message, today=self.today)
+                self.assertIsNotNone(request)
+                self.assertEqual(request["origin"], origin)
+                self.assertEqual(request["destination"], destination)
+
     def test_unsupported_flight_request_does_not_ask_for_a_date(self) -> None:
         request = update_travel_request(
             None,
@@ -244,12 +258,21 @@ class TravelIntentSessionTests(unittest.TestCase):
         unverified = build_travel_search_response(unverified_request)
         for link in unverified["travel_search"]["providers"]:
             self.assertFalse(link["prefilled"])
-            self.assertIn("auto-fill nahi hota", link["note"])
-            self.assertIn("Bhopal-Indore", link["note"])
+            self.assertIn(
+                "Is exact route/date ke liye verified pre-filled link available nahi hai",
+                link["note"],
+            )
+            self.assertIn("Bhopal → Indore / 11 Dec 2026", link["note"])
+            self.assertEqual(
+                link["url"],
+                "https://www.abhibus.com/"
+                if link["provider"] == "abhibus"
+                else "https://www.redbus.in/",
+            )
 
         verified_request = update_travel_request(
             None,
-            "Bhopal se Indore bus 12 Dec 2026",
+            "Bhopal se Indore bus 11 Dec 2026",
             today=self.today,
         )
         self.assertIsNotNone(verified_request)
@@ -257,6 +280,55 @@ class TravelIntentSessionTests(unittest.TestCase):
         for link in verified["travel_search"]["providers"]:
             self.assertTrue(link["prefilled"])
             self.assertIn("auto-filled hain", link["note"])
+
+    def test_free_form_city_names_use_manual_provider_homepages(self) -> None:
+        request = update_travel_request(
+            None,
+            "Nashik se Mysuru bus 12 Dec 2026",
+            today=self.today,
+        )
+        self.assertIsNotNone(request)
+        self.assertEqual(request["origin"], "Nashik")
+        self.assertEqual(request["destination"], "Mysuru")
+        response = build_travel_search_response(request)
+        self.assertEqual(response["travel_search"]["status"], "choose_provider")
+        links = response["travel_search"]["providers"]
+        self.assertEqual([link["prefilled"] for link in links], [False, False])
+        self.assertEqual(
+            [link["url"] for link in links],
+            ["https://www.abhibus.com/", "https://www.redbus.in/"],
+        )
+        self.assertTrue(
+            all(
+                "details manually bharni hongi" in link["note"]
+                for link in links
+            )
+        )
+
+    def test_prefilled_chat_links_are_limited_to_verified_route_and_date(self) -> None:
+        for provider in ("AbhiBus", "redBus"):
+            with self.subTest(provider=provider):
+                request = update_travel_request(
+                    None,
+                    f"Bhopal se Indore bus 11 Dec 2026 {provider}",
+                    today=self.today,
+                )
+                self.assertIsNotNone(request)
+                links = build_travel_search_response(request)["travel_search"][
+                    "providers"
+                ]
+                self.assertEqual(len(links), 1)
+                self.assertTrue(links[0]["prefilled"])
+
+        request = update_travel_request(
+            None,
+            "Bhopal se Indore bus 1 Feb 2027 redBus",
+            today=self.today,
+        )
+        self.assertIsNotNone(request)
+        link = build_travel_search_response(request)["travel_search"]["providers"][0]
+        self.assertFalse(link["prefilled"])
+        self.assertEqual(link["url"], "https://www.redbus.in/")
 
     def test_numeric_date_formats_and_relative_date_aliases(self) -> None:
         cases = (
@@ -408,7 +480,11 @@ class TravelIntentSessionTests(unittest.TestCase):
                 )
                 self.assertEqual(links[0]["prefilled"], expected_prefilled)
                 self.assertIn(
-                    "auto-filled hain" if expected_prefilled else "auto-fill nahi hota",
+                    (
+                        "auto-filled hain"
+                        if expected_prefilled
+                        else "verified pre-filled link available nahi hai"
+                    ),
                     links[0]["note"],
                 )
 

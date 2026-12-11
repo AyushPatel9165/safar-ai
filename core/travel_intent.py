@@ -179,6 +179,59 @@ def _cities_in_message(text: str) -> list[tuple[int, str]]:
     return selected
 
 
+def _free_form_route_from_message(text: str) -> list[tuple[int, str]]:
+    if not re.search(
+        r"\b(bus|busse|buses|train|trainse|trains|rail|irctc|ticket|tickets|"
+        r"journey|travel|trip|safar|jana|jaana|flight|hotel|car|cab)\b",
+        text,
+        re.IGNORECASE,
+    ):
+        return []
+
+    month_pattern = "|".join(sorted(MONTHS, key=len, reverse=True))
+    end_marker = (
+        r"(?:bus|busse|buses|train|trainse|trains|rail|railway|railways|irctc|"
+        r"flight|flights|hotel|hotels|car|cars|cab|cabs|taxi|taxis|"
+        r"ticket|tickets|journey|travel|trip|safar|jana|jaana|"
+        r"today|aaj|aj|tomorrow|tmrw|kal|cal|kl|kall|parso|parson|pso|"
+        + month_pattern
+        + r"|\d{1,2}|20\d{2}-\d{2}-\d{2})"
+    )
+    patterns = (
+        re.compile(
+            rf"(?P<origin>[A-Za-z][A-Za-z .'-]*?)\s+se\s+"
+            rf"(?P<destination>[A-Za-z][A-Za-z .'-]*?)"
+            rf"(?=\s+{end_marker}\b|$)",
+            re.IGNORECASE,
+        ),
+        re.compile(
+            rf"\bfrom\s+(?P<origin>[A-Za-z][A-Za-z .'-]*?)\s+to\s+"
+            rf"(?P<destination>[A-Za-z][A-Za-z .'-]*?)"
+            rf"(?=\s+{end_marker}\b|$)",
+            re.IGNORECASE,
+        ),
+    )
+    for pattern in patterns:
+        match = pattern.search(text)
+        if not match:
+            continue
+        origin = re.sub(
+            r"^(?:(?:please|mujhe|find|search|show|book|ticket|tickets|"
+            r"route|trip|travel|safar)\s+)+",
+            "",
+            match.group("origin").strip(),
+            flags=re.IGNORECASE,
+        ).strip(" ,.-")
+        destination = match.group("destination").strip(" ,.-")
+        if not origin or not destination:
+            continue
+        return [
+            (match.start("origin"), origin.title()),
+            (match.start("destination"), destination.title()),
+        ]
+    return []
+
+
 def _provider_from_message(text: str) -> str | None:
     if re.search(r"\bir\s*ctc\b", text, re.IGNORECASE):
         return "irctc"
@@ -242,6 +295,10 @@ def update_travel_request(
         )
     )
     travel_date = _parse_date_from_message(message, today)
+    if len(cities) < 2:
+        free_form_cities = _free_form_route_from_message(message)
+        if len(free_form_cities) == 2:
+            cities = free_form_cities
     day_only = _day_only_from_message(message) if travel_date is None else None
     if day_only is not None and existing:
         if existing.get("date"):
@@ -429,6 +486,33 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
             links = [link for link in links if link["provider"] == provider]
         if links:
             providers_group.append({"mode": mode, "providers": links})
+
+    verified_bus_link_scope = (
+        str(request.get("origin", "")).strip().casefold() == "bhopal"
+        and str(request.get("destination", "")).strip().casefold() == "indore"
+        and request.get("date") == "2026-12-11"
+    )
+    for link in links:
+        if link["provider"] == "irctc":
+            link["prefilled"] = False
+        elif not verified_bus_link_scope:
+            link["prefilled"] = False
+            link["url"] = (
+                "https://www.abhibus.com/"
+                if link["provider"] == "abhibus"
+                else "https://www.redbus.in/"
+            )
+        if not link["prefilled"]:
+            link["note"] = (
+                "Is exact route/date ke liye verified pre-filled link available nahi hai. "
+                "Official provider page khulega aur details manually bharni hongi."
+            )
+            if link["provider"] in {"abhibus", "redbus"}:
+                link["note"] += (
+                    " Verified pre-filled links abhi sirf Bhopal → Indore / "
+                    "11 Dec 2026 ke liye hain. Baaki routes par official page "
+                    "khulega aur details manually bharni hongi."
+                )
 
     hinglish = request.get("language") == "hinglish"
     if provider_mismatch:
