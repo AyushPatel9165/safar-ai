@@ -47,7 +47,7 @@ def _parse_date_from_message(text: str, today: date) -> str | None:
             return None
 
     numeric_match = re.search(
-        r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{2}|\d{4})\b", text
+        r"\b(\d{1,2})[\s./-]+(\d{1,2})[\s./-]+(\d{2}|\d{4})\b", text
     )
     if numeric_match:
         day_number, month_number, year_number = numeric_match.groups()
@@ -200,6 +200,10 @@ def _mode_from_message(text: str) -> str | None:
 def _unsupported_mode_from_message(text: str) -> str | None:
     if re.search(r"\b(flight|flights|airplane)\b", text, re.IGNORECASE):
         return "flights"
+    if re.search(r"\b(hotel|hotels)\b", text, re.IGNORECASE):
+        return "hotels"
+    if re.search(r"\b(car|cars|cab|cabs|taxi|taxis)\b", text, re.IGNORECASE):
+        return "cars"
     return None
 
 
@@ -214,6 +218,21 @@ def update_travel_request(
     provider = _provider_from_message(message)
     mode = _mode_from_message(message)
     unsupported_mode = _unsupported_mode_from_message(message)
+    provider_mode = (
+        "trains" if provider == "irctc" else "buses" if provider else None
+    )
+    mentions_buses = bool(re.search(r"\b(bus|buses)\b", message, re.IGNORECASE))
+    mentions_trains = bool(
+        re.search(r"\b(train|trains|rail|railway|railways|irctc)\b", message, re.IGNORECASE)
+    )
+    provider_mismatch = bool(
+        provider
+        and provider_mode
+        and (
+            (mentions_buses and mentions_trains)
+            or (mode and mode != provider_mode)
+        )
+    )
     travel_date = _parse_date_from_message(message, today)
     day_only = _day_only_from_message(message) if travel_date is None else None
     if day_only is not None and existing:
@@ -261,6 +280,7 @@ def update_travel_request(
         "mode": None,
         "provider": None,
         "unsupported_mode": None,
+        "provider_mismatch": None,
         "date_source": None,
         "both_modes": False,
         "date_needs_month": None,
@@ -296,22 +316,33 @@ def update_travel_request(
     if mode:
         updated["mode"] = mode
         updated["unsupported_mode"] = None
+        updated["provider_mismatch"] = None
         updated["both_modes"] = False
-    if provider:
+    if provider and not provider_mismatch:
         updated["provider"] = provider
-        updated["mode"] = "trains" if provider == "irctc" else "buses"
+        updated["mode"] = provider_mode
         updated["unsupported_mode"] = None
+        updated["provider_mismatch"] = None
         updated["both_modes"] = False
+    if provider_mismatch:
+        updated["provider"] = None
+        updated["provider_mismatch"] = {
+            "provider": provider,
+            "mode": mode,
+        }
     if asks_for_both and not mode and not (existing and existing.get("mode")):
         updated["both_modes"] = True
     if unsupported_mode:
         updated["mode"] = None
         updated["provider"] = None
         updated["unsupported_mode"] = unsupported_mode
+        updated["provider_mismatch"] = None
         updated["both_modes"] = False
     if language:
         updated["language"] = language
-    if updated["mode"] == "trains":
+    if provider_mismatch:
+        updated["provider"] = None
+    elif updated["mode"] == "trains":
         updated["provider"] = "irctc"
     elif updated["provider"] == "irctc":
         updated["provider"] = None
@@ -323,6 +354,7 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
     mode = request.get("mode")
     provider = request.get("provider")
     unsupported_mode = request.get("unsupported_mode")
+    provider_mismatch = request.get("provider_mismatch")
     both_modes = bool(request.get("both_modes")) and not mode
     missing = [
         key
@@ -333,6 +365,8 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
         missing.append("mode")
     if unsupported_mode:
         status = "unsupported_mode"
+    elif provider_mismatch:
+        status = "choose_mode"
     elif request.get("date_needs_month") is not None and missing == ["date"]:
         status = "need_month"
     elif both_modes and missing:
@@ -350,14 +384,36 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
 
     links: list[dict[str, Any]] = []
     providers_group: list[dict[str, Any]] = []
-    if not missing and not unsupported_mode and both_modes:
+    if (
+        not unsupported_mode
+        and not provider_mismatch
+        and both_modes
+        and request.get("origin")
+        and request.get("destination")
+    ):
         for group_mode in ("buses", "trains"):
-            group_links = build_provider_search_links(
-                request["origin"], request["destination"], request["date"], group_mode
-            )
+            if request.get("date"):
+                group_links = build_provider_search_links(
+                    request["origin"],
+                    request["destination"],
+                    request["date"],
+                    group_mode,
+                )
+            else:
+                group_links = build_provider_search_links(
+                    "Unknown origin",
+                    "Unknown destination",
+                    datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat(),
+                    group_mode,
+                )
+                route_text = " → ".join(
+                    (request["origin"], request["destination"])
+                )
+                for link in group_links:
+                    link["copy_text"] = route_text
             providers_group.append({"mode": group_mode, "providers": group_links})
             links.extend(group_links)
-    elif not missing and not unsupported_mode:
+    elif not missing and not unsupported_mode and not provider_mismatch:
         links = build_provider_search_links(
             request["origin"], request["destination"], request["date"], mode
         )
@@ -367,7 +423,19 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
             providers_group.append({"mode": mode, "providers": links})
 
     hinglish = request.get("language") == "hinglish"
-    if status == "choose_mode":
+    if provider_mismatch:
+        mismatch = provider_mismatch
+        provider_label = {
+            "abhibus": "AbhiBus",
+            "redbus": "redBus",
+            "irctc": "IRCTC",
+        }[mismatch["provider"]]
+        provider_mode_label = "train" if mismatch["provider"] == "irctc" else "bus"
+        answer = (
+            f"{provider_label} {provider_mode_label} ke liye hai, "
+            "lekin aapne doosra mode bola. Bus ya train?"
+        )
+    elif status == "choose_mode":
         answer = (
             "Bus ya train? Aap dono ke liye alag providers dikhata hun."
             if hinglish
@@ -388,10 +456,17 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
             "(e.g. 13 December 2026)"
         )
     elif status == "unsupported_mode":
+        unsupported_label = {
+            "flights": "flight",
+            "hotels": "hotel",
+            "cars": "car",
+        }[unsupported_mode]
         answer = (
-            "Abhi main bus ya train tickets dhoondh sakta hun; flight search supported nahi hai."
+            f"Abhi main bus ya train tickets dhoondh sakta hun; "
+            f"{unsupported_label} search supported nahi hai."
             if hinglish
-            else "I can currently search bus or train tickets; flight search is not supported."
+            else f"I can currently search bus or train tickets; "
+            f"{unsupported_label} search is not supported."
         )
     elif status == "choose_provider":
         answer = (
