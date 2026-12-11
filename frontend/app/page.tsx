@@ -7,7 +7,7 @@ export default function HomePage() {
   const features = [
     {
       title: "Smart AI search",
-      desc: "Type one prompt and compare flights, trains, and buses together.",
+      desc: "Ask Safar AI to find bus and train providers from one prompt.",
       Icon: Sparkles,
     },
     {
@@ -17,7 +17,7 @@ export default function HomePage() {
     },
     {
       title: "Built-in city guides",
-      desc: "Ask the AI Assistant for sightseeing, food, and local transport tips.",
+      desc: "Explore sightseeing, food, and local transport tips in our city guides.",
       Icon: Compass,
     },
     {
@@ -28,10 +28,10 @@ export default function HomePage() {
   ];
 
   const quickRoutes = [
-    { label: "Bhopal → Delhi", mode: "flights", from: "Bhopal", to: "Delhi", tag: "Flights" },
+    { label: "Bhopal → Delhi", mode: "flights", from: "Bhopal", to: "Delhi", tag: "Flights · Sample / Coming soon" },
     { label: "Indore → Mumbai", mode: "trains", from: "Indore", to: "Mumbai", tag: "Trains" },
     { label: "Pune → Mumbai", mode: "buses", from: "Pune", to: "Mumbai", tag: "Buses" },
-    { label: "Delhi → Bangalore", mode: "flights", from: "Delhi", to: "Bangalore", tag: "Flights" },
+    { label: "Delhi → Bangalore", mode: "flights", from: "Delhi", to: "Bangalore", tag: "Flights · Sample / Coming soon" },
   ];
 
   return (
@@ -42,7 +42,7 @@ export default function HomePage() {
             Plan your next trip with Safar AI
           </h1>
           <p className="mt-2 max-w-3xl text-balance text-sm text-blue-100 sm:text-base">
-            Compare flights, trains, buses and hotels in one place, or ask the AI Assistant.
+            Search flights, trains, buses, and hotels, or ask the AI Assistant about bus and train providers.
           </p>
           <div className="mt-6">
             <SpeakYourTrip />

@@ -196,7 +196,7 @@ export function SpeakYourTrip() {
             Speak your trip
           </h2>
           <p className="mt-0.5 text-xs text-white">
-            Try: Flights from Bhopal to Delhi tomorrow morning
+            Try: Bhopal se Indore bus 11 Dec 2026
           </p>
           <p className="mt-1 text-[11px] text-blue-100/90">
             Voice is processed by your browser&apos;s speech service.
@@ -249,8 +249,7 @@ export function SpeakYourTrip() {
 
 const INITIAL_CHAT_MESSAGE: ChatMessage = {
   role: "assistant",
-  content:
-    "Hello! I am Safar AI. Ask me about flights, trains, buses, hotels, or city guides.",
+  content: "Hello! I am Safar AI. I can help with bus and train searches. Flight/hotel chat support coming soon.",
 };
 
 export function FloatingChat() {
@@ -542,7 +541,7 @@ export function FloatingChat() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Flights from Bhopal to Delhi tomorrow..."
+              placeholder="Bhopal se Indore bus 11 Dec 2026"
               aria-label="Ask Safar AI"
               className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-800 focus:outline-none"
             />
