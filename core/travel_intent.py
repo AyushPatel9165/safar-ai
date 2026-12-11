@@ -190,9 +190,13 @@ def _provider_from_message(text: str) -> str | None:
 
 
 def _mode_from_message(text: str) -> str | None:
-    if re.search(r"\b(train|trains|rail|railway|railways|irctc)\b", text, re.IGNORECASE):
+    if re.search(
+        r"\b(train|trainse|trains|rail|railway|railways|irctc)\b",
+        text,
+        re.IGNORECASE,
+    ):
         return "trains"
-    if re.search(r"\b(bus|buses)\b", text, re.IGNORECASE):
+    if re.search(r"\b(bus|busse|buses)\b", text, re.IGNORECASE):
         return "buses"
     return None
 
@@ -221,9 +225,13 @@ def update_travel_request(
     provider_mode = (
         "trains" if provider == "irctc" else "buses" if provider else None
     )
-    mentions_buses = bool(re.search(r"\b(bus|buses)\b", message, re.IGNORECASE))
+    mentions_buses = bool(re.search(r"\b(bus|busse|buses)\b", message, re.IGNORECASE))
     mentions_trains = bool(
-        re.search(r"\b(train|trains|rail|railway|railways|irctc)\b", message, re.IGNORECASE)
+        re.search(
+            r"\b(train|trainse|trains|rail|railway|railways|irctc)\b",
+            message,
+            re.IGNORECASE,
+        )
     )
     provider_mismatch = bool(
         provider
@@ -493,13 +501,13 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
             answer = (
                 "Aapke trip ki summary neeche hai. Route aur date provider page par pre-filled hain."
                 if prefilled
-                else "Aapke trip ki summary neeche hai. Provider page ke liye pre-filled link verify nahi hua, isliye wahan details bharni pad sakti hain."
+                else "Is exact route/date ke liye verified pre-filled link available nahi hai. Official provider page khulega aur details manually bharni hongi."
             )
         else:
             answer = (
                 "Here is your trip summary. The route and date are pre-filled on the provider page."
                 if prefilled
-                else "Here is your trip summary. The provider page does not have a verified pre-filled search link, so you may need to enter the trip details there."
+                else "No verified pre-filled link is available for this exact route/date. The official provider page will open and you'll need to enter the details manually."
             )
 
     date_text = request.get("date")

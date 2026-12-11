@@ -169,6 +169,30 @@ class TravelIntentSessionTests(unittest.TestCase):
                         response["travel_search"]["providers"][0]["prefilled"]
                     )
 
+    def test_concatenated_mode_words_are_recognized(self) -> None:
+        cases = (
+            ("Bhopal se Mumbai trainse", "trains", "irctc"),
+            ("Bhopal se Mumbai busse", "buses", None),
+            ("Bhopal se Mumbai train se", "trains", "irctc"),
+            ("Bhopal se Mumbai train", "trains", "irctc"),
+            ("Bhopal se Mumbai trains", "trains", "irctc"),
+            ("Bhopal se Mumbai rail", "trains", "irctc"),
+            ("Bhopal se Mumbai bus se", "buses", None),
+            ("Bhopal se Mumbai bus", "buses", None),
+            ("Bhopal se Mumbai buses", "buses", None),
+        )
+        for message, expected_mode, expected_provider in cases:
+            with self.subTest(message=message):
+                request = update_travel_request(None, message, today=self.today)
+                self.assertIsNotNone(request)
+                response = build_travel_search_response(request)
+                self.assertEqual(response["travel_search"]["mode"], expected_mode)
+                self.assertEqual(
+                    response["travel_search"]["provider"], expected_provider
+                )
+                self.assertEqual(response["travel_search"]["missing_fields"], ["date"])
+                self.assertIn("date", response["answer"])
+
     def test_unsupported_flight_request_does_not_ask_for_a_date(self) -> None:
         request = update_travel_request(
             None,
@@ -568,7 +592,10 @@ class TravelIntentSessionTests(unittest.TestCase):
             ["irctc"],
         )
         self.assertFalse(response["travel_search"]["providers"][0]["prefilled"])
-        self.assertIn("pre-filled link verify nahi hua", response["answer"])
+        self.assertIn(
+            "Is exact route/date ke liye verified pre-filled link available nahi hai.",
+            response["answer"],
+        )
         self.assertIn(
             "11-12-2026 | BPL → INDB",
             response["travel_search"]["providers"][0]["copy_text"],
