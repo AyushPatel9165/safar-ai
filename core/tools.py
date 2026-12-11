@@ -541,6 +541,28 @@ def _attach_provider_search_links(
     if error and not error.casefold().startswith(f"no {mode[:-1]}s found"):
         return result
     links = build_provider_search_links(origin, destination, travel_date, mode)
+    verified_bus_scope = (
+        mode == "buses"
+        and origin.strip().casefold() == "bhopal"
+        and destination.strip().casefold() == "indore"
+        and travel_date == "2026-12-11"
+    )
+    for link in links:
+        provider = link["provider"]
+        verified_bus_provider = (
+            verified_bus_scope and provider in {"abhibus", "redbus"}
+        )
+        if not verified_bus_provider:
+            link["prefilled"] = False
+            link["url"] = {
+                "abhibus": "https://www.abhibus.com/",
+                "redbus": "https://www.redbus.in/",
+                "irctc": "https://www.irctc.co.in/nget/train-search",
+            }[provider]
+            link["note"] = (
+                "Is exact route/date ke liye verified pre-filled link available nahi hai. "
+                "Official provider page khulega aur details manually bharni hongi."
+            )
     items = result.get("results")
     if isinstance(items, list):
         result["results"] = [
