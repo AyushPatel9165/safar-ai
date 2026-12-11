@@ -131,7 +131,7 @@ def main() -> None:
         )
         assert provider_ids(unverified_bus) == ["abhibus"]
         assert not unverified_bus["travel_search"]["providers"][0]["prefilled"]
-        assert "auto-fill nahi hota" in unverified_bus["travel_search"]["providers"][0]["note"]
+        assert "verified pre-filled link available nahi hai" in unverified_bus["travel_search"]["providers"][0]["note"]
 
         browser.close()
 
