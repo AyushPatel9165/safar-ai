@@ -6,7 +6,13 @@ import type { ProviderSearchLink, TravelSearchDetails } from "@/lib/types";
 interface TravelSearchActionsProps {
   search: Pick<
     TravelSearchDetails,
-    "origin" | "destination" | "date" | "mode" | "providers" | "copy_text"
+    | "origin"
+    | "destination"
+    | "date"
+    | "mode"
+    | "providers"
+    | "providers_group"
+    | "copy_text"
   >;
   compact?: boolean;
 }
@@ -39,10 +45,21 @@ export function TravelSearchActions({
   const summary = [
     route,
     date,
-    search.mode === "buses" ? "Bus" : search.mode === "trains" ? "Train" : "",
+    search.mode === "buses"
+      ? "Bus"
+      : search.mode === "trains"
+        ? "Train"
+        : search.providers_group?.length === 2
+          ? "Bus + Train"
+          : "",
   ]
     .filter(Boolean)
     .join(" | ");
+  const providerGroups = search.providers_group?.length
+    ? search.providers_group
+    : search.providers.length
+      ? [{ mode: search.mode ?? "buses", providers: search.providers }]
+      : [];
 
   const copyTrip = async () => {
     try {
@@ -69,18 +86,39 @@ export function TravelSearchActions({
           {summary}
         </p>
       )}
-      {search.providers.length > 0 && (
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          {search.providers.map((link) => (
-            <a
-              key={link.provider}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg bg-blue-900 px-3 py-2 text-xs font-bold text-white transition hover:bg-blue-800"
-            >
-              {providerButtonText(link)} ↗
-            </a>
+      {providerGroups.length > 0 && (
+        <div className="mt-2 space-y-3">
+          {providerGroups.map((group) => (
+            <div key={group.mode}>
+              {providerGroups.length > 1 && (
+                <p className="mb-1 text-xs font-bold text-slate-800">
+                  {group.mode === "buses" ? "Bus providers" : "Train providers"}
+                </p>
+              )}
+              <div className="flex flex-wrap items-center gap-2">
+                {group.providers.map((link) => (
+                  <a
+                    key={link.provider}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg bg-blue-900 px-3 py-2 text-xs font-bold text-white transition hover:bg-blue-800"
+                  >
+                    {providerButtonText(link)} ↗
+                  </a>
+                ))}
+              </div>
+              {group.providers.map((link) => (
+                <p
+                  key={`${link.provider}-note`}
+                  className={`mt-2 text-[11px] leading-relaxed ${
+                    link.prefilled ? "text-slate-600" : "text-amber-800"
+                  }`}
+                >
+                  {link.note}
+                </p>
+              ))}
+            </div>
           ))}
           <button
             type="button"
@@ -91,16 +129,6 @@ export function TravelSearchActions({
           </button>
         </div>
       )}
-      {search.providers.map((link) => (
-        <p
-          key={`${link.provider}-note`}
-          className={`mt-2 text-[11px] leading-relaxed ${
-            link.prefilled ? "text-slate-600" : "text-amber-800"
-          }`}
-        >
-          {link.note}
-        </p>
-      ))}
       {copyStatus && (
         <p role="status" className="mt-1 text-[11px] text-slate-600">
           {copyStatus}

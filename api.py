@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import time
 from collections import defaultdict, deque
 from typing import Any
@@ -65,6 +66,7 @@ app.add_middleware(
 
 sessions: dict[str, list[dict[str, Any]]] = {}
 pending_travel_requests: dict[str, dict[str, Any]] = {}
+recent_travel_requests: dict[str, dict[str, Any]] = {}
 _rate_buckets: dict[str, deque[float]] = defaultdict(deque)
 
 
@@ -320,11 +322,42 @@ def chat(request: ChatRequest, http_request: Request) -> JSONResponse | ChatResp
             content={"error": "Too many requests. Please try again later."},
         )
     history = sessions.setdefault(request.session_id, [])
+    previous_travel_request = pending_travel_requests.get(request.session_id)
+    if previous_travel_request is None and re.fullmatch(
+        r"(?:dono|both|sab)(?:\s+(?:dikhao|bhejo))?|show\s+both",
+        request.message.strip(),
+        re.IGNORECASE,
+    ):
+        previous_travel_request = recent_travel_requests.get(request.session_id)
     travel_request = update_travel_request(
-        pending_travel_requests.get(request.session_id), request.message
+        previous_travel_request, request.message
     )
     if travel_request is not None:
         response = build_travel_search_response(travel_request)
+        if response["travel_search"]["status"] in {
+            "needs_details",
+            "need_month",
+            "choose_mode",
+            "choose_mode_both",
+        }:
+            repeated_prompt_count = 0
+            for previous_message in reversed(history):
+                if previous_message.get("role") != "assistant":
+                    continue
+                previous_prompt = str(previous_message.get("content", "")).split(
+                    "\nAgar help chahiye", maxsplit=1
+                )[0]
+                if previous_prompt != response["answer"]:
+                    break
+                repeated_prompt_count += 1
+            if repeated_prompt_count >= 2:
+                response["answer"] += (
+                    "\nAgar help chahiye, in formats mein se koi bhi bhejo:\n"
+                    "• 14/12/2026\n"
+                    "• 14 Dec 2026\n"
+                    "• kal / aaj / parso\n"
+                    "• 14dec"
+                )
         history.extend(
             (
                 {"role": "user", "content": request.message},
@@ -333,6 +366,7 @@ def chat(request: ChatRequest, http_request: Request) -> JSONResponse | ChatResp
         )
         if response["travel_search"]["status"] == "ready":
             pending_travel_requests.pop(request.session_id, None)
+            recent_travel_requests[request.session_id] = travel_request
         else:
             pending_travel_requests[request.session_id] = travel_request
         return ChatResponse(
@@ -347,6 +381,7 @@ def chat(request: ChatRequest, http_request: Request) -> JSONResponse | ChatResp
     if reset_session:
         sessions[request.session_id] = []
         pending_travel_requests.pop(request.session_id, None)
+        recent_travel_requests.pop(request.session_id, None)
         return ChatResponse(answer=answer, tools_used=tools_used, results=[])
     history.append({"role": "user", "content": request.message})
     history.append({"role": "assistant", "content": answer})

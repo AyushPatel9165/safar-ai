@@ -121,6 +121,234 @@ class TravelIntentSessionTests(unittest.TestCase):
     def setUp(self) -> None:
         self.today = date(2026, 12, 10)
 
+    def test_ambiguous_route_asks_bus_or_train_without_provider_links(self) -> None:
+        for message in (
+            "Mumbai se Indore ke liye ticket batao",
+            "Mumbai se Indore jana hai",
+        ):
+            with self.subTest(message=message):
+                request = update_travel_request(None, message, today=self.today)
+                self.assertIsNotNone(request)
+
+                response = build_travel_search_response(request)
+                self.assertEqual(response["travel_search"]["status"], "choose_mode")
+                self.assertIsNone(response["travel_search"]["mode"])
+                self.assertEqual(response["travel_search"]["providers"], [])
+                self.assertIn("Bus ya train?", response["answer"])
+
+    def test_explicit_bus_and_train_modes_show_their_provider_links(self) -> None:
+        cases = (
+            (
+                "Mumbai se Indore train ticket 12 Dec 2026",
+                "trains",
+                ["irctc"],
+            ),
+            (
+                "Mumbai se Indore bus ticket 12 Dec 2026",
+                "buses",
+                ["abhibus", "redbus"],
+            ),
+        )
+        for message, expected_mode, expected_providers in cases:
+            with self.subTest(message=message):
+                request = update_travel_request(None, message, today=self.today)
+                self.assertIsNotNone(request)
+                response = build_travel_search_response(request)
+                self.assertEqual(response["travel_search"]["mode"], expected_mode)
+                self.assertEqual(
+                    [
+                        link["provider"]
+                        for link in response["travel_search"]["providers"]
+                    ],
+                    expected_providers,
+                )
+                if expected_mode == "trains":
+                    self.assertFalse(
+                        response["travel_search"]["providers"][0]["prefilled"]
+                    )
+
+    def test_unsupported_flight_request_does_not_ask_for_a_date(self) -> None:
+        request = update_travel_request(
+            None,
+            "Mumbai se Indore flight bhi hai kya",
+            today=self.today,
+        )
+        self.assertIsNotNone(request)
+
+        response = build_travel_search_response(request)
+        self.assertEqual(response["travel_search"]["status"], "unsupported_mode")
+        self.assertEqual(response["travel_search"]["providers"], [])
+        self.assertNotIn("date", response["answer"].casefold())
+
+    def test_retained_date_is_disclosed_and_source_is_returned(self) -> None:
+        request = update_travel_request(
+            None, "Mumbai se Indore bus", today=self.today
+        )
+        self.assertIsNotNone(request)
+        self.assertEqual(
+            build_travel_search_response(request)["travel_search"]["status"],
+            "needs_details",
+        )
+
+        request = update_travel_request(request, "12 Dec 2026", today=self.today)
+        self.assertEqual(request["date"], "2026-12-12")
+        self.assertEqual(request["date_source"], "user_input")
+        self.assertEqual(
+            build_travel_search_response(request)["travel_search"]["status"],
+            "choose_provider",
+        )
+
+        request = update_travel_request(
+            request, "Mumbai se Delhi bus", today=self.today
+        )
+        response = build_travel_search_response(request)
+        self.assertEqual(request["date_source"], "session_retained")
+        self.assertEqual(
+            response["travel_search"]["date_source"], "session_retained"
+        )
+        self.assertIn("Pichhli session ki date use kar raha hun: 12 Dec 2026", response["answer"])
+
+    def test_provider_notes_explain_manual_and_prefilled_routes(self) -> None:
+        unverified_request = update_travel_request(
+            None,
+            "Mumbai se Indore bus 12 Dec 2026",
+            today=self.today,
+        )
+        self.assertIsNotNone(unverified_request)
+        unverified = build_travel_search_response(unverified_request)
+        for link in unverified["travel_search"]["providers"]:
+            self.assertFalse(link["prefilled"])
+            self.assertIn("auto-fill nahi hota", link["note"])
+            self.assertIn("Bhopal-Indore", link["note"])
+
+        verified_request = update_travel_request(
+            None,
+            "Bhopal se Indore bus 12 Dec 2026",
+            today=self.today,
+        )
+        self.assertIsNotNone(verified_request)
+        verified = build_travel_search_response(verified_request)
+        for link in verified["travel_search"]["providers"]:
+            self.assertTrue(link["prefilled"])
+            self.assertIn("auto-filled hain", link["note"])
+
+    def test_numeric_date_formats_and_relative_date_aliases(self) -> None:
+        cases = (
+            ("Indore se Mumbai train 14/12/2026", "2026-12-14"),
+            ("Indore se Mumbai train 14-12-2026", "2026-12-14"),
+            ("Indore se Mumbai train 14 Dec 2026", "2026-12-14"),
+            ("Indore se Mumbai train 14 December 2026", "2026-12-14"),
+            ("Indore se Mumbai train 14dec", "2026-12-14"),
+            ("Indore se Mumbai train 14062026", "2026-06-14"),
+            ("Indore se Mumbai train 140626", "2026-06-14"),
+            ("Indore se Mumbai train kal", "2026-12-11"),
+            ("Indore se Mumbai train cal", "2026-12-11"),
+            ("Indore se Mumbai train kl", "2026-12-11"),
+            ("Indore se Mumbai train kall", "2026-12-11"),
+            ("Indore se Mumbai train aaj", "2026-12-10"),
+            ("Indore se Mumbai train aj", "2026-12-10"),
+            ("Indore se Mumbai train parso", "2026-12-12"),
+            ("Indore se Mumbai train parson", "2026-12-12"),
+            ("Indore se Mumbai train pso", "2026-12-12"),
+            ("Indore se Mumbai train today", "2026-12-10"),
+            ("Indore se Mumbai train tomorrow", "2026-12-11"),
+            ("Indore se Mumbai train tmrw", "2026-12-11"),
+            ("Indore se Mumbai train day after tomorrow", "2026-12-12"),
+        )
+        for message, expected_date in cases:
+            with self.subTest(message=message):
+                request = update_travel_request(None, message, today=self.today)
+                self.assertIsNotNone(request)
+                response = build_travel_search_response(request)
+                self.assertEqual(response["travel_search"]["date"], expected_date)
+                self.assertEqual(response["travel_search"]["status"], "ready")
+
+    def test_day_only_requests_month_or_uses_existing_date_month(self) -> None:
+        request = update_travel_request(
+            None, "Indore se Mumbai train 13", today=self.today
+        )
+        self.assertIsNotNone(request)
+        response = build_travel_search_response(request)
+        self.assertEqual(response["travel_search"]["status"], "need_month")
+        self.assertIn("13 kis mahine", response["answer"])
+
+        request = update_travel_request(
+            None, "Indore se Mumbai train 12 Dec 2026", today=self.today
+        )
+        request = update_travel_request(request, "13", today=self.today)
+        self.assertEqual(request["date"], "2026-12-13")
+        self.assertEqual(
+            build_travel_search_response(request)["travel_search"]["status"],
+            "ready",
+        )
+
+        request = update_travel_request(
+            None, "Indore se Mumbai train December", today=self.today
+        )
+        request = update_travel_request(request, "13", today=self.today)
+        self.assertEqual(request["date"], "2026-12-13")
+
+    def test_both_modes_return_bus_and_train_provider_groups(self) -> None:
+        request = update_travel_request(
+            None, "Indore se Mumbai ticket", today=self.today
+        )
+        self.assertIsNotNone(request)
+        self.assertEqual(
+            build_travel_search_response(request)["travel_search"]["status"],
+            "choose_mode",
+        )
+
+        request = update_travel_request(
+            request, "dono dikhao", today=self.today
+        )
+        self.assertTrue(request["both_modes"])
+        self.assertEqual(
+            build_travel_search_response(request)["travel_search"]["status"],
+            "choose_mode_both",
+        )
+
+        request = update_travel_request(
+            request, "14/12/2026", today=self.today
+        )
+        response = build_travel_search_response(request)
+        self.assertEqual(response["travel_search"]["status"], "ready")
+        self.assertEqual(
+            [
+                (group["mode"], [link["provider"] for link in group["providers"]])
+                for group in response["travel_search"]["providers_group"]
+            ],
+            [
+                ("buses", ["abhibus", "redbus"]),
+                ("trains", ["irctc"]),
+            ],
+        )
+
+    def test_common_both_mode_phrases_are_recognized(self) -> None:
+        for phrase in ("both", "sab dikhao", "both bhejo", "show both"):
+            with self.subTest(phrase=phrase):
+                request = update_travel_request(
+                    None, f"Indore se Mumbai {phrase}", today=self.today
+                )
+                self.assertIsNotNone(request)
+                self.assertTrue(request["both_modes"])
+                self.assertEqual(
+                    build_travel_search_response(request)["travel_search"]["status"],
+                    "choose_mode_both",
+                )
+
+    def test_mode_already_selected_is_not_changed_by_both_request(self) -> None:
+        request = update_travel_request(
+            None, "Indore se Mumbai train 14 Dec 2026", today=self.today
+        )
+        request = update_travel_request(request, "dono dikhao", today=self.today)
+        response = build_travel_search_response(request)
+        self.assertEqual(response["travel_search"]["mode"], "trains")
+        self.assertFalse(request["both_modes"])
+        self.assertEqual(
+            [link["provider"] for link in response["travel_search"]["providers"]],
+            ["irctc"],
+        )
+
     def test_asks_only_for_missing_date_then_retains_trip_details(self) -> None:
         request = update_travel_request(
             None, "Bhopal se Indore bus", today=self.today

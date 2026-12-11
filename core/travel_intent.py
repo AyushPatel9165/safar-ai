@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from core.deep_links import CITY_DEEP_LINK_MAP, build_provider_search_links
 
@@ -45,11 +46,37 @@ def _parse_date_from_message(text: str, today: date) -> str | None:
         except ValueError:
             return None
 
+    numeric_match = re.search(
+        r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{2}|\d{4})\b", text
+    )
+    if numeric_match:
+        day_number, month_number, year_number = numeric_match.groups()
+        year = int(year_number)
+        if len(year_number) == 2:
+            year += 2000
+        try:
+            return date(year, int(month_number), int(day_number)).isoformat()
+        except ValueError:
+            return None
+
+    compact_match = re.search(r"(?<!\d)(\d{2})(\d{2})(\d{4}|\d{2})(?!\d)", text)
+    if compact_match:
+        day_number, month_number, year_number = compact_match.groups()
+        year = int(year_number)
+        if len(year_number) == 2:
+            year += 2000
+        try:
+            return date(year, int(month_number), int(day_number)).isoformat()
+        except ValueError:
+            return None
+
     lowered = text.casefold()
-    if re.search(r"\b(day after tomorrow|parson|narson)\b", lowered):
+    if re.search(r"\b(day after tomorrow|parso|parson|pso|narson)\b", lowered):
         return (today + timedelta(days=2)).isoformat()
-    if re.search(r"\b(tomorrow|kal)\b", lowered):
+    if re.search(r"\b(tomorrow|tmrw|kal|cal|kl|kall)\b", lowered):
         return (today + timedelta(days=1)).isoformat()
+    if re.search(r"\b(today|aaj|aj)\b", lowered):
+        return today.isoformat()
 
     for weekday_index, name in enumerate(
         ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
@@ -60,7 +87,7 @@ def _parse_date_from_message(text: str, today: date) -> str | None:
 
     month_pattern = "|".join(sorted(MONTHS, key=len, reverse=True))
     day_first = re.search(
-        rf"\b(\d{{1,2}})(?:st|nd|rd|th)?[\s./-]+({month_pattern})(?:[\s,./-]+(20\d{{2}}))?\b",
+        rf"\b(\d{{1,2}})(?:st|nd|rd|th)?[\s./-]*({month_pattern})(?:[\s,./-]+(20\d{{2}}))?\b",
         lowered,
     )
     month_first = re.search(
@@ -85,6 +112,50 @@ def _parse_date_from_message(text: str, today: date) -> str | None:
         except ValueError:
             return None
     return parsed.isoformat()
+
+
+def _day_only_from_message(text: str) -> int | None:
+    numbers = re.findall(r"(?<!\d)\d{1,2}(?!\d)", text)
+    if len(numbers) != 1:
+        return None
+    day_number = int(numbers[0])
+    return day_number if 1 <= day_number <= 31 else None
+
+
+def _parse_day_with_month_context(day_number: int, context_date: str) -> str | None:
+    try:
+        previous_date = date.fromisoformat(context_date)
+        parsed = date(previous_date.year, previous_date.month, day_number)
+    except ValueError:
+        return None
+    return parsed.isoformat()
+
+
+def _month_context_from_message(text: str, today: date) -> dict[str, int] | None:
+    lowered = text.casefold()
+    month_pattern = "|".join(sorted(MONTHS, key=len, reverse=True))
+    match = re.search(
+        rf"\b({month_pattern})\b(?:[\s,./-]+(20\d{{2}}))?", lowered
+    )
+    if not match:
+        return None
+    month_name, year_text = match.groups()
+    year = int(year_text) if year_text else today.year
+    month = MONTHS[month_name]
+    if not year_text and month < today.month:
+        year += 1
+    return {"month": month, "year": year}
+
+
+def _parse_day_with_stored_month(
+    day_number: int, month_context: dict[str, int]
+) -> str | None:
+    try:
+        return date(
+            month_context["year"], month_context["month"], day_number
+        ).isoformat()
+    except ValueError:
+        return None
 
 
 def _cities_in_message(text: str) -> list[tuple[int, str]]:
@@ -119,10 +190,16 @@ def _provider_from_message(text: str) -> str | None:
 
 
 def _mode_from_message(text: str) -> str | None:
-    if re.search(r"\b(train|trains|rail)\b", text, re.IGNORECASE):
+    if re.search(r"\b(train|trains|rail|railway|railways|irctc)\b", text, re.IGNORECASE):
         return "trains"
     if re.search(r"\b(bus|buses)\b", text, re.IGNORECASE):
         return "buses"
+    return None
+
+
+def _unsupported_mode_from_message(text: str) -> str | None:
+    if re.search(r"\b(flight|flights|airplane)\b", text, re.IGNORECASE):
+        return "flights"
     return None
 
 
@@ -132,11 +209,24 @@ def update_travel_request(
     today: date | None = None,
 ) -> dict[str, Any] | None:
     """Merge a user turn into the active bus/train trip, preserving known details."""
-    today = today or date.today()
+    today = today or datetime.now(ZoneInfo("Asia/Kolkata")).date()
     cities = _cities_in_message(message)
     provider = _provider_from_message(message)
     mode = _mode_from_message(message)
+    unsupported_mode = _unsupported_mode_from_message(message)
     travel_date = _parse_date_from_message(message, today)
+    day_only = _day_only_from_message(message) if travel_date is None else None
+    if day_only is not None and existing:
+        if existing.get("date"):
+            travel_date = _parse_day_with_month_context(day_only, existing["date"])
+        elif existing.get("date_month_context"):
+            travel_date = _parse_day_with_stored_month(
+                day_only, existing["date_month_context"]
+            )
+        if travel_date:
+            day_only = None
+    month_context = _month_context_from_message(message, today)
+    asks_for_both = bool(re.search(r"\b(dono|both|sab)\b", message, re.IGNORECASE))
     language = (
         "hinglish"
         if re.search(r"\b(se|ko|par|kahan|kaunsa|kaunsi|batao|chahiye|hai)\b", message, re.I)
@@ -147,13 +237,21 @@ def update_travel_request(
     )
     has_trip_context = bool(
         provider
+        or unsupported_mode
         or mode
+        or asks_for_both
         or re.search(r"\b(trip|travel|journey|safar|route)\b", message, re.IGNORECASE)
         or (has_route_phrase and len(cities) > 0)
     )
     if existing is None and not has_trip_context:
         return None
-    if existing is not None and not has_trip_context and not (travel_date or cities):
+    if existing is not None and not has_trip_context and not (
+        travel_date
+        or cities
+        or day_only is not None
+        or month_context
+        or asks_for_both
+    ):
         return existing
 
     updated = {
@@ -162,6 +260,11 @@ def update_travel_request(
         "date": None,
         "mode": None,
         "provider": None,
+        "unsupported_mode": None,
+        "date_source": None,
+        "both_modes": False,
+        "date_needs_month": None,
+        "date_month_context": None,
         "language": "english",
         **(existing or {}),
     }
@@ -177,11 +280,35 @@ def update_travel_request(
 
     if travel_date:
         updated["date"] = travel_date
+        updated["date_source"] = "user_input"
+        updated["date_needs_month"] = None
+        parsed_date = date.fromisoformat(travel_date)
+        updated["date_month_context"] = {
+            "month": parsed_date.month,
+            "year": parsed_date.year,
+        }
+    elif existing and existing.get("date"):
+        updated["date_source"] = "session_retained"
+    elif month_context:
+        updated["date_month_context"] = month_context
+    if day_only is not None:
+        updated["date_needs_month"] = day_only
     if mode:
         updated["mode"] = mode
+        updated["unsupported_mode"] = None
+        updated["both_modes"] = False
     if provider:
         updated["provider"] = provider
         updated["mode"] = "trains" if provider == "irctc" else "buses"
+        updated["unsupported_mode"] = None
+        updated["both_modes"] = False
+    if asks_for_both and not mode and not (existing and existing.get("mode")):
+        updated["both_modes"] = True
+    if unsupported_mode:
+        updated["mode"] = None
+        updated["provider"] = None
+        updated["unsupported_mode"] = unsupported_mode
+        updated["both_modes"] = False
     if language:
         updated["language"] = language
     if updated["mode"] == "trains":
@@ -193,14 +320,28 @@ def update_travel_request(
 
 
 def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
-    missing = [
-        key
-        for key in ("origin", "destination", "date", "mode")
-        if not request.get(key)
-    ]
     mode = request.get("mode")
     provider = request.get("provider")
-    if mode == "buses" and not provider and not missing:
+    unsupported_mode = request.get("unsupported_mode")
+    both_modes = bool(request.get("both_modes")) and not mode
+    missing = [
+        key
+        for key in ("origin", "destination", "date")
+        if not request.get(key)
+    ]
+    if not mode and not both_modes:
+        missing.append("mode")
+    if unsupported_mode:
+        status = "unsupported_mode"
+    elif request.get("date_needs_month") is not None and missing == ["date"]:
+        status = "need_month"
+    elif both_modes and missing:
+        status = "choose_mode_both"
+    elif both_modes:
+        status = "ready"
+    elif not mode:
+        status = "choose_mode"
+    elif mode == "buses" and not provider and not missing:
         status = "choose_provider"
     elif missing:
         status = "needs_details"
@@ -208,15 +349,51 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
         status = "ready"
 
     links: list[dict[str, Any]] = []
-    if not missing:
+    providers_group: list[dict[str, Any]] = []
+    if not missing and not unsupported_mode and both_modes:
+        for group_mode in ("buses", "trains"):
+            group_links = build_provider_search_links(
+                request["origin"], request["destination"], request["date"], group_mode
+            )
+            providers_group.append({"mode": group_mode, "providers": group_links})
+            links.extend(group_links)
+    elif not missing and not unsupported_mode:
         links = build_provider_search_links(
             request["origin"], request["destination"], request["date"], mode
         )
         if provider:
             links = [link for link in links if link["provider"] == provider]
+        if links:
+            providers_group.append({"mode": mode, "providers": links})
 
     hinglish = request.get("language") == "hinglish"
-    if status == "choose_provider":
+    if status == "choose_mode":
+        answer = (
+            "Bus ya train? Aap dono ke liye alag providers dikhata hun."
+            if hinglish
+            else "Would you like a bus or train? I can show the providers for either."
+        )
+    elif status == "choose_mode_both":
+        if missing == ["date"]:
+            answer = "Dono ke liye alag results hain. Kaunsi date?"
+        else:
+            answer = (
+                "Dono ke liye alag results hain. Please batayein: "
+                + ", ".join(missing)
+                + "."
+            )
+    elif status == "need_month":
+        answer = (
+            f"{request['date_needs_month']} kis mahine ki? "
+            "(e.g. 13 December 2026)"
+        )
+    elif status == "unsupported_mode":
+        answer = (
+            "Abhi main bus ya train tickets dhoondh sakta hun; flight search supported nahi hai."
+            if hinglish
+            else "I can currently search bus or train tickets; flight search is not supported."
+        )
+    elif status == "choose_provider":
         answer = (
             "Bus ke liye kaunsa provider chahenge: AbhiBus ya redBus?"
             if hinglish
@@ -251,6 +428,15 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
             )
 
     date_text = request.get("date")
+    if request.get("date_source") == "session_retained" and date_text:
+        retained_date = date.fromisoformat(date_text).strftime("%d %b %Y")
+        answer += (
+            f" Pichhli session ki date use kar raha hun: {retained_date}. "
+            "Change karni ho to nayi date bhejo."
+            if hinglish
+            else f" Using the previous session date: {retained_date}. "
+            "Send a new date to change it."
+        )
     copy_text = " → ".join(
         value for value in (request.get("origin"), request.get("destination")) if value
     )
@@ -269,8 +455,10 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
             "date": date_text,
             "mode": mode,
             "provider": provider,
+            "date_source": request.get("date_source"),
             "missing_fields": missing,
             "providers": links,
+            "providers_group": providers_group,
             "copy_text": copy_text,
         },
     }

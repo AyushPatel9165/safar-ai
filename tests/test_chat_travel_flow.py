@@ -11,10 +11,12 @@ class ChatTravelFlowTests(unittest.TestCase):
     def setUp(self) -> None:
         self.client = TestClient(api.app)
         self.session_id = f"test-{uuid4()}"
+        api._rate_buckets.clear()
 
     def tearDown(self) -> None:
         api.sessions.pop(self.session_id, None)
         api.pending_travel_requests.pop(self.session_id, None)
+        api.recent_travel_requests.pop(self.session_id, None)
 
     def send(self, message: str) -> dict:
         response = self.client.post(
@@ -71,6 +73,57 @@ class ChatTravelFlowTests(unittest.TestCase):
             ["irctc"],
         )
         self.assertIn("BPL → INDB", second["travel_search"]["copy_text"])
+
+    def test_both_mode_followup_returns_bus_and_train_provider_groups(self) -> None:
+        first = self.send("Indore se Mumbai ticket")
+        self.assertEqual(first["travel_search"]["status"], "choose_mode")
+
+        second = self.send("dono dikhao")
+        self.assertEqual(second["travel_search"]["status"], "choose_mode_both")
+        self.assertIn("Kaunsi date?", second["answer"])
+
+        third = self.send("14/12/2026")
+        self.assertEqual(third["travel_search"]["status"], "ready")
+        self.assertEqual(
+            [
+                (group["mode"], [link["provider"] for link in group["providers"]])
+                for group in third["travel_search"]["providers_group"]
+            ],
+            [
+                ("buses", ["abhibus", "redbus"]),
+                ("trains", ["irctc"]),
+            ],
+        )
+
+    def test_repeated_date_question_shows_accepted_formats(self) -> None:
+        first = self.send("Bhopal se Indore train")
+        second = self.send("not sure")
+        third = self.send("still not sure")
+
+        self.assertNotIn("Agar help chahiye", first["answer"])
+        self.assertNotIn("Agar help chahiye", second["answer"])
+        self.assertIn("Agar help chahiye", third["answer"])
+        for example in ("14/12/2026", "14 Dec 2026", "kal / aaj / parso", "14dec"):
+            self.assertIn(example, third["answer"])
+
+    def test_day_only_followup_requests_month(self) -> None:
+        self.send("Bhopal se Indore train")
+        response = self.send("13")
+
+        self.assertEqual(response["travel_search"]["status"], "need_month")
+        self.assertIn("13 kis mahine", response["answer"])
+
+    def test_both_after_completed_mode_keeps_the_selected_mode(self) -> None:
+        first = self.send("Bhopal se Indore train 14 Dec 2026")
+        self.assertEqual(first["travel_search"]["status"], "ready")
+
+        second = self.send("dono")
+        self.assertEqual(second["travel_search"]["status"], "ready")
+        self.assertEqual(second["travel_search"]["mode"], "trains")
+        self.assertEqual(
+            [link["provider"] for link in second["travel_search"]["providers"]],
+            ["irctc"],
+        )
 
 
 if __name__ == "__main__":
