@@ -91,12 +91,16 @@ export function TravelSearchActions({
     : search.providers.length
       ? [{ mode: search.mode ?? "buses", providers: search.providers }]
       : [];
-  const displayGroups = providerGroups.map((group) => ({
-    ...group,
-    providers: group.providers.map((link) =>
+  const displayGroups = providerGroups.map((group) => {
+    const providers = group.providers.map((link) =>
       displayProviderLink(link, group.mode, search),
-    ),
-  }));
+    );
+    return {
+      ...group,
+      providers,
+      notes: [...new Map(providers.map((link) => [link.note, link])).values()],
+    };
+  });
 
   const copyTrip = async () => {
     try {
@@ -145,9 +149,9 @@ export function TravelSearchActions({
                   </a>
                 ))}
               </div>
-              {group.providers.map((link) => (
+              {group.notes.map((link) => (
                 <p
-                  key={`${link.provider}-note`}
+                  key={link.note}
                   className={`mt-2 text-[11px] leading-relaxed ${
                     link.prefilled ? "text-slate-600" : "text-amber-800"
                   }`}

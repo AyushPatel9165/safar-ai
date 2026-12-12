@@ -232,6 +232,17 @@ def _free_form_route_from_message(text: str) -> list[tuple[int, str]]:
     return []
 
 
+def _is_mode_only_followup(text: str) -> bool:
+    return bool(
+        re.fullmatch(
+            r"\s*(?:bus|busse|buses|train|trainse|trains|rail)"
+            r"(?:\s+se)?(?:\s+(?:jana|jaana)\s+hai)?[.!?]*\s*",
+            text,
+            re.IGNORECASE,
+        )
+    )
+
+
 def _provider_from_message(text: str) -> str | None:
     if re.search(r"\bir\s*ctc\b", text, re.IGNORECASE):
         return "irctc"
@@ -271,9 +282,10 @@ def update_travel_request(
 ) -> dict[str, Any] | None:
     """Merge a user turn into the active bus/train trip, preserving known details."""
     today = today or datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    mode = _mode_from_message(message)
+    mode_only_followup = _is_mode_only_followup(message)
     cities = _cities_in_message(message)
     provider = _provider_from_message(message)
-    mode = _mode_from_message(message)
     unsupported_mode = _unsupported_mode_from_message(message)
     provider_mode = (
         "trains" if provider == "irctc" else "buses" if provider else None
@@ -295,7 +307,7 @@ def update_travel_request(
         )
     )
     travel_date = _parse_date_from_message(message, today)
-    if len(cities) < 2:
+    if len(cities) < 2 and not mode_only_followup:
         free_form_cities = _free_form_route_from_message(message)
         if len(free_form_cities) == 2:
             cities = free_form_cities

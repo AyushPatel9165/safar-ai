@@ -90,10 +90,11 @@ def main() -> None:
 
         both = run_scenario(
             browser,
-            ["Indore se Mumbai jana hai", "dono dikhao"],
+            ["Bhopal se Indore jana hai 11 Dec 2026", "dono dikhao"],
             "ui_intent_both.png",
         )
         assert provider_ids(both) == ["abhibus", "redbus", "irctc"]
+        assert both["rendered_card_text"].count("auto-filled hain") == 1
         assert all(
             label in both["rendered_card_text"]
             for label in ("AbhiBus", "redBus", "IRCTC")
@@ -133,6 +134,28 @@ def main() -> None:
         assert not unverified_bus["travel_search"]["providers"][0]["prefilled"]
         assert "verified pre-filled link available nahi hai" in unverified_bus["travel_search"]["providers"][0]["note"]
 
+        unverified_bus_group = run_scenario(
+            browser,
+            ["Indore se Mumbai bus 12 Dec 2026"],
+            "ui_intent_manual_bus_group.png",
+        )
+        assert provider_ids(unverified_bus_group) == ["abhibus", "redbus"]
+        manual_note = (
+            "Is exact route/date ke liye verified pre-filled link available nahi hai"
+        )
+        assert unverified_bus_group["rendered_card_text"].count(manual_note) == 1
+
+        followup_route = run_scenario(
+            browser,
+            [
+                "Mumbai se Indore jana hai cal ke liye ticket batao",
+                "bus se jana hai",
+            ],
+            "ui_intent_mode_followup_route.png",
+        )
+        assert "Mumbai → Indore" in followup_route["rendered_card_text"]
+        assert "Bus → Jana Hai" not in followup_route["rendered_card_text"]
+
         browser.close()
 
     results = {
@@ -142,6 +165,8 @@ def main() -> None:
         "relative_date": relative_date,
         "verified_bus": verified_bus,
         "unverified_bus": unverified_bus,
+        "unverified_bus_group": unverified_bus_group,
+        "followup_route": followup_route,
     }
     output = EVIDENCE_DIR / "providers_ui_verify.json"
     output.write_text(

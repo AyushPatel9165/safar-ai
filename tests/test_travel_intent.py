@@ -193,12 +193,90 @@ class TravelIntentSessionTests(unittest.TestCase):
                 self.assertEqual(response["travel_search"]["missing_fields"], ["date"])
                 self.assertIn("date", response["answer"])
 
+    def test_mode_only_followups_preserve_session_route_and_date(self) -> None:
+        request = update_travel_request(
+            None,
+            "Mumbai se Indore jana hai cal ke liye ticket batao",
+            today=self.today,
+        )
+        self.assertIsNotNone(request)
+        request = update_travel_request(request, "bus se jana hai", today=self.today)
+        self.assertEqual(request["origin"], "Mumbai")
+        self.assertEqual(request["destination"], "Indore")
+        self.assertEqual(request["date"], "2026-12-11")
+        self.assertEqual(request["mode"], "buses")
+        response = build_travel_search_response(request)
+        self.assertIn("Mumbai → Indore", response["travel_search"]["copy_text"])
+        self.assertNotIn("Bus → Jana Hai", response["travel_search"]["copy_text"])
+
+        request = update_travel_request(
+            None, "Bhopal se Mumbai jana hai", today=self.today
+        )
+        self.assertIsNotNone(request)
+        request = update_travel_request(request, "train se jana hai", today=self.today)
+        self.assertEqual(request["origin"], "Bhopal")
+        self.assertEqual(request["destination"], "Mumbai")
+        self.assertEqual(request["mode"], "trains")
+
+    def test_supported_mode_only_phrases_do_not_parse_as_city_pairs(self) -> None:
+        cases = (
+            ("bus", "buses"),
+            ("bus se", "buses"),
+            ("busse jana hai", "buses"),
+            ("bus se jana hai", "buses"),
+            ("buses", "buses"),
+            ("train", "trains"),
+            ("train se", "trains"),
+            ("trainse", "trains"),
+            ("train se jana hai", "trains"),
+            ("rail se", "trains"),
+        )
+        for message, expected_mode in cases:
+            with self.subTest(message=message):
+                request = update_travel_request(
+                    None, "Mumbai se Indore jana hai", today=self.today
+                )
+                self.assertIsNotNone(request)
+                request = update_travel_request(request, message, today=self.today)
+                self.assertEqual(request["origin"], "Mumbai")
+                self.assertEqual(request["destination"], "Indore")
+                self.assertEqual(request["mode"], expected_mode)
+
+    def test_mode_only_followup_without_session_route_asks_for_cities(self) -> None:
+        request = update_travel_request(None, "bus se jana hai", today=self.today)
+        self.assertIsNotNone(request)
+        self.assertIsNone(request["origin"])
+        self.assertIsNone(request["destination"])
+
+        response = build_travel_search_response(request)
+        self.assertIn("origin city", response["answer"])
+        self.assertIn("destination city", response["answer"])
+
+    def test_concatenated_mode_followup_preserves_cities(self) -> None:
+        request = update_travel_request(
+            None, "Mumbai se Indore jana hai", today=self.today
+        )
+        self.assertIsNotNone(request)
+        request = update_travel_request(request, "trainse", today=self.today)
+        self.assertEqual(request["origin"], "Mumbai")
+        self.assertEqual(request["destination"], "Indore")
+        self.assertEqual(request["mode"], "trains")
+
+        explicit_route = update_travel_request(
+            None, "Mumbai se Indore trainse", today=self.today
+        )
+        self.assertIsNotNone(explicit_route)
+        self.assertEqual(explicit_route["origin"], "Mumbai")
+        self.assertEqual(explicit_route["destination"], "Indore")
+        self.assertEqual(explicit_route["mode"], "trains")
+
     def test_free_form_routes_accept_unlisted_cities_and_from_to_syntax(self) -> None:
         cases = (
             ("Nashik se Mysuru bus 12 Dec 2026", "Nashik", "Mysuru"),
             ("Bhopal se Mumbai bus 12 Dec 2026", "Bhopal", "Mumbai"),
             ("Indore se Pune train 14/12/2026", "Indore", "Pune"),
             ("from Nashik to Mysuru bus 12 Dec 2026", "Nashik", "Mysuru"),
+            ("from Pune to Delhi train 14/12/2026", "Pune", "Delhi"),
         )
         for message, origin, destination in cases:
             with self.subTest(message=message):
@@ -206,6 +284,29 @@ class TravelIntentSessionTests(unittest.TestCase):
                 self.assertIsNotNone(request)
                 self.assertEqual(request["origin"], origin)
                 self.assertEqual(request["destination"], destination)
+
+    def test_new_explicit_route_and_verified_bus_prefill_remain_supported(self) -> None:
+        route = update_travel_request(
+            None, "Nashik se Mysuru bus 12 Dec 2026", today=self.today
+        )
+        self.assertIsNotNone(route)
+        route_response = build_travel_search_response(route)
+        self.assertEqual(route["origin"], "Nashik")
+        self.assertEqual(route["destination"], "Mysuru")
+        self.assertIn("Nashik → Mysuru", route_response["travel_search"]["copy_text"])
+
+        verified = update_travel_request(
+            None,
+            "Bhopal se Indore bus 11 Dec 2026 redBus",
+            today=self.today,
+        )
+        self.assertIsNotNone(verified)
+        verified_links = build_travel_search_response(verified)["travel_search"][
+            "providers"
+        ]
+        self.assertEqual(len(verified_links), 1)
+        self.assertEqual(verified_links[0]["provider"], "redbus")
+        self.assertTrue(verified_links[0]["prefilled"])
 
     def test_unsupported_flight_request_does_not_ask_for_a_date(self) -> None:
         request = update_travel_request(

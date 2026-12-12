@@ -1,5 +1,6 @@
 import unittest
 from datetime import date
+from unittest.mock import Mock, patch
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
@@ -26,7 +27,11 @@ class ChatTravelFlowTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         return response.json()
 
-    def test_chat_keeps_trip_details_between_missing_field_questions(self) -> None:
+    @patch("core.travel_intent.datetime")
+    def test_chat_keeps_trip_details_between_missing_field_questions(
+        self, mocked_datetime: Mock
+    ) -> None:
+        mocked_datetime.now.return_value.date.return_value = date(2026, 12, 10)
         first = self.send("Bhopal se Indore bus")
         self.assertEqual(first["travel_search"]["missing_fields"], ["date"])
         self.assertIn("kis date ko", first["answer"])
@@ -40,12 +45,7 @@ class ChatTravelFlowTests(unittest.TestCase):
 
         third = self.send("redBus")
         self.assertEqual(third["travel_search"]["status"], "ready")
-        expected_year = date.today().year
-        if date(expected_year, 12, 11) < date.today():
-            expected_year += 1
-        self.assertEqual(
-            third["travel_search"]["date"], f"{expected_year}-12-11"
-        )
+        self.assertEqual(third["travel_search"]["date"], "2026-12-11")
         self.assertEqual(
             [link["provider"] for link in third["travel_search"]["providers"]],
             ["redbus"],
