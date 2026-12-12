@@ -1,5 +1,5 @@
 import unittest
-from datetime import date
+from datetime import date, datetime
 from unittest.mock import Mock, patch
 from zoneinfo import ZoneInfo
 
@@ -622,6 +622,29 @@ class TravelIntentSessionTests(unittest.TestCase):
         response = build_travel_search_response(request)
         self.assertEqual(response["travel_search"]["status"], "choose_mode")
         self.assertEqual(response["travel_search"]["date"], "2026-12-11")
+
+    @patch("core.travel_intent.datetime")
+    def test_kal_uses_the_ist_calendar_day_at_midnight_boundary(
+        self, mocked_datetime: Mock
+    ) -> None:
+        cases = (
+            (
+                datetime(2026, 12, 10, 23, 30, tzinfo=ZoneInfo("Asia/Kolkata")),
+                "2026-12-11",
+            ),
+            (
+                datetime(2026, 12, 11, 0, 30, tzinfo=ZoneInfo("Asia/Kolkata")),
+                "2026-12-12",
+            ),
+        )
+        for current_time, expected_date in cases:
+            with self.subTest(current_time=current_time):
+                mocked_datetime.now.return_value = current_time
+                request = update_travel_request(
+                    None, "Bhopal se Indore bus kal", today=None
+                )
+                self.assertIsNotNone(request)
+                self.assertEqual(request["date"], expected_date)
 
     def test_day_only_requests_month_or_uses_existing_date_month(self) -> None:
         request = update_travel_request(

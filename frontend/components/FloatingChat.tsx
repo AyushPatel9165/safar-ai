@@ -252,6 +252,18 @@ const INITIAL_CHAT_MESSAGE: ChatMessage = {
   content: "Hello! I am Safar AI. I can help with bus and train searches. Flight/hotel chat support coming soon.",
 };
 
+const SESSION_ID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function createSessionId(): string {
+  const bytes = new Uint8Array(16);
+  window.crypto.getRandomValues(bytes);
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
 export function FloatingChat() {
   const [open, setOpen] = useState(false);
   const [sessionId, setSessionId] = useState("");
@@ -270,15 +282,15 @@ export function FloatingChat() {
     const id = setTimeout(() => {
       try {
         const existing = localStorage.getItem("safar_ai_session_id");
-        if (existing) {
+        if (existing && SESSION_ID_PATTERN.test(existing)) {
           setSessionId(existing);
         } else {
-          const created = `web-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+          const created = createSessionId();
           localStorage.setItem("safar_ai_session_id", created);
           setSessionId(created);
         }
       } catch {
-        setSessionId(`web-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
+        setSessionId(createSessionId());
       }
     }, 0);
     return () => clearTimeout(id);
@@ -318,7 +330,7 @@ export function FloatingChat() {
   };
 
   const handleNewChat = () => {
-    const fresh = `web-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const fresh = createSessionId();
     try {
       localStorage.setItem("safar_ai_session_id", fresh);
     } catch {

@@ -54,6 +54,7 @@ Deploy in this order:
    - Build command: `pip install -r requirements.txt && python generate_data.py && python build_index.py`
    - Start command: `uvicorn api:app --host 0.0.0.0 --port $PORT`
    - Required env vars: `GROQ_API_KEY`, `GROQ_MODEL`, `DUFFEL_API_KEY`, `ALLOWED_ORIGINS`, `USE_REAL_TRAIN_API=false`, `RAPIDAPI_KEY` (optional).
+   - `TRUST_XFF` defaults to false. Set it to `true` only behind a trusted reverse proxy that overwrites `X-Forwarded-For`.
 2. **Frontend (Vercel):** Import the repository with **Root Directory** set to `frontend`, and set `NEXT_PUBLIC_API_URL` to your Render backend URL.
 3. **Connect CORS:** Add your deployed Vercel URL (e.g. `https://your-app.vercel.app`) to `ALLOWED_ORIGINS` on Render and redeploy.
 

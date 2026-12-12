@@ -11,13 +11,11 @@ import api
 class ChatTravelFlowTests(unittest.TestCase):
     def setUp(self) -> None:
         self.client = TestClient(api.app)
-        self.session_id = f"test-{uuid4()}"
+        self.session_id = str(uuid4())
         api._rate_buckets.clear()
 
     def tearDown(self) -> None:
-        api.sessions.pop(self.session_id, None)
-        api.pending_travel_requests.pop(self.session_id, None)
-        api.recent_travel_requests.pop(self.session_id, None)
+        api._discard_session(self.session_id)
 
     def send(self, message: str) -> dict:
         response = self.client.post(

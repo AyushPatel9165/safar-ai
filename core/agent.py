@@ -2,8 +2,9 @@ import json
 import os
 import re
 import time
-from datetime import date, timedelta
+from datetime import datetime, timedelta
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from dotenv import load_dotenv
 from openai import APIStatusError, OpenAI, OpenAIError
@@ -151,7 +152,7 @@ TOOLS: list[dict[str, Any]] = [
 
 
 def _build_system_prompt() -> str:
-    today = date.today()
+    today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
     kal = today + timedelta(days=1)
     parson = today + timedelta(days=2)
     narson = today + timedelta(days=3)

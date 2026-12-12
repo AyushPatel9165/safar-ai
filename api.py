@@ -2,13 +2,16 @@ import json
 import os
 import re
 import time
-from collections import defaultdict, deque
+from collections import OrderedDict, defaultdict, deque
+from threading import RLock
 from typing import Any
 
 from fastapi import FastAPI, Header, Query, Request
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from core.agent import run_agent_with_results
 from core.logger import log_tool_call
@@ -64,17 +67,69 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+MAX_CHAT_MESSAGE_LENGTH = 1000
+MAX_SESSION_HISTORY_MESSAGES = 40
+MAX_SESSIONS = 10_000
+SESSION_TTL_SECONDS = 3600
+SESSION_ID_PATTERN = re.compile(
+    r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}",
+    re.IGNORECASE,
+)
+# Set only when a trusted reverse proxy overwrites the forwarded IP header.
+TRUST_XFF = os.getenv("TRUST_XFF", "false").strip().casefold() in {
+    "1",
+    "true",
+    "yes",
+}
+
 sessions: dict[str, list[dict[str, Any]]] = {}
 pending_travel_requests: dict[str, dict[str, Any]] = {}
 recent_travel_requests: dict[str, dict[str, Any]] = {}
 _rate_buckets: dict[str, deque[float]] = defaultdict(deque)
+_session_activity: OrderedDict[str, float] = OrderedDict()
+_session_lock = RLock()
 
 
 def _get_client_ip(request: Request) -> str:
-    xff = request.headers.get("x-forwarded-for", "")
-    if xff.strip():
-        return xff.split(",")[0].strip()
+    if TRUST_XFF:
+        xff = request.headers.get("x-forwarded-for", "")
+        if xff.strip():
+            return xff.split(",")[0].strip()
     return request.client.host if request.client else "unknown"
+
+
+def _discard_session(session_id: str) -> None:
+    sessions.pop(session_id, None)
+    pending_travel_requests.pop(session_id, None)
+    recent_travel_requests.pop(session_id, None)
+    _session_activity.pop(session_id, None)
+
+
+def _expire_sessions(now: float | None = None) -> None:
+    current_time = time.monotonic() if now is None else now
+    with _session_lock:
+        while _session_activity:
+            session_id, last_activity = next(iter(_session_activity.items()))
+            if current_time - last_activity < SESSION_TTL_SECONDS:
+                break
+            _discard_session(session_id)
+
+
+def _touch_session(session_id: str, now: float | None = None) -> None:
+    current_time = time.monotonic() if now is None else now
+    with _session_lock:
+        _expire_sessions(current_time)
+        if session_id not in _session_activity:
+            if len(_session_activity) >= MAX_SESSIONS:
+                oldest_session_id = next(iter(_session_activity))
+                _discard_session(oldest_session_id)
+        _session_activity[session_id] = current_time
+        _session_activity.move_to_end(session_id)
+
+
+def _trim_session_history(history: list[dict[str, Any]]) -> None:
+    if len(history) > MAX_SESSION_HISTORY_MESSAGES:
+        del history[:-MAX_SESSION_HISTORY_MESSAGES]
 
 
 def _is_rate_limited(bucket_key: str, max_calls: int, window_seconds: int) -> bool:
@@ -93,9 +148,40 @@ def _unhandled_exception_handler(_request: Request, _exc: Exception) -> JSONResp
     return JSONResponse(status_code=500, content={"error": "Internal server error."})
 
 
+@app.exception_handler(RequestValidationError)
+async def _request_validation_exception_handler(
+    request: Request, exc: RequestValidationError
+) -> JSONResponse:
+    if request.url.path == "/chat":
+        message_too_long = any(
+            error.get("loc") == ("body", "message")
+            and error.get("type") == "string_too_long"
+            for error in exc.errors()
+        )
+        session_id_too_long = any(
+            error.get("loc") == ("body", "session_id")
+            and error.get("type") == "string_too_long"
+            for error in exc.errors()
+        )
+        if message_too_long:
+            return JSONResponse(
+                status_code=400,
+                content={
+                    "error": (
+                        f"message too long (maximum "
+                        f"{MAX_CHAT_MESSAGE_LENGTH} characters)."
+                    )
+                },
+            )
+        if session_id_too_long:
+            return JSONResponse(status_code=400, content={"error": "Invalid session_id."})
+        return JSONResponse(status_code=400, content={"error": "Invalid chat request."})
+    return await request_validation_exception_handler(request, exc)
+
+
 class ChatRequest(BaseModel):
-    session_id: str
-    message: str
+    session_id: str = Field(max_length=36)
+    message: str = Field(max_length=MAX_CHAT_MESSAGE_LENGTH)
 
 
 class ChatResponse(BaseModel):
@@ -313,6 +399,15 @@ def api_search_hotels(
 
 @app.post("/chat", response_model=ChatResponse)
 def chat(request: ChatRequest, http_request: Request) -> JSONResponse | ChatResponse:
+    if not SESSION_ID_PATTERN.fullmatch(request.session_id):
+        return JSONResponse(status_code=400, content={"error": "Invalid session_id."})
+    if not request.message.strip():
+        return ChatResponse(
+            answer="Please enter a message.",
+            tools_used=[],
+            results=[],
+        )
+
     ip = _get_client_ip(http_request)
     if _is_rate_limited(f"chat:min:{ip}", 10, 60) or _is_rate_limited(
         f"chat:day:{ip}", 100, 86400
@@ -321,6 +416,7 @@ def chat(request: ChatRequest, http_request: Request) -> JSONResponse | ChatResp
             status_code=429,
             content={"error": "Too many requests. Please try again later."},
         )
+    _touch_session(request.session_id)
     history = sessions.setdefault(request.session_id, [])
     previous_travel_request = pending_travel_requests.get(request.session_id)
     if previous_travel_request is None and re.fullmatch(
@@ -364,6 +460,7 @@ def chat(request: ChatRequest, http_request: Request) -> JSONResponse | ChatResp
                 {"role": "assistant", "content": response["answer"]},
             )
         )
+        _trim_session_history(history)
         if response["travel_search"]["status"] == "ready":
             pending_travel_requests.pop(request.session_id, None)
             recent_travel_requests[request.session_id] = travel_request
@@ -385,6 +482,7 @@ def chat(request: ChatRequest, http_request: Request) -> JSONResponse | ChatResp
         return ChatResponse(answer=answer, tools_used=tools_used, results=[])
     history.append({"role": "user", "content": request.message})
     history.append({"role": "assistant", "content": answer})
+    _trim_session_history(history)
     return ChatResponse(answer=answer, tools_used=tools_used, results=results)
 
 

@@ -745,6 +745,8 @@ def book_flight(
     api_key = os.getenv("DUFFEL_API_KEY", "").strip()
     if not api_key:
         return {"error": "DUFFEL_API_KEY is not set in .env."}
+    if not api_key.startswith("duffel_test_"):
+        return {"error": "Only Duffel test API keys may be used for demo bookings."}
 
     headers = {
         "Authorization": f"Bearer {api_key}",
