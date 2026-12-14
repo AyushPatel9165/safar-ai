@@ -74,9 +74,9 @@ def provider_ids(result: dict) -> list[str]:
 
 def main() -> None:
     EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
-    tomorrow = (
-        datetime.now(ZoneInfo("Asia/Kolkata")).date() + timedelta(days=1)
-    ).isoformat()
+    today_ist = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    tomorrow = (today_ist + timedelta(days=1)).isoformat()
+    future_label = (today_ist + timedelta(days=7)).strftime("%d %b %Y")
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
 
@@ -90,7 +90,7 @@ def main() -> None:
 
         both = run_scenario(
             browser,
-            ["Bhopal se Indore jana hai 11 Dec 2026", "dono dikhao"],
+            [f"Bhopal se Indore jana hai {future_label}", "dono dikhao"],
             "ui_intent_both.png",
         )
         assert provider_ids(both) == ["abhibus", "redbus", "irctc"]
@@ -118,7 +118,7 @@ def main() -> None:
 
         verified_bus = run_scenario(
             browser,
-            ["Bhopal se Indore bus 11 Dec 2026 redBus"],
+            [f"Bhopal se Indore bus {future_label} redBus"],
             "ui_intent_prefilled_redbus.png",
         )
         assert provider_ids(verified_bus) == ["redbus"]
@@ -132,7 +132,7 @@ def main() -> None:
         )
         assert provider_ids(unverified_bus) == ["abhibus"]
         assert not unverified_bus["travel_search"]["providers"][0]["prefilled"]
-        assert "verified pre-filled link available nahi hai" in unverified_bus["travel_search"]["providers"][0]["note"]
+        assert "details manually bharni hongi" in unverified_bus["travel_search"]["providers"][0]["note"]
 
         unverified_bus_group = run_scenario(
             browser,
@@ -141,7 +141,7 @@ def main() -> None:
         )
         assert provider_ids(unverified_bus_group) == ["abhibus", "redbus"]
         manual_note = (
-            "Is exact route/date ke liye verified pre-filled link available nahi hai"
+            "Verified pre-filled links Bhopal → Indore ke liye future travel dates par available hain"
         )
         assert unverified_bus_group["rendered_card_text"].count(manual_note) == 1
 
