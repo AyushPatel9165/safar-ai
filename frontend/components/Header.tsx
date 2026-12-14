@@ -50,6 +50,9 @@ export function Header() {
           >
             <Building2 className="h-4 w-4 text-blue-700" aria-hidden="true" />
             <span>Hotels</span>
+            <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">
+              Coming soon
+            </span>
           </Link>
           <Link
             href="/bookings"
