@@ -235,7 +235,7 @@ def _free_form_route_from_message(text: str) -> list[tuple[int, str]]:
 def _is_mode_only_followup(text: str) -> bool:
     return bool(
         re.fullmatch(
-            r"\s*(?:bus|busse|buses|train|trainse|trains|rail)"
+            r"\s*(?:bus|busse|buses|train|trainse|trains|rail|flight|flights)"
             r"(?:\s+se)?(?:\s+(?:jana|jaana)\s+hai)?[.!?]*\s*",
             text,
             re.IGNORECASE,
@@ -244,6 +244,8 @@ def _is_mode_only_followup(text: str) -> bool:
 
 
 def _provider_from_message(text: str) -> str | None:
+    if re.search(r"\bgoogle\s*flights\b", text, re.IGNORECASE):
+        return "google_flights"
     if re.search(r"\bir\s*ctc\b", text, re.IGNORECASE):
         return "irctc"
     if re.search(r"\babhi\s*bus\b", text, re.IGNORECASE):
@@ -254,6 +256,12 @@ def _provider_from_message(text: str) -> str | None:
 
 
 def _mode_from_message(text: str) -> str | None:
+    if re.search(
+        r"\b(flight|flights|airplane|indigo|air\s*india|vistara|spicejet|akasa)\b",
+        text,
+        re.IGNORECASE,
+    ):
+        return "flights"
     if re.search(
         r"\b(train|trainse|trains|rail|railway|railways|irctc)\b",
         text,
@@ -266,8 +274,6 @@ def _mode_from_message(text: str) -> str | None:
 
 
 def _unsupported_mode_from_message(text: str) -> str | None:
-    if re.search(r"\b(flight|flights|airplane)\b", text, re.IGNORECASE):
-        return "flights"
     if re.search(r"\b(hotel|hotels)\b", text, re.IGNORECASE):
         return "hotels"
     if re.search(r"\b(car|cars|cab|cabs|taxi|taxis)\b", text, re.IGNORECASE):
@@ -288,7 +294,13 @@ def update_travel_request(
     provider = _provider_from_message(message)
     unsupported_mode = _unsupported_mode_from_message(message)
     provider_mode = (
-        "trains" if provider == "irctc" else "buses" if provider else None
+        "trains"
+        if provider == "irctc"
+        else "flights"
+        if provider == "google_flights"
+        else "buses"
+        if provider
+        else None
     )
     mentions_buses = bool(re.search(r"\b(bus|busse|buses)\b", message, re.IGNORECASE))
     mentions_trains = bool(
@@ -298,11 +310,19 @@ def update_travel_request(
             re.IGNORECASE,
         )
     )
+    mentions_flights = bool(
+        re.search(
+            r"\b(flight|flights|airplane|indigo|air\s*india|vistara|spicejet|akasa)\b",
+            message,
+            re.IGNORECASE,
+        )
+    )
     provider_mismatch = bool(
         provider
         and provider_mode
         and (
             (mentions_buses and mentions_trains)
+            or (mentions_flights and (mentions_buses or mentions_trains))
             or (mode and mode != provider_mode)
         )
     )
@@ -421,7 +441,9 @@ def update_travel_request(
         updated["provider"] = None
     elif updated["mode"] == "trains":
         updated["provider"] = "irctc"
-    elif updated["provider"] == "irctc":
+    elif updated["mode"] == "flights":
+        updated["provider"] = "google_flights"
+    elif updated["provider"] in {"irctc", "google_flights"}:
         updated["provider"] = None
 
     return updated
@@ -508,6 +530,14 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
     is_future_or_today = bool(req_date) and req_date >= today_ist
     verified_bus_link_scope = is_bhopal_indore and is_future_or_today
     for link in links:
+        if link["provider"] == "google_flights":
+            if req_date and not is_future_or_today:
+                link["prefilled"] = False
+                link["url"] = "https://www.google.com/travel/flights"
+                link["note"] = (
+                    "Pichhli date hai. Official page pe aaj ya future date select karein."
+                )
+            continue
         if link["provider"] == "irctc":
             link["prefilled"] = False
         elif not verified_bus_link_scope:
@@ -541,11 +571,18 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
             "abhibus": "AbhiBus",
             "redbus": "redBus",
             "irctc": "IRCTC",
+            "google_flights": "Google Flights",
         }[mismatch["provider"]]
-        provider_mode_label = "train" if mismatch["provider"] == "irctc" else "bus"
+        provider_mode_label = (
+            "train"
+            if mismatch["provider"] == "irctc"
+            else "flight"
+            if mismatch["provider"] == "google_flights"
+            else "bus"
+        )
         answer = (
             f"{provider_label} {provider_mode_label} ke liye hai, "
-            "lekin aapne doosra mode bola. Bus ya train?"
+            "lekin aapne doosra mode bola. Flight, bus ya train?"
         )
     elif status == "choose_mode":
         answer = (
@@ -569,15 +606,14 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
         )
     elif status == "unsupported_mode":
         unsupported_label = {
-            "flights": "flight",
             "hotels": "hotel",
             "cars": "car",
         }[unsupported_mode]
         answer = (
-            f"Abhi main bus ya train tickets dhoondh sakta hun; "
+            f"Abhi main flight, bus ya train tickets dhoondh sakta hun; "
             f"{unsupported_label} search supported nahi hai."
             if hinglish
-            else f"I can currently search bus or train tickets; "
+            else f"I can currently search flight, bus or train tickets; "
             f"{unsupported_label} search is not supported."
         )
     elif status == "choose_provider":

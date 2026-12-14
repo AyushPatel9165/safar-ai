@@ -2,10 +2,37 @@
 
 from __future__ import annotations
 
+import json
 import re
 from datetime import datetime
+from pathlib import Path
 from typing import Any
 from urllib.parse import quote, urlencode
+
+_FLIGHT_CODES_PATH = Path(__file__).resolve().parent.parent / "data" / "flight_city_codes.json"
+
+
+def _load_flight_city_codes() -> dict[str, str]:
+    try:
+        raw = json.loads(_FLIGHT_CODES_PATH.read_text(encoding="utf-8"))
+        if isinstance(raw, dict):
+            return {str(k).strip().casefold(): str(v).strip().upper() for k, v in raw.items()}
+    except (OSError, ValueError):
+        pass
+    return {
+        "bhopal": "BHO",
+        "delhi": "DEL",
+        "new delhi": "DEL",
+        "mumbai": "BOM",
+        "bangalore": "BLR",
+        "bengaluru": "BLR",
+        "indore": "IDR",
+        "pune": "PNQ",
+        "hyderabad": "HYD",
+    }
+
+
+FLIGHT_CITY_CODES: dict[str, str] = _load_flight_city_codes()
 
 CITY_DEEP_LINK_MAP: dict[str, dict[str, Any]] = {
     "bhopal": {
@@ -323,12 +350,39 @@ def build_irctc_url(origin: str, destination: str, travel_date: str) -> str:
     return "https://www.irctc.co.in/nget/train-search"
 
 
+def get_iata_code(city: str) -> str | None:
+    cleaned = (city or "").strip()
+    if not cleaned:
+        return None
+    if re.fullmatch(r"[A-Za-z]{3}", cleaned):
+        return cleaned.upper()
+    return FLIGHT_CITY_CODES.get(cleaned.casefold())
+
+
+def build_google_flights_url(
+    origin: str, destination: str, travel_date: str
+) -> str:
+    _validate_link_inputs(origin, destination, travel_date)
+    parsed_date = _parse_date(travel_date)
+    if parsed_date is None:
+        raise ValueError("Travel date must be a valid YYYY-MM-DD date.")
+    origin_code = get_iata_code(origin)
+    dest_code = get_iata_code(destination)
+    if not origin_code or not dest_code:
+        return "https://www.google.com/travel/flights"
+    query = quote(
+        f"Flights from {origin_code} to {dest_code} on {parsed_date.strftime('%Y-%m-%d')}",
+        safe="",
+    )
+    return f"https://www.google.com/travel/flights?q={query}"
+
+
 def build_provider_search_links(
     origin: str, destination: str, travel_date: str, mode: str
 ) -> list[dict[str, Any]]:
     _validate_link_inputs(origin, destination, travel_date)
     if not isinstance(mode, str):
-        raise ValueError("Mode must be 'buses' or 'trains'.")
+        raise ValueError("Mode must be 'buses', 'trains', or 'flights'.")
     normalized_mode = mode.strip().lower()
     if normalized_mode == "buses":
         abhibus_url = build_abhibus_url(origin, destination, travel_date)
@@ -356,8 +410,18 @@ def build_provider_search_links(
                 False,
             ),
         )
+    elif normalized_mode == "flights":
+        flights_url = build_google_flights_url(origin, destination, travel_date)
+        providers = (
+            (
+                "google_flights",
+                "Google Flights",
+                flights_url,
+                flights_url != "https://www.google.com/travel/flights",
+            ),
+        )
     else:
-        raise ValueError("Mode must be 'buses' or 'trains'.")
+        raise ValueError("Mode must be 'buses', 'trains', or 'flights'.")
 
     parsed_date = _parse_date(travel_date)
     if parsed_date is None:
@@ -370,6 +434,25 @@ def build_provider_search_links(
     to_code = get_station_code(destination)
     if normalized_mode == "trains" and from_code and to_code:
         copy_text = f"{copy_text} | {from_code} → {to_code}"
+    if normalized_mode == "flights":
+        orig_iata = get_iata_code(origin)
+        dest_iata = get_iata_code(destination)
+        if orig_iata and dest_iata:
+            copy_text = f"{copy_text} | {orig_iata} → {dest_iata}"
+
+    def _note(provider_name: str, is_prefilled: bool) -> str:
+        if provider_name == "google_flights":
+            return (
+                "Google Flights pe search pre-filled hai."
+                if is_prefilled
+                else "Airport code match nahi hua. Google Flights khulega — cities manually select karein."
+            )
+        if is_prefilled:
+            return "Route aur date auto-filled hain. Click karke direct results khulenge."
+        return (
+            "Yeh route auto-fill nahi hota. Provider homepage khulega — details manually bharni hongi. "
+            "Tip: Bhopal-Indore jaise verified route try karo — wahan direct results khulte hain."
+        )
 
     return [
         {
@@ -377,14 +460,7 @@ def build_provider_search_links(
             "label": label,
             "url": url,
             "prefilled": prefilled,
-            "note": (
-                "Route aur date auto-filled hain. Click karke direct results khulenge."
-                if prefilled
-                else (
-                    "Yeh route auto-fill nahi hota. Provider homepage khulega — details manually bharni hongi. "
-                    "Tip: Bhopal-Indore jaise verified route try karo — wahan direct results khulte hain."
-                )
-            ),
+            "note": _note(provider, prefilled),
             "copy_text": copy_text,
         }
         for provider, label, url, prefilled in providers

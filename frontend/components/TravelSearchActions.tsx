@@ -28,22 +28,39 @@ function formatTripDate(value: string | null): string {
 }
 
 function providerButtonText(link: ProviderSearchLink): string {
+  if (link.provider === "google_flights") return "Google Flights kholen";
   if (link.prefilled) return `${link.label} par search`;
   return `${link.label} kholen (details bharen)`;
 }
 
 function displayProviderLink(
   link: ProviderSearchLink,
-  mode: "buses" | "trains",
+  mode: "buses" | "trains" | "flights",
   search: Pick<TravelSearchDetails, "origin" | "destination" | "date">,
 ): ProviderSearchLink {
   const todayIso = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Kolkata",
   }).format(new Date());
+  const isFutureOrToday = Boolean(search.date) && String(search.date) >= todayIso;
+  if (mode === "flights" && link.provider === "google_flights") {
+    if (link.prefilled && isFutureOrToday) {
+      return {
+        ...link,
+        note: link.note || "Google Flights pe search pre-filled hai.",
+      };
+    }
+    return {
+      ...link,
+      url: "https://www.google.com/travel/flights",
+      prefilled: false,
+      note: isFutureOrToday
+        ? "Airport code match nahi hua. Google Flights khulega — cities manually select karein."
+        : "Pichhli date hai. Official page pe aaj ya future date select karein.",
+    };
+  }
   const isBhopalIndore =
     search.origin?.trim().toLowerCase() === "bhopal" &&
     search.destination?.trim().toLowerCase() === "indore";
-  const isFutureOrToday = Boolean(search.date) && String(search.date) >= todayIso;
   const verifiedBusScope =
     mode === "buses" &&
     isBhopalIndore &&
@@ -86,9 +103,11 @@ export function TravelSearchActions({
       ? "Bus"
       : search.mode === "trains"
         ? "Train"
-        : search.providers_group?.length === 2
-          ? "Bus + Train"
-          : "",
+        : search.mode === "flights"
+          ? "Flight"
+          : search.providers_group?.length === 2
+            ? "Bus + Train"
+            : "",
   ]
     .filter(Boolean)
     .join(" | ");
@@ -139,7 +158,11 @@ export function TravelSearchActions({
             <div key={group.mode}>
               {displayGroups.length > 1 && (
                 <p className="mb-1 text-xs font-bold text-slate-800">
-                  {group.mode === "buses" ? "Bus providers" : "Train providers"}
+                  {group.mode === "buses"
+                    ? "Bus providers"
+                    : group.mode === "flights"
+                      ? "Flight providers"
+                      : "Train providers"}
                 </p>
               )}
               <div className="flex flex-wrap items-center gap-2">

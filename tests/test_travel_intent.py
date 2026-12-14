@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 
 from core.deep_links import (
     build_abhibus_url,
+    build_google_flights_url,
     build_irctc_url,
     build_provider_search_links,
     build_redbus_url,
@@ -82,7 +83,7 @@ class ProviderLinkTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_redbus_url("Bhopal", "Indore", "2027-02-30")
         with self.assertRaises(ValueError):
-            build_provider_search_links("Bhopal", "Indore", "2026-12-11", "flights")
+            build_provider_search_links("Bhopal", "Indore", "2026-12-11", "hotels")
 
     @patch("core.tools._search_local")
     def test_result_page_urls_are_not_exposed_as_bus_booking_links(
@@ -185,7 +186,7 @@ class TravelIntentSessionTests(unittest.TestCase):
                 self.assertEqual(response["travel_search"]["status"], "choose_mode")
                 self.assertIsNone(response["travel_search"]["mode"])
                 self.assertEqual(response["travel_search"]["providers"], [])
-                self.assertIn("Bus ya train?", response["answer"])
+                self.assertIn("bus ya train?", response["answer"].casefold())
 
     def test_explicit_bus_and_train_modes_show_their_provider_links(self) -> None:
         cases = (
@@ -363,7 +364,7 @@ class TravelIntentSessionTests(unittest.TestCase):
     def test_unsupported_flight_request_does_not_ask_for_a_date(self) -> None:
         request = update_travel_request(
             None,
-            "Mumbai se Indore flight bhi hai kya",
+            "Mumbai se Indore hotel bhi hai kya",
             today=self.today,
         )
         self.assertIsNotNone(request)
@@ -659,11 +660,11 @@ class TravelIntentSessionTests(unittest.TestCase):
                 self.assertIsNotNone(request)
                 response = build_travel_search_response(request)
                 self.assertEqual(response["travel_search"]["providers"], [])
-                self.assertIn("Bus ya train?", response["answer"])
+                self.assertIn("bus ya train?", response["answer"].casefold())
                 self.assertIsNone(request["provider"])
 
     def test_unsupported_modes_never_ask_for_a_date(self) -> None:
-        for mode in ("flight", "hotel", "car", "cab"):
+        for mode in ("hotel", "car", "cab"):
             with self.subTest(mode=mode):
                 request = update_travel_request(
                     None, f"Indore se Mumbai {mode} hai kya", today=self.today
@@ -863,6 +864,48 @@ class TravelIntentSessionTests(unittest.TestCase):
             "11-12-2026 | BPL → INDB",
             response["travel_search"]["providers"][0]["copy_text"],
         )
+
+    def test_google_flights_url_and_unknown_city_fallback(self) -> None:
+        self.assertEqual(
+            build_google_flights_url("BOM", "DEL", "2026-12-21"),
+            "https://www.google.com/travel/flights?q=Flights%20from%20BOM%20to%20DEL%20on%202026-12-21",
+        )
+        self.assertEqual(
+            build_google_flights_url("Bhopal", "Delhi", "2026-12-21"),
+            "https://www.google.com/travel/flights?q=Flights%20from%20BHO%20to%20DEL%20on%202026-12-21",
+        )
+        self.assertEqual(
+            build_google_flights_url("UnknownCity", "Delhi", "2026-12-21"),
+            "https://www.google.com/travel/flights",
+        )
+        links = build_provider_search_links("UnknownCity", "Delhi", "2026-12-21", "flights")
+        self.assertEqual(len(links), 1)
+        self.assertEqual(links[0]["provider"], "google_flights")
+        self.assertFalse(links[0]["prefilled"])
+
+    def test_flight_intent_and_airline_mentions_use_google_flights(self) -> None:
+        future_date = datetime.now(ZoneInfo("Asia/Kolkata")).date() + timedelta(days=7)
+        future_label = future_date.strftime("%d %b %Y")
+        for msg in (
+            f"Bhopal se Delhi flight {future_label}",
+            f"Bhopal se Delhi IndiGo {future_label}",
+            f"Bhopal se Delhi Air India flight {future_label}",
+        ):
+            with self.subTest(msg=msg):
+                request = update_travel_request(None, msg, today=self.today)
+                self.assertIsNotNone(request)
+                self.assertEqual(request["mode"], "flights")
+                self.assertEqual(request["origin"], "Bhopal")
+                self.assertEqual(request["destination"], "Delhi")
+                self.assertEqual(request["date"], future_date.isoformat())
+                response = build_travel_search_response(request)
+                self.assertEqual(response["travel_search"]["status"], "ready")
+                links = response["travel_search"]["providers"]
+                self.assertEqual(len(links), 1)
+                self.assertEqual(links[0]["provider"], "google_flights")
+                self.assertTrue(links[0]["prefilled"])
+                self.assertIn("Flights%20from%20BHO%20to%20DEL", links[0]["url"])
+                self.assertIn("Google Flights pe search pre-filled hai", links[0]["note"])
 
 
 if __name__ == "__main__":
