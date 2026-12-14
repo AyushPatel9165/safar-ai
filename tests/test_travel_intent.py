@@ -344,9 +344,12 @@ class TravelIntentSessionTests(unittest.TestCase):
         self.assertEqual(route["destination"], "Mysuru")
         self.assertIn("Nashik → Mysuru", route_response["travel_search"]["copy_text"])
 
+        future_label = (
+            datetime.now(ZoneInfo("Asia/Kolkata")).date() + timedelta(days=7)
+        ).strftime("%d %b %Y")
         verified = update_travel_request(
             None,
-            "Bhopal se Indore bus 11 Dec 2026 redBus",
+            f"Bhopal se Indore bus {future_label} redBus",
             today=self.today,
         )
         self.assertIsNotNone(verified)
@@ -408,11 +411,8 @@ class TravelIntentSessionTests(unittest.TestCase):
         unverified = build_travel_search_response(unverified_request)
         for link in unverified["travel_search"]["providers"]:
             self.assertFalse(link["prefilled"])
-            self.assertIn(
-                "Is exact route/date ke liye verified pre-filled link available nahi hai",
-                link["note"],
-            )
-            self.assertIn("Bhopal → Indore / 11 Dec 2026", link["note"])
+            self.assertIn("details manually bharni hongi", link["note"])
+            self.assertIn("Bhopal → Indore ke liye future travel dates", link["note"])
             self.assertEqual(
                 link["url"],
                 "https://www.abhibus.com/"
@@ -420,9 +420,12 @@ class TravelIntentSessionTests(unittest.TestCase):
                 else "https://www.redbus.in/",
             )
 
+        future_label = (
+            datetime.now(ZoneInfo("Asia/Kolkata")).date() + timedelta(days=7)
+        ).strftime("%d %b %Y")
         verified_request = update_travel_request(
             None,
-            "Bhopal se Indore bus 11 Dec 2026",
+            f"Bhopal se Indore bus {future_label}",
             today=self.today,
         )
         self.assertIsNotNone(verified_request)
@@ -456,11 +459,17 @@ class TravelIntentSessionTests(unittest.TestCase):
         )
 
     def test_prefilled_chat_links_are_limited_to_verified_route_and_date(self) -> None:
+        future_label = (
+            datetime.now(ZoneInfo("Asia/Kolkata")).date() + timedelta(days=7)
+        ).strftime("%d %b %Y")
+        past_label = (
+            datetime.now(ZoneInfo("Asia/Kolkata")).date() - timedelta(days=3)
+        ).strftime("%d %b %Y")
         for provider in ("AbhiBus", "redBus"):
             with self.subTest(provider=provider):
                 request = update_travel_request(
                     None,
-                    f"Bhopal se Indore bus 11 Dec 2026 {provider}",
+                    f"Bhopal se Indore bus {future_label} {provider}",
                     today=self.today,
                 )
                 self.assertIsNotNone(request)
@@ -472,7 +481,7 @@ class TravelIntentSessionTests(unittest.TestCase):
 
         request = update_travel_request(
             None,
-            "Bhopal se Indore bus 1 Feb 2027 redBus",
+            f"Bhopal se Indore bus {past_label} redBus",
             today=self.today,
         )
         self.assertIsNotNone(request)
@@ -597,9 +606,12 @@ class TravelIntentSessionTests(unittest.TestCase):
         )
 
     def test_named_provider_selection_and_mode_mismatch(self) -> None:
+        future_label = (
+            datetime.now(ZoneInfo("Asia/Kolkata")).date() + timedelta(days=7)
+        ).strftime("%d %b %Y")
         cases = (
             (
-                "Bhopal se Indore bus 11 Dec 2026 AbhiBus",
+                f"Bhopal se Indore bus {future_label} AbhiBus",
                 ["abhibus"],
                 True,
             ),
@@ -633,7 +645,7 @@ class TravelIntentSessionTests(unittest.TestCase):
                     (
                         "auto-filled hain"
                         if expected_prefilled
-                        else "verified pre-filled link available nahi hai"
+                        else "details manually bharni hongi"
                     ),
                     links[0]["note"],
                 )
@@ -802,9 +814,11 @@ class TravelIntentSessionTests(unittest.TestCase):
         )
 
     def test_provider_reply_completes_existing_bus_trip(self) -> None:
+        future_date = datetime.now(ZoneInfo("Asia/Kolkata")).date() + timedelta(days=7)
+        future_label = future_date.strftime("%d %B")
         request = update_travel_request(
             None,
-            "Bhopal se Indore 11 December ko bus",
+            f"Bhopal se Indore {future_label} ko bus",
             today=self.today,
         )
         request = update_travel_request(request, "redBus", today=self.today)
@@ -813,7 +827,7 @@ class TravelIntentSessionTests(unittest.TestCase):
         self.assertEqual(response["travel_search"]["status"], "ready")
         self.assertEqual(response["travel_search"]["origin"], "Bhopal")
         self.assertEqual(response["travel_search"]["destination"], "Indore")
-        self.assertEqual(response["travel_search"]["date"], "2026-12-11")
+        self.assertEqual(response["travel_search"]["date"], future_date.isoformat())
         self.assertEqual(
             [link["provider"] for link in response["travel_search"]["providers"]],
             ["redbus"],

@@ -499,11 +499,14 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
         if links:
             providers_group.append({"mode": mode, "providers": links})
 
-    verified_bus_link_scope = (
+    today_ist = datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
+    is_bhopal_indore = (
         str(request.get("origin", "")).strip().casefold() == "bhopal"
         and str(request.get("destination", "")).strip().casefold() == "indore"
-        and request.get("date") == "2026-12-11"
     )
+    req_date = str(request.get("date") or "")
+    is_future_or_today = bool(req_date) and req_date >= today_ist
+    verified_bus_link_scope = is_bhopal_indore and is_future_or_today
     for link in links:
         if link["provider"] == "irctc":
             link["prefilled"] = False
@@ -515,15 +518,20 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
                 else "https://www.redbus.in/"
             )
         if not link["prefilled"]:
-            link["note"] = (
-                "Is exact route/date ke liye verified pre-filled link available nahi hai. "
-                "Official provider page khulega aur details manually bharni hongi."
-            )
-            if link["provider"] in {"abhibus", "redbus"}:
-                link["note"] += (
-                    " Verified pre-filled links abhi sirf Bhopal → Indore / "
-                    "11 Dec 2026 ke liye hain. Baaki routes par official page "
-                    "khulega aur details manually bharni hongi."
+            if link["provider"] == "irctc":
+                link["note"] = (
+                    "Is exact route/date ke liye verified pre-filled link available nahi hai. "
+                    "Official provider page khulega aur details manually bharni hongi."
+                )
+            elif is_bhopal_indore and req_date and not is_future_or_today:
+                link["note"] = (
+                    "Pichhli date hai. Official page pe aaj ya future date select karein."
+                )
+            else:
+                link["note"] = (
+                    "Verified pre-filled links Bhopal → Indore ke liye future travel dates par "
+                    "available hain. Past date ya baaki routes par official page khulega aur "
+                    "details manually bharni hongi."
                 )
 
     hinglish = request.get("language") == "hinglish"

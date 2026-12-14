@@ -37,11 +37,17 @@ function displayProviderLink(
   mode: "buses" | "trains",
   search: Pick<TravelSearchDetails, "origin" | "destination" | "date">,
 ): ProviderSearchLink {
+  const todayIso = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+  }).format(new Date());
+  const isBhopalIndore =
+    search.origin?.trim().toLowerCase() === "bhopal" &&
+    search.destination?.trim().toLowerCase() === "indore";
+  const isFutureOrToday = Boolean(search.date) && String(search.date) >= todayIso;
   const verifiedBusScope =
     mode === "buses" &&
-    search.origin?.trim().toLowerCase() === "bhopal" &&
-    search.destination?.trim().toLowerCase() === "indore" &&
-    search.date === "2026-12-11" &&
+    isBhopalIndore &&
+    isFutureOrToday &&
     (link.provider === "abhibus" || link.provider === "redbus");
   const prefilled = link.prefilled && verifiedBusScope;
   if (prefilled) return link;
@@ -53,13 +59,13 @@ function displayProviderLink(
         ? "https://www.redbus.in/"
         : "https://www.irctc.co.in/nget/train-search";
   const note =
-    "Is exact route/date ke liye verified pre-filled link available nahi hai. " +
-    "Official provider page khulega aur details manually bharni hongi." +
-    (link.provider === "irctc"
-      ? ""
-      : " Verified pre-filled links abhi sirf Bhopal → Indore / " +
-        "11 Dec 2026 ke liye hain. Baaki routes par official page khulega aur " +
-        "details manually bharni hongi.");
+    link.provider === "irctc"
+      ? "Is exact route/date ke liye verified pre-filled link available nahi hai. " +
+        "Official provider page khulega aur details manually bharni hongi."
+      : isBhopalIndore && Boolean(search.date) && !isFutureOrToday
+        ? "Pichhli date hai. Official page pe aaj ya future date select karein."
+        : "Verified pre-filled links Bhopal → Indore ke liye future travel dates par available hain. " +
+          "Past date ya baaki routes par official page khulega aur details manually bharni hongi.";
   return { ...link, url, prefilled: false, note };
 }
 
