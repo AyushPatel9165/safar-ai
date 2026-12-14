@@ -56,7 +56,7 @@ function displayProviderLink(
     if (link.prefilled && isFutureOrToday) {
       return {
         ...link,
-        note: link.note || "Google Flights pe search pre-filled hai.",
+        note: link.note || "Google Flights pe one-way search pre-filled hai.",
       };
     }
     return {

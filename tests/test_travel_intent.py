@@ -868,12 +868,16 @@ class TravelIntentSessionTests(unittest.TestCase):
 
     def test_google_flights_url_and_unknown_city_fallback(self) -> None:
         self.assertEqual(
+            build_google_flights_url("BHO", "IDR", "2026-12-21"),
+            "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI2LTEyLTIxagcIARIDQkhPcgcIARIDSURSQAFIAXABggELCP___________wGYAQI&tfu=EgYIABAAGAA",
+        )
+        self.assertEqual(
             build_google_flights_url("BOM", "DEL", "2026-12-21"),
-            "https://www.google.com/travel/flights?q=Flights%20from%20BOM%20to%20DEL%20on%202026-12-21",
+            "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI2LTEyLTIxagcIARIDQk9NcgcIARIDREVMQAFIAXABggELCP___________wGYAQI&tfu=EgYIABAAGAA",
         )
         self.assertEqual(
             build_google_flights_url("Bhopal", "Delhi", "2026-12-21"),
-            "https://www.google.com/travel/flights?q=Flights%20from%20BHO%20to%20DEL%20on%202026-12-21",
+            "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI2LTEyLTIxagcIARIDQkhPcgcIARIDREVMQAFIAXABggELCP___________wGYAQI&tfu=EgYIABAAGAA",
         )
         self.assertEqual(
             build_google_flights_url("UnknownCity", "Delhi", "2026-12-21"),
@@ -905,8 +909,8 @@ class TravelIntentSessionTests(unittest.TestCase):
                 self.assertEqual(len(links), 1)
                 self.assertEqual(links[0]["provider"], "google_flights")
                 self.assertTrue(links[0]["prefilled"])
-                self.assertIn("Flights%20from%20BHO%20to%20DEL", links[0]["url"])
-                self.assertIn("Google Flights pe search pre-filled hai", links[0]["note"])
+                self.assertIn("https://www.google.com/travel/flights/search?tfs=", links[0]["url"])
+                self.assertIn("Google Flights pe one-way search pre-filled hai", links[0]["note"])
 
     def test_indigo_selection_and_sab_dikhao_include_all_providers(self) -> None:
         future_date = datetime.now(ZoneInfo("Asia/Kolkata")).date() + timedelta(days=7)

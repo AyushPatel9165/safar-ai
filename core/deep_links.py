@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import re
 from datetime import datetime
@@ -375,11 +376,21 @@ def build_google_flights_url(
     dest_code = get_iata_code(destination)
     if not origin_code or not dest_code:
         return "https://www.google.com/travel/flights"
-    query = quote(
-        f"Flights from {origin_code} to {dest_code} on {parsed_date.strftime('%Y-%m-%d')}",
-        safe="",
+    date_bytes = parsed_date.strftime("%Y-%m-%d").encode("ascii")
+    orig_bytes = origin_code.encode("ascii")
+    dest_bytes = dest_code.encode("ascii")
+    raw_tfs = (
+        b"\x08\x1c\x10\x02\x1a\x1e\x12\n"
+        + date_bytes
+        + b"j\x07\x08\x01\x12\x03"
+        + orig_bytes
+        + b"r\x07\x08\x01\x12\x03"
+        + dest_bytes
+        + b"@\x01H\x01p\x01\x82\x01\x0b\x08\xff\xff\xff\xff\xff\xff\xff\xff\xff\x01\x98\x01\x02"
     )
-    return f"https://www.google.com/travel/flights?q={query}"
+    tfs = base64.urlsafe_b64encode(raw_tfs).decode("ascii").rstrip("=")
+    query = urlencode({"tfs": tfs, "tfu": "EgYIABAAGAA"})
+    return f"https://www.google.com/travel/flights/search?{query}"
 
 
 def build_provider_search_links(
@@ -460,7 +471,7 @@ def build_provider_search_links(
             )
         if provider_name == "google_flights":
             return (
-                "Google Flights pe search pre-filled hai."
+                "Google Flights pe one-way search pre-filled hai."
                 if is_prefilled
                 else "Airport code match nahi hua. Google Flights khulega — cities manually select karein."
             )
