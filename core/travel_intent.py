@@ -626,17 +626,21 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
             "(e.g. 13 December 2026)"
         )
     elif status == "unsupported_mode":
-        unsupported_label = {
-            "hotels": "hotel",
-            "cars": "car",
-        }[unsupported_mode]
-        answer = (
-            f"Abhi main flight, bus ya train tickets dhoondh sakta hun; "
-            f"{unsupported_label} search supported nahi hai."
-            if hinglish
-            else f"I can currently search flight, bus or train tickets; "
-            f"{unsupported_label} search is not supported."
-        )
+        if unsupported_mode == "hotels":
+            answer = (
+                "Hotel search coming soon. Filhaal bus, train, ya flight search kar sakte hain."
+            )
+        else:
+            unsupported_label = {
+                "cars": "car",
+            }[unsupported_mode]
+            answer = (
+                f"Abhi main flight, bus ya train tickets dhoondh sakta hun; "
+                f"{unsupported_label} search supported nahi hai."
+                if hinglish
+                else f"I can currently search flight, bus or train tickets; "
+                f"{unsupported_label} search is not supported."
+            )
     elif status == "choose_provider":
         answer = (
             "Bus ke liye kaunsa provider chahenge: AbhiBus ya redBus?"

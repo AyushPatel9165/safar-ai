@@ -42,7 +42,10 @@ export default function HomePage() {
             Plan your next trip with Safar AI
           </h1>
           <p className="mt-2 max-w-3xl text-balance text-sm text-blue-100 sm:text-base">
-            Search flights, trains, buses, and hotels, or ask the AI Assistant about bus and train providers.
+            Search flights, trains, and buses, or ask the AI Assistant.{" "}
+            <span className="inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold text-amber-200">
+              Hotels: Coming soon
+            </span>
           </p>
           <div className="mt-6">
             <SpeakYourTrip />
@@ -72,7 +75,12 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <h2 className="text-lg font-black text-slate-800">Popular Routes</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-black text-slate-800">Popular Routes</h2>
+          <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">
+            Hotels · Coming soon
+          </span>
+        </div>
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {quickRoutes.map((route) => (
             <Link
