@@ -26,7 +26,7 @@ export interface TrainClassInfo {
 }
 
 export interface ProviderSearchLink {
-  provider: "abhibus" | "redbus" | "irctc" | "google_flights";
+  provider: "abhibus" | "redbus" | "irctc" | "google_flights" | "indigo";
   label: string;
   url: string;
   prefilled: boolean;

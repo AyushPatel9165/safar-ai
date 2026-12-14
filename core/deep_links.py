@@ -350,6 +350,11 @@ def build_irctc_url(origin: str, destination: str, travel_date: str) -> str:
     return "https://www.irctc.co.in/nget/train-search"
 
 
+def build_indigo_url(origin: str, destination: str, travel_date: str) -> str:
+    _validate_link_inputs(origin, destination, travel_date)
+    return "https://www.goindigo.in/"
+
+
 def get_iata_code(city: str) -> str | None:
     cleaned = (city or "").strip()
     if not cleaned:
@@ -412,12 +417,19 @@ def build_provider_search_links(
         )
     elif normalized_mode == "flights":
         flights_url = build_google_flights_url(origin, destination, travel_date)
+        indigo_url = build_indigo_url(origin, destination, travel_date)
         providers = (
             (
                 "google_flights",
                 "Google Flights",
                 flights_url,
                 flights_url != "https://www.google.com/travel/flights",
+            ),
+            (
+                "indigo",
+                "IndiGo",
+                indigo_url,
+                False,
             ),
         )
     else:
@@ -441,6 +453,11 @@ def build_provider_search_links(
             copy_text = f"{copy_text} | {orig_iata} → {dest_iata}"
 
     def _note(provider_name: str, is_prefilled: bool) -> str:
+        if provider_name == "indigo":
+            return (
+                "Is exact route/date ke liye verified pre-filled link available nahi hai. "
+                "Official IndiGo page khulega aur details manually bharni hongi."
+            )
         if provider_name == "google_flights":
             return (
                 "Google Flights pe search pre-filled hai."

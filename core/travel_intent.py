@@ -244,6 +244,8 @@ def _is_mode_only_followup(text: str) -> bool:
 
 
 def _provider_from_message(text: str) -> str | None:
+    if re.search(r"\bindigo\b", text, re.IGNORECASE):
+        return "indigo"
     if re.search(r"\bgoogle\s*flights\b", text, re.IGNORECASE):
         return "google_flights"
     if re.search(r"\bir\s*ctc\b", text, re.IGNORECASE):
@@ -297,7 +299,7 @@ def update_travel_request(
         "trains"
         if provider == "irctc"
         else "flights"
-        if provider == "google_flights"
+        if provider in {"google_flights", "indigo"}
         else "buses"
         if provider
         else None
@@ -342,7 +344,8 @@ def update_travel_request(
         if travel_date:
             day_only = None
     month_context = _month_context_from_message(message, today)
-    asks_for_both = bool(re.search(r"\b(dono|both|sab)\b", message, re.IGNORECASE))
+    asks_for_both = bool(re.search(r"\b(dono|both|sab|all)\b", message, re.IGNORECASE))
+    asks_for_all = bool(re.search(r"\b(sab|all)\b", message, re.IGNORECASE))
     language = (
         "hinglish"
         if re.search(r"\b(se|ko|par|kahan|kaunsa|kaunsi|batao|chahiye|hai)\b", message, re.I)
@@ -429,12 +432,17 @@ def update_travel_request(
         }
     if asks_for_both and not mode and not (existing and existing.get("mode")):
         updated["both_modes"] = True
+        if asks_for_all:
+            updated["all_modes"] = True
+    elif existing and existing.get("all_modes") and not mode:
+        updated["all_modes"] = True
     if unsupported_mode:
         updated["mode"] = None
         updated["provider"] = None
         updated["unsupported_mode"] = unsupported_mode
         updated["provider_mismatch"] = None
         updated["both_modes"] = False
+        updated["all_modes"] = False
     if language:
         updated["language"] = language
     if provider_mismatch:
@@ -442,8 +450,11 @@ def update_travel_request(
     elif updated["mode"] == "trains":
         updated["provider"] = "irctc"
     elif updated["mode"] == "flights":
-        updated["provider"] = "google_flights"
-    elif updated["provider"] in {"irctc", "google_flights"}:
+        if provider == "indigo" or updated["provider"] == "indigo":
+            updated["provider"] = "indigo"
+        else:
+            updated["provider"] = "google_flights"
+    elif updated["provider"] in {"irctc", "google_flights", "indigo"}:
         updated["provider"] = None
 
     return updated
@@ -490,7 +501,8 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
         and request.get("origin")
         and request.get("destination")
     ):
-        for group_mode in ("buses", "trains"):
+        group_modes = ("buses", "trains", "flights") if request.get("all_modes") else ("buses", "trains")
+        for group_mode in group_modes:
             if request.get("date"):
                 group_links = build_provider_search_links(
                     request["origin"],
@@ -530,6 +542,14 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
     is_future_or_today = bool(req_date) and req_date >= today_ist
     verified_bus_link_scope = is_bhopal_indore and is_future_or_today
     for link in links:
+        if link["provider"] == "indigo":
+            link["prefilled"] = False
+            link["url"] = "https://www.goindigo.in/"
+            link["note"] = (
+                "Is exact route/date ke liye verified pre-filled link available nahi hai. "
+                "Official IndiGo page khulega aur details manually bharni hongi."
+            )
+            continue
         if link["provider"] == "google_flights":
             if req_date and not is_future_or_today:
                 link["prefilled"] = False
@@ -572,12 +592,13 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
             "redbus": "redBus",
             "irctc": "IRCTC",
             "google_flights": "Google Flights",
+            "indigo": "IndiGo",
         }[mismatch["provider"]]
         provider_mode_label = (
             "train"
             if mismatch["provider"] == "irctc"
             else "flight"
-            if mismatch["provider"] == "google_flights"
+            if mismatch["provider"] in {"google_flights", "indigo"}
             else "bus"
         )
         answer = (

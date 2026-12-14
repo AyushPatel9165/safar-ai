@@ -42,6 +42,16 @@ function displayProviderLink(
     timeZone: "Asia/Kolkata",
   }).format(new Date());
   const isFutureOrToday = Boolean(search.date) && String(search.date) >= todayIso;
+  if (mode === "flights" && link.provider === "indigo") {
+    return {
+      ...link,
+      url: "https://www.goindigo.in/",
+      prefilled: false,
+      note:
+        link.note ||
+        "Is exact route/date ke liye verified pre-filled link available nahi hai. Official IndiGo page khulega aur details manually bharni hongi.",
+    };
+  }
   if (mode === "flights" && link.provider === "google_flights") {
     if (link.prefilled && isFutureOrToday) {
       return {
@@ -105,9 +115,11 @@ export function TravelSearchActions({
         ? "Train"
         : search.mode === "flights"
           ? "Flight"
-          : search.providers_group?.length === 2
-            ? "Bus + Train"
-            : "",
+          : search.providers_group?.length === 3
+            ? "Bus + Train + Flight"
+            : search.providers_group?.length === 2
+              ? "Bus + Train"
+              : "",
   ]
     .filter(Boolean)
     .join(" | ");

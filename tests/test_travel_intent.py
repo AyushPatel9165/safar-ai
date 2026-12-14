@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 from core.deep_links import (
     build_abhibus_url,
     build_google_flights_url,
+    build_indigo_url,
     build_irctc_url,
     build_provider_search_links,
     build_redbus_url,
@@ -879,16 +880,16 @@ class TravelIntentSessionTests(unittest.TestCase):
             "https://www.google.com/travel/flights",
         )
         links = build_provider_search_links("UnknownCity", "Delhi", "2026-12-21", "flights")
-        self.assertEqual(len(links), 1)
-        self.assertEqual(links[0]["provider"], "google_flights")
-        self.assertFalse(links[0]["prefilled"])
+        self.assertEqual(len(links), 2)
+        self.assertEqual([link["provider"] for link in links], ["google_flights", "indigo"])
+        self.assertEqual([link["prefilled"] for link in links], [False, False])
+        self.assertEqual(build_indigo_url("Bhopal", "Delhi", "2026-12-21"), "https://www.goindigo.in/")
 
     def test_flight_intent_and_airline_mentions_use_google_flights(self) -> None:
         future_date = datetime.now(ZoneInfo("Asia/Kolkata")).date() + timedelta(days=7)
         future_label = future_date.strftime("%d %b %Y")
         for msg in (
             f"Bhopal se Delhi flight {future_label}",
-            f"Bhopal se Delhi IndiGo {future_label}",
             f"Bhopal se Delhi Air India flight {future_label}",
         ):
             with self.subTest(msg=msg):
@@ -906,6 +907,33 @@ class TravelIntentSessionTests(unittest.TestCase):
                 self.assertTrue(links[0]["prefilled"])
                 self.assertIn("Flights%20from%20BHO%20to%20DEL", links[0]["url"])
                 self.assertIn("Google Flights pe search pre-filled hai", links[0]["note"])
+
+    def test_indigo_selection_and_sab_dikhao_include_all_providers(self) -> None:
+        future_date = datetime.now(ZoneInfo("Asia/Kolkata")).date() + timedelta(days=7)
+        future_label = future_date.strftime("%d %b %Y")
+
+        indigo_req = update_travel_request(
+            None, f"Bhopal se Delhi IndiGo {future_label}", today=self.today
+        )
+        self.assertIsNotNone(indigo_req)
+        self.assertEqual(indigo_req["mode"], "flights")
+        self.assertEqual(indigo_req["provider"], "indigo")
+        indigo_resp = build_travel_search_response(indigo_req)
+        indigo_links = indigo_resp["travel_search"]["providers"]
+        self.assertEqual([link["provider"] for link in indigo_links], ["indigo"])
+        self.assertFalse(indigo_links[0]["prefilled"])
+        self.assertEqual(indigo_links[0]["url"], "https://www.goindigo.in/")
+
+        sab_req = update_travel_request(
+            None, f"Bhopal se Indore {future_label}", today=self.today
+        )
+        sab_req = update_travel_request(sab_req, "sab dikhao", today=self.today)
+        self.assertIsNotNone(sab_req)
+        sab_resp = build_travel_search_response(sab_req)
+        self.assertEqual(
+            [link["provider"] for link in sab_resp["travel_search"]["providers"]],
+            ["abhibus", "redbus", "irctc", "google_flights", "indigo"],
+        )
 
 
 if __name__ == "__main__":
