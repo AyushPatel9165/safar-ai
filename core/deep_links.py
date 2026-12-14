@@ -378,9 +378,12 @@ def build_provider_search_links(
             "url": url,
             "prefilled": prefilled,
             "note": (
-                "The route and date are pre-filled on the official provider site."
+                "Route aur date auto-filled hain. Click karke direct results khulenge."
                 if prefilled
-                else "The official page opens, but route and date are not pre-filled."
+                else (
+                    "Yeh route auto-fill nahi hota. Provider homepage khulega — details manually bharni hongi. "
+                    "Tip: Bhopal-Indore jaise verified route try karo — wahan direct results khulte hain."
+                )
             ),
             "copy_text": copy_text,
         }
