@@ -939,6 +939,34 @@ class TravelIntentSessionTests(unittest.TestCase):
             ["abhibus", "redbus", "irctc", "google_flights", "indigo"],
         )
 
+    def test_short_route_flight_warning_shown_only_when_no_direct_flight(self) -> None:
+        future_date = datetime.now(ZoneInfo("Asia/Kolkata")).date() + timedelta(days=7)
+        future_label = future_date.strftime("%d %b %Y")
+
+        for msg in (
+            f"Bhopal se Indore flight {future_label}",
+            f"Indore se Bhopal flight {future_label}",
+            f"Mumbai se Pune flight {future_label}",
+            f"Delhi se Jaipur flight {future_label}",
+            f"Chennai se Bangalore flight {future_label}",
+        ):
+            with self.subTest(msg=msg):
+                req = update_travel_request(None, msg, today=self.today)
+                self.assertIsNotNone(req)
+                resp = build_travel_search_response(req)
+                self.assertIn("direct flight nahi hai", resp["answer"])
+                self.assertEqual(resp["travel_search"]["providers"][0]["provider"], "google_flights")
+
+        for msg in (
+            f"Mumbai se Delhi flight {future_label}",
+            f"Delhi se Bangalore flight {future_label}",
+        ):
+            with self.subTest(msg=msg):
+                req = update_travel_request(None, msg, today=self.today)
+                self.assertIsNotNone(req)
+                resp = build_travel_search_response(req)
+                self.assertNotIn("direct flight nahi hai", resp["answer"])
+
 
 if __name__ == "__main__":
     unittest.main()

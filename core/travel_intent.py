@@ -7,7 +7,36 @@ from datetime import date, datetime, timedelta
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from core.deep_links import CITY_DEEP_LINK_MAP, build_provider_search_links
+from core.deep_links import CITY_DEEP_LINK_MAP, build_provider_search_links, get_iata_code
+
+_SHORT_ROUTE_CODE_ALIASES = {
+    "mysore": "MYQ",
+    "mysuru": "MYQ",
+    "agra": "AGR",
+}
+
+SHORT_ROUTES_WITHOUT_DIRECT_FLIGHTS: frozenset[tuple[str, str]] = frozenset(
+    pair
+    for a, b in (
+        ("BHO", "IDR"),
+        ("DEL", "JAI"),
+        ("BOM", "PNQ"),
+        ("BLR", "MYQ"),
+        ("DEL", "AGR"),
+        ("MAA", "BLR"),
+    )
+    for pair in ((a, b), (b, a))
+)
+
+
+def _is_short_route_without_direct_flight(origin: str | None, destination: str | None) -> bool:
+    if not origin or not destination:
+        return False
+    orig_code = get_iata_code(origin) or _SHORT_ROUTE_CODE_ALIASES.get(origin.strip().casefold())
+    dest_code = get_iata_code(destination) or _SHORT_ROUTE_CODE_ALIASES.get(destination.strip().casefold())
+    if not orig_code or not dest_code:
+        return False
+    return (orig_code, dest_code) in SHORT_ROUTES_WITHOUT_DIRECT_FLIGHTS
 
 MONTHS = {
     name.casefold(): number
@@ -685,6 +714,19 @@ def build_travel_search_response(request: dict[str, Any]) -> dict[str, Any]:
             else f" Using the previous session date: {retained_date}. "
             "Send a new date to change it."
         )
+    if (
+        mode == "flights"
+        and status == "ready"
+        and _is_short_route_without_direct_flight(
+            request.get("origin"), request.get("destination")
+        )
+    ):
+        warning_prefix = (
+            f"Note: {request['origin']} → {request['destination']} ke beech direct flight nahi hai. "
+            "Connections (typically via Delhi/Mumbai) 8-10 ghante aur ₹10,000+ lagte hain. "
+            "Bus (~4 hr, ₹500) ya train (~3 hr, ₹400) better options hain. Phir bhi flight check karna ho to:"
+        )
+        answer = f"{warning_prefix}\n\n{answer}"
     copy_text = " → ".join(
         value for value in (request.get("origin"), request.get("destination")) if value
     )
