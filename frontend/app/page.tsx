@@ -28,10 +28,10 @@ export default function HomePage() {
   ];
 
   const quickRoutes = [
-    { label: "Bhopal → Delhi", mode: "flights", from: "Bhopal", to: "Delhi", tag: "Flights · Sample / Coming soon" },
+    { label: "Bhopal → Delhi", mode: "flights", from: "Bhopal", to: "Delhi", tag: "Flights · Google Flights verified / IndiGo manual" },
     { label: "Indore → Mumbai", mode: "trains", from: "Indore", to: "Mumbai", tag: "Trains" },
     { label: "Pune → Mumbai", mode: "buses", from: "Pune", to: "Mumbai", tag: "Buses" },
-    { label: "Delhi → Bangalore", mode: "flights", from: "Delhi", to: "Bangalore", tag: "Flights · Sample / Coming soon" },
+    { label: "Delhi → Bangalore", mode: "flights", from: "Delhi", to: "Bangalore", tag: "Flights · Google Flights verified / IndiGo manual" },
   ];
 
   return (
