@@ -1,5 +1,5 @@
 import unittest
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from unittest.mock import Mock, patch
 from zoneinfo import ZoneInfo
 
@@ -9,7 +9,7 @@ from core.deep_links import (
     build_provider_search_links,
     build_redbus_url,
 )
-from core.tools import search_buses
+from core.tools import search_buses, search_trains
 from core.travel_intent import build_travel_search_response, update_travel_request
 from scripts.scrape_buses import normalize_and_merge
 
@@ -116,6 +116,55 @@ class ProviderLinkTests(unittest.TestCase):
             "https://www.redbus.in/bus-tickets/sample-route",
         )
         self.assertNotIn("book_url", result[0])
+
+    @patch("core.tools._search_local")
+    def test_bhopal_indore_future_date_prefilled_true(self, search_local: Mock) -> None:
+        future = datetime.now(ZoneInfo("Asia/Kolkata")).date() + timedelta(days=7)
+        future_iso = future.isoformat()
+        search_local.return_value = {"results": [{"operator": "Sample Bus"}]}
+
+        result = search_buses("Bhopal", "Indore", future_iso)
+        links = result["search_links"]
+
+        self.assertEqual([link["prefilled"] for link in links], [True, True])
+        self.assertEqual(links[0]["url"], build_abhibus_url("Bhopal", "Indore", future_iso))
+        self.assertEqual(links[1]["url"], build_redbus_url("Bhopal", "Indore", future_iso))
+
+    @patch("core.tools._search_local")
+    def test_bhopal_indore_past_date_prefilled_false(self, search_local: Mock) -> None:
+        past_iso = (datetime.now(ZoneInfo("Asia/Kolkata")).date() - timedelta(days=3)).isoformat()
+        search_local.return_value = {"results": [{"operator": "Sample Bus"}]}
+
+        result = search_buses("Bhopal", "Indore", past_iso)
+        links = result["search_links"]
+
+        self.assertEqual([link["prefilled"] for link in links], [False, False])
+        self.assertEqual([link["url"] for link in links], ["https://www.abhibus.com/", "https://www.redbus.in/"])
+        self.assertIn("Pichhli date hai", links[0]["note"])
+
+    @patch("core.tools._search_local")
+    def test_mumbai_pune_prefilled_false(self, search_local: Mock) -> None:
+        future_iso = (datetime.now(ZoneInfo("Asia/Kolkata")).date() + timedelta(days=7)).isoformat()
+        search_local.return_value = {"results": [{"operator": "Sample Bus"}]}
+
+        result = search_buses("Mumbai", "Pune", future_iso)
+        links = result["search_links"]
+
+        self.assertEqual([link["prefilled"] for link in links], [False, False])
+        self.assertEqual([link["url"] for link in links], ["https://www.abhibus.com/", "https://www.redbus.in/"])
+        self.assertIn("Bhopal → Indore", links[0]["note"])
+
+    @patch("core.tools._search_local")
+    def test_irctc_any_date_prefilled_false(self, search_local: Mock) -> None:
+        future_iso = (datetime.now(ZoneInfo("Asia/Kolkata")).date() + timedelta(days=7)).isoformat()
+        search_local.return_value = {"results": [{"train_name": "Express"}]}
+
+        result = search_trains("Bhopal", "Indore", future_iso)
+        links = result["search_links"]
+
+        self.assertEqual([link["provider"] for link in links], ["irctc"])
+        self.assertEqual([link["prefilled"] for link in links], [False])
+        self.assertEqual(links[0]["url"], "https://www.irctc.co.in/nget/train-search")
 
 
 class TravelIntentSessionTests(unittest.TestCase):

@@ -1,5 +1,7 @@
 import unittest
+from datetime import datetime, timedelta
 from unittest.mock import patch
+from zoneinfo import ZoneInfo
 
 from fastapi.testclient import TestClient
 
@@ -7,8 +9,10 @@ from api import app
 
 
 MANUAL_ENTRY_NOTE = (
-    "Is exact route/date ke liye verified pre-filled link available nahi hai. "
-    "Official provider page khulega aur details manually bharni hongi."
+    "Verified pre-filled links Bhopal → Indore ke liye hain. Baaki routes manual entry."
+)
+PAST_DATE_NOTE = (
+    "Pichhli date hai. Official page pe aaj ya future date select karein."
 )
 
 
@@ -18,6 +22,9 @@ class SearchProviderLinkMetadataTests(unittest.TestCase):
         self.search_results = {
             "results": [{"operator": "Test operator", "price_inr": 100}]
         }
+        today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+        self.future_date = (today + timedelta(days=7)).isoformat()
+        self.past_date = (today - timedelta(days=3)).isoformat()
 
     def get_links(
         self, endpoint: str, origin: str, destination: str, travel_date: str
@@ -37,14 +44,16 @@ class SearchProviderLinkMetadataTests(unittest.TestCase):
         self.assertEqual(payload["results"][0]["search_links"], links)
         return links
 
-    def assert_manual_links(self, links: list[dict], expected_homepages: list[str]) -> None:
+    def assert_manual_links(
+        self, links: list[dict], expected_homepages: list[str], expected_note: str = MANUAL_ENTRY_NOTE
+    ) -> None:
         self.assertEqual([link["prefilled"] for link in links], [False] * len(links))
         self.assertEqual([link["url"] for link in links], expected_homepages)
-        self.assertEqual([link["note"] for link in links], [MANUAL_ENTRY_NOTE] * len(links))
+        self.assertEqual([link["note"] for link in links], [expected_note] * len(links))
 
     def test_verified_bhopal_indore_bus_date_keeps_prefilled_provider_links(self) -> None:
         links = self.get_links(
-            "/search/buses", "Bhopal", "Indore", "2026-12-11"
+            "/search/buses", "Bhopal", "Indore", self.future_date
         )
 
         self.assertEqual(
@@ -56,17 +65,18 @@ class SearchProviderLinkMetadataTests(unittest.TestCase):
 
     def test_other_date_uses_bus_provider_homepages(self) -> None:
         links = self.get_links(
-            "/search/buses", "Bhopal", "Indore", "2027-02-01"
+            "/search/buses", "Bhopal", "Indore", self.past_date
         )
 
         self.assert_manual_links(
             links,
             ["https://www.abhibus.com/", "https://www.redbus.in/"],
+            expected_note=PAST_DATE_NOTE,
         )
 
     def test_other_route_uses_bus_provider_homepages(self) -> None:
         links = self.get_links(
-            "/search/buses", "Bhopal", "Mumbai", "2026-12-11"
+            "/search/buses", "Bhopal", "Mumbai", self.future_date
         )
 
         self.assert_manual_links(
@@ -76,7 +86,7 @@ class SearchProviderLinkMetadataTests(unittest.TestCase):
 
     def test_train_search_never_claims_prefilled_irctc_link(self) -> None:
         links = self.get_links(
-            "/search/trains", "Bhopal", "Indore", "2026-12-11"
+            "/search/trains", "Bhopal", "Indore", self.future_date
         )
 
         self.assertEqual([link["provider"] for link in links], ["irctc"])

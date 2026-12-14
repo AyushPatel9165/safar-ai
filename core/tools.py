@@ -4,6 +4,7 @@ import re
 from datetime import date as date_type, datetime, timezone
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import requests
 from dotenv import load_dotenv
@@ -541,12 +542,17 @@ def _attach_provider_search_links(
     if error and not error.casefold().startswith(f"no {mode[:-1]}s found"):
         return result
     links = build_provider_search_links(origin, destination, travel_date, mode)
-    verified_bus_scope = (
-        mode == "buses"
-        and origin.strip().casefold() == "bhopal"
+    is_bhopal_indore = (
+        origin.strip().casefold() == "bhopal"
         and destination.strip().casefold() == "indore"
-        and travel_date == "2026-12-11"
     )
+    try:
+        parsed_date = date_type.fromisoformat(travel_date.strip())
+    except (AttributeError, TypeError, ValueError):
+        parsed_date = None
+    today_ist = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    is_future_or_today = parsed_date is not None and parsed_date >= today_ist
+    verified_bus_scope = mode == "buses" and is_bhopal_indore and is_future_or_today
     for link in links:
         provider = link["provider"]
         verified_bus_provider = (
@@ -559,10 +565,14 @@ def _attach_provider_search_links(
                 "redbus": "https://www.redbus.in/",
                 "irctc": "https://www.irctc.co.in/nget/train-search",
             }[provider]
-            link["note"] = (
-                "Is exact route/date ke liye verified pre-filled link available nahi hai. "
-                "Official provider page khulega aur details manually bharni hongi."
-            )
+            if mode == "buses" and is_bhopal_indore and not is_future_or_today:
+                link["note"] = (
+                    "Pichhli date hai. Official page pe aaj ya future date select karein."
+                )
+            else:
+                link["note"] = (
+                    "Verified pre-filled links Bhopal → Indore ke liye hain. Baaki routes manual entry."
+                )
     items = result.get("results")
     if isinstance(items, list):
         result["results"] = [

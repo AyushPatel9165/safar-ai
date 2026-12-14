@@ -7,6 +7,7 @@ import asyncio
 import json
 import re
 import traceback
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -20,8 +21,16 @@ from playwright.async_api import (
 
 ROOT = Path(__file__).resolve().parent.parent
 EVIDENCE_DIR = ROOT / "verification"
-TRAVEL_DATE_DD_MM_YYYY = "11/12/2026"
-TRAVEL_DATE_MM_DD_YYYY = "12/11/2026"
+FUTURE = datetime.now() + timedelta(days=7)
+TRAVEL_DATE_DD_MM_YYYY = FUTURE.strftime("%d/%m/%Y")
+TRAVEL_DATE_MM_DD_YYYY = FUTURE.strftime("%m/%d/%Y")
+TRAVEL_DATE_DD_MON_YYYY = FUTURE.strftime("%d-%b-%Y")
+TRAVEL_DATE_DD_MM_YYYY_DASH = FUTURE.strftime("%d-%m-%Y")
+FUTURE_DAY = str(FUTURE.day)
+FUTURE_MONTH_NAME = FUTURE.strftime("%B")
+FUTURE_MONTH_ABBR = FUTURE.strftime("%b").casefold()
+FUTURE_MONTH_NUM = FUTURE.strftime("%m")
+FUTURE_YEAR = str(FUTURE.year)
 
 PROVIDERS: dict[str, dict[str, Any]] = {
     "abhibus": {
@@ -56,9 +65,14 @@ SUGGESTION_SELECTOR = "li.ui-menu-item, [role='option'], .suggestion-list li"
 
 
 def has_requested_date(value: str) -> bool:
+    day_re = rf"0?{FUTURE.day}"
+    month_num_re = rf"0?{FUTURE.month}"
+    month_abbr_re = re.escape(FUTURE.strftime("%b").casefold())
+    month_full_re = re.escape(FUTURE.strftime("%B").casefold())
+    year_re = re.escape(FUTURE_YEAR)
     return bool(
         re.search(
-            r"\b11(?:/12/2026|-12-2026|[- ]dec(?:ember)?[ ,/-]*2026)\b",
+            rf"\b{day_re}(?:/{month_num_re}/{year_re}|-{month_num_re}-{year_re}|[- ](?:{month_abbr_re}|{month_full_re})[ ,/-]*{year_re})\b",
             value.casefold(),
         )
     )
@@ -80,6 +94,7 @@ async def dismiss_overlays(page: Page) -> None:
         'button:has-text("Accept")',
         'button:has-text("I Agree")',
         'button:has-text("OK")',
+        ".ui-dialog-titlebar-close",
         ".close",
         '[aria-label="Close"]',
     ]
@@ -90,6 +105,12 @@ async def dismiss_overlays(page: Page) -> None:
             await page.wait_for_timeout(250)
         except (PlaywrightTimeoutError, Exception):
             continue
+    try:
+        if await page.locator(".ui-dialog-mask").count() > 0:
+            await page.keyboard.press("Escape")
+            await page.wait_for_timeout(300)
+    except Exception:
+        pass
 
 
 async def select_city(page: Page, selectors: list[str], city: str) -> dict[str, Any]:
@@ -118,14 +139,21 @@ async def enter_date(page: Page, selectors: list[str]) -> dict[str, Any]:
     date_type = await locator.get_attribute("type") or "text"
     readonly = await locator.get_attribute("readonly") is not None
     await locator.click()
+    await page.wait_for_timeout(500)
 
     attempts: list[str] = []
     calendar_text = await page.locator("body").inner_text()
-    if "December" in calendar_text and "2026" in calendar_text:
-        day = page.get_by_text("11", exact=True).first
-        await day.click(timeout=3000)
+    if FUTURE_MONTH_NAME in calendar_text and FUTURE_YEAR in calendar_text:
+        abhibus_day = page.locator(
+            f'a[data-date="{FUTURE.day}"][data-month="{FUTURE.month}"][data-year="{FUTURE.year}"]'
+        ).first
+        if await abhibus_day.count() > 0:
+            await abhibus_day.click(timeout=3000)
+        else:
+            day = page.get_by_text(FUTURE_DAY, exact=True).first
+            await day.click(timeout=3000)
         current_value = await locator.input_value()
-        attempts.append(f"selected calendar day 11 => {current_value}")
+        attempts.append(f"selected calendar day {FUTURE_DAY} => {current_value}")
         return {
             "value": current_value,
             "placeholder": placeholder,
@@ -133,9 +161,9 @@ async def enter_date(page: Page, selectors: list[str]) -> dict[str, Any]:
             "attempts": attempts,
         }
     if readonly:
-        raise RuntimeError("Readonly date picker did not show December 2026")
+        raise RuntimeError(f"Readonly date picker did not show {FUTURE_MONTH_NAME} {FUTURE_YEAR}")
 
-    for date_value in (TRAVEL_DATE_DD_MM_YYYY, TRAVEL_DATE_MM_DD_YYYY):
+    for date_value in (TRAVEL_DATE_DD_MON_YYYY, TRAVEL_DATE_DD_MM_YYYY, TRAVEL_DATE_MM_DD_YYYY):
         try:
             await locator.fill(date_value, timeout=3000)
             await locator.press("Tab")
@@ -211,8 +239,8 @@ async def collect_evidence(
         "title": title,
         "has_from": "bhopal" in body_lower,
         "has_to": "indore" in body_lower,
-        "has_date": "11" in body_lower
-        and ("dec" in body_lower or "12" in body_lower),
+        "has_date": FUTURE_DAY in body_lower
+        and (FUTURE_MONTH_ABBR in body_lower or FUTURE_MONTH_NUM in body_lower),
         "expected_date_visible": has_requested_date(body_lower)
         or has_requested_date(final_url),
         "body_snippet": body[:2000],
@@ -264,13 +292,16 @@ async def run_provider(
             await page.get_by_text(config["bus_tab_text"], exact=True).first.click()
             await page.wait_for_timeout(1500)
         if config.get("language_button_text"):
-            await page.get_by_text(
-                config["language_button_text"], exact=True
-            ).first.click(timeout=5000, force=True)
-            await page.get_by_text(
-                "Please select your preferred language", exact=False
-            ).wait_for(state="hidden", timeout=10000)
-            await page.wait_for_timeout(700)
+            try:
+                await page.get_by_text(
+                    config["language_button_text"], exact=True
+                ).first.click(timeout=3500, force=True)
+                await page.get_by_text(
+                    "Please select your preferred language", exact=False
+                ).wait_for(state="hidden", timeout=5000)
+                await page.wait_for_timeout(500)
+            except PlaywrightTimeoutError:
+                pass
         await dismiss_overlays(page)
 
         origin = await select_city(page, config["origin"], "Bhopal")
@@ -279,18 +310,13 @@ async def run_provider(
         search_button = await first_visible(page, config["search"], "search button")
         await search_button.click(force=provider == "irctc")
         await settle_after_search(page)
-        if provider == "redbus":
-            body_after_search = await page.locator("body").inner_text(timeout=5000)
-            if "10 Dec, 2026" in body_after_search and date_info:
-                await page.get_by_text("Tomorrow", exact=True).first.click(timeout=5000)
-                await page.wait_for_url(
-                    lambda url: "onward=11-Dec-2026" in str(url), timeout=20000
-                )
-                await settle_after_search(page)
         search_final_url = page.url
         if provider == "redbus":
             observed_target_urls = [
-                url for url in navigation_urls if "onward=11-Dec-2026" in url
+                url
+                for url in navigation_urls
+                if f"onward={TRAVEL_DATE_DD_MON_YYYY}" in url
+                or f"doj={TRAVEL_DATE_DD_MON_YYYY}" in url
             ]
             if observed_target_urls:
                 search_final_url = observed_target_urls[-1]
@@ -311,8 +337,8 @@ async def run_provider(
                 "final_url": verification_page.url,
                 "has_from": "bhopal" in reloaded_lower,
                 "has_to": "indore" in reloaded_lower,
-                "has_date": "11" in reloaded_lower
-                and ("dec" in reloaded_lower or "12" in reloaded_lower),
+                "has_date": FUTURE_DAY in reloaded_lower
+                and (FUTURE_MONTH_ABBR in reloaded_lower or FUTURE_MONTH_NUM in reloaded_lower),
                 "expected_date_visible": has_requested_date(reloaded_lower)
                 or has_requested_date(verification_page.url),
                 "results_visible": (
